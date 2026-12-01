@@ -4569,6 +4569,7 @@ function srcFor(card){
  if(has(/itPrice|insider/i))return srcJoin([M.insiderTrades,M.insiderPrices]);
  if(has(/latestFilings/))return srcJoin([M.filings]);
  if(has(/\bchecklist\b/))return srcJoin([price,...fin]);
+ if(has(/\bcore[A-Z]\w*/)&&D.coreFs)return srcJoin([D.coreFs.source||'BCTC hợp nhất (VNDirect finfo)']);
  if(has(/income10/)){const store=(window.FS_INCOME_HISTORY_10Y||{})[(D.meta||{}).ticker]||{};return 'BCTC hợp nhất theo quý'+((h=>h?' ('+h+')':'')(srcHosts(Object.values(store),3)));}
  if(has(/\b(?:multiplesChart|peChart|pbChart|evChart)\b/))return valSrc();
  if(has(/wfChart|isBridge|sankey/))return srcJoin([D.isBridge&&D.isBridge.src])||finText();
@@ -4603,16 +4604,16 @@ function srcFor(card){
 function shortSrc(t){
  t=String(t||'').replace(/^(\s*Nguồn\s*:\s*)+/i,'').replace(/\bNguồn\s*:\s*/gi,'');
  const out=[];const add=x=>{x=x.trim();if(x&&!out.includes(x))out.push(x);};
- const NAMES=[[/vndirect/i,'VNDirect'],[/vietstock/i,'Vietstock'],[/simplize/i,'Simplize'],[/cafef/i,'CafeF'],[/cảng vụ/i,'Cảng vụ Hàng hải Hải Phòng'],[/ctck/i,'Báo cáo CTCK'],[/analyst|finsuccess/i,'FinSuccess'],[/\bHOSE\b|\bHNX\b|CBTT/i,'CBTT HOSE/HNX'],[/\bBCTN\b|thường niên/i,'BCTN'],[/ĐHĐCĐ/i,'NQ ĐHĐCĐ'],[/bản tin|IR\b/i,'IR doanh nghiệp']];
+ const NAMES=[[/vndirect\s*finfo|api-finfo/i,'VNDirect finfo'],[/vndirect(?!\s*finfo)/i,'VNDirect'],[/vietstock/i,'Vietstock'],[/simplize/i,'Simplize'],[/cafef/i,'CafeF'],[/cảng vụ/i,'Cảng vụ Hàng hải Hải Phòng'],[/ctck/i,'Báo cáo CTCK'],[/analyst|finsuccess/i,'FinSuccess'],[/\bHOSE\b|\bHNX\b|CBTT/i,'CBTT HOSE/HNX'],[/\bBCTN\b|thường niên/i,'BCTN'],[/ĐHĐCĐ/i,'NQ ĐHĐCĐ'],[/bản tin|IR\b/i,'IR doanh nghiệp']];
  t.split(/[;\n]/).forEach(part=>{
   const bc=part.match(/BCTC(\s+(hợp nhất|riêng))?/i);
-  let hit=false;
+  let hit=false;const orig=part;
   if(bc){const ys=part.match(/\b20\d\d\b/g)||[];const y=ys.length===1?ys[0]:'';
    add('BCTC '+((bc[2]||'hợp nhất').toLowerCase())+(y?' '+y:'')+(/\(\s*CafeF/i.test(part)?' (CafeF)':''));hit=true;
    part=part.replace(/\([^)]*CafeF[^)]*\)/gi,'');}
   part=part.replace(/\([^)]*\)/g,'');
   const dom=part.match(/\b[a-z0-9-]+\.(com\.vn|vn|com)\b/i);if(dom){add(dom[0].toLowerCase());hit=true;}
-  NAMES.forEach(([re,n])=>{if(re.test(part)){add(n);hit=true;}});
+  NAMES.forEach(([re,n])=>{if(re.test(orig)){if(!out.some(o=>o.includes('('+n+')')))add(n);hit=true;}});
   if(!hit){const segs=part.split(':').map(x=>x.trim());const x=(segs.length>1&&!/\d/.test(segs[segs.length-1])?segs[segs.length-1]:segs[0]).split(/[,–(]/)[0].trim();if(x&&!/\d/.test(x)&&x.length<=40&&!/^(giá|số liệu|dữ liệu)$/i.test(x))add(x);}
  });
  // Nhiều năm BCTC cùng loại: chỉ giữ năm mới nhất (người dùng chốt 26/11/2026).
@@ -11655,7 +11656,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='cii',BUILD='68dbae32daf8',URL_JSON='../version.json';
+  const PAGE='cii',BUILD='e0935b47830b',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
