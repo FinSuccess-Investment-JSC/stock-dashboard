@@ -1,7 +1,86 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script>/* Chống nhảy bố cục (05/11/2026): các module dùng chung chèn khối trễ 1–3 s sau khi trang hiện (dải ô số, nút chart, sub-tab).
+<script>
+/* Chế độ chỉ xem khi nhúng trong website tổng (người dùng chốt 01/12/2026).
+   fisc.vn nhúng dashboard bằng iframe và gắn ?fisc_mode=view cho thành viên hạng Vàng, ?fisc_mode=full cho Kim cương.
+   Chỉ xem: vẫn cuộn trang, chuyển tab, sub-tab, Danh mục, Rộng / 2 cột, mục lục "Trong tab", mở/đóng mục <details>,
+   nút "Tiếp theo" cuối tab, xem ghi chú ⓘ. Khóa mọi thao tác khác: rê chuột/kéo/nhấp trên chart, đổi kỳ/loại chart, Chart ⇄ Bảng, bảng, chia sẻ ảnh,
+   ghép chart, bố cục, ô tìm mã, Watchlist, Khách/Analyst, phím tắt.
+   Build chèn file này vào đầu <head> mọi trang, trước mọi module: listener ở pha capture của window chạy trước mọi
+   handler của trang, chặn ở đây thì không cần sửa từng module. Không chặn hành vi mặc định của cuộn/phím cuộn, nên bảng
+   rộng vẫn kéo ngang được. Chế độ nhớ theo phiên (sessionStorage) để chuyển mã trong iframe (Danh mục) vẫn giữ; giá trị
+   nhớ chỉ dùng khi trang nằm trong iframe, mở thẳng chỉ khóa khi URL ghi rõ fisc_mode=view.
+   Đây là giới hạn giao diện: link dashboard công khai, mở thẳng không qua fisc.vn vẫn dùng đầy đủ. */
+(function(){
+  var KEY='fs_fisc_mode_v1',html=document.documentElement,on=false;
+  var m=/[?&]fisc_mode=(view|full)(?=&|$)/.exec(location.search);
+  var framed;try{framed=window.self!==window.top}catch(e){framed=true}
+  try{
+    if(m){if(m[1]==='view')sessionStorage.setItem(KEY,'view');else sessionStorage.removeItem(KEY);}
+    on=m?m[1]==='view':(framed&&sessionStorage.getItem(KEY)==='view');
+  }catch(e){on=!!m&&m[1]==='view'}
+  if(!on)return;
+  html.classList.add('fs-viewonly');
+  window.FS_VIEW_ONLY=true;
+
+  // Vùng vẫn bấm được: điều hướng trong trang và đọc ghi chú. Nới/siết quyền thì sửa danh sách này (và CSS bên dưới).
+  var ZONES='nav.tabs,.fs-mega,[class*="subnav"],.sub-nav,#mktToc,#fs-update-bar';
+  var ITEMS='summary,.icon-note,.icon-note-popup,.fs-next';
+  var ALLOW=ZONES+','+ITEMS;
+  var NAV_KEYS=/^(Enter| |Spacebar|Tab|Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown)$/;
+  var CONTROL='input,select,textarea,button,[contenteditable=""],[contenteditable="true"]';
+  var PREVENT={click:1,dblclick:1,auxclick:1,dragstart:1,drop:1,submit:1};
+  var relaying=false;
+
+  function elem(t){return t&&t.nodeType===1?t:(t&&t.nodeType===3?t.parentElement:null)}
+  function allowed(t){t=elem(t);return !!(t&&t.closest(ALLOW))}
+  // Bấm ra ngoài vẫn phải đóng được menu đang mở (Danh mục, ⓘ): chuyển cú bấm bị chặn thành cú bấm vào <body>.
+  function relayClick(){
+    if(!document.body)return;
+    relaying=true;
+    try{document.body.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}
+    finally{relaying=false}
+  }
+  function guard(e){
+    if(relaying)return;
+    var t=e.target;
+    if(e.type.lastIndexOf('key',0)===0){
+      // Esc luôn qua để đóng khung đang mở; phím khác chỉ qua khi đang ở vùng được bấm và là phím điều hướng.
+      if(e.key==='Escape'||e.key==='Esc'||(allowed(t)&&NAV_KEYS.test(e.key)))return;
+      e.stopImmediatePropagation();
+      return;
+    }
+    if(allowed(t))return;
+    e.stopImmediatePropagation();
+    if(!e.cancelable)return;
+    if(PREVENT[e.type])e.preventDefault();
+    else if(e.type==='mousedown'){var c=elem(t);if(c&&c.closest(CONTROL))e.preventDefault();}
+    if(e.type==='click'&&e.isTrusted)relayClick();
+  }
+  ('click dblclick auxclick contextmenu mousedown mouseup mousemove mouseover mouseout mouseenter mouseleave '
+   +'pointerdown pointerup pointermove pointerover pointerout pointerenter pointerleave pointercancel '
+   +'touchstart touchmove touchend touchcancel wheel dragstart dragover drop keydown keyup keypress input change submit')
+    .split(' ').forEach(function(type){
+      window.addEventListener(type,guard,{capture:true,passive:/^(touch|wheel)/.test(type)});
+    });
+  // Ô nhập/nút ngoài vùng được bấm không nhận focus (bấm Tab hoặc script gọi focus()).
+  window.addEventListener('focusin',function(e){
+    var t=elem(e.target);
+    if(!t||allowed(t)||!t.matches(CONTROL+',a[href],[tabindex]'))return;
+    e.stopImmediatePropagation();
+    t.blur();
+  },true);
+
+  var css=document.createElement('style');
+  css.id='fsViewOnlyStyle';
+  css.textContent='html.fs-viewonly body,html.fs-viewonly body *{cursor:default!important}'
+    +'html.fs-viewonly :is('+ZONES+') :is(button,a,[role=button],[role=tab]),html.fs-viewonly :is('+ITEMS+'){cursor:pointer!important}'
+    +'html.fs-viewonly :is('+CONTROL+',[role=button]):not(:is('+ZONES+',summary) *):not(:is('+ITEMS+')){cursor:not-allowed!important}';
+  (document.head||html).appendChild(css);
+})();
+
+</script><script>/* Chống nhảy bố cục (05/11/2026): các module dùng chung chèn khối trễ 1–3 s sau khi trang hiện (dải ô số, nút chart, sub-tab).
    Giữ vùng nội dung ẩn (vẫn chiếm chỗ) tới khi DOM yên 450 ms, tối đa 3,2 s lúc tải và 1,2 s khi đổi tab; không đổi chức năng nào. */
 (function(){var d=document.documentElement;if(/[?&]nosettle=1/.test(location.search))return;
 var st=document.createElement('style');st.textContent='html.fs-settling .wrap{visibility:hidden}html.fs-settling body:after{content:"";position:fixed;left:50%;top:45%;width:28px;height:28px;margin-left:-14px;border:3px solid #D9DEF4;border-top-color:#2938A8;border-radius:50%;animation:fsSpin .8s linear infinite}@keyframes fsSpin{to{transform:rotate(360deg)}}@media print{html.fs-settling .wrap{visibility:visible}}';
@@ -11571,7 +11650,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='scl',BUILD='3209639423bf',URL_JSON='../version.json';
+  const PAGE='scl',BUILD='6388dc25724a',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
