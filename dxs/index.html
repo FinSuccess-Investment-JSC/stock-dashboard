@@ -4718,10 +4718,10 @@ function shortSrc(t){
   const bc=part.match(/BCTC(\s+(hợp nhất|riêng))?/i);
   let hit=false;const orig=part;
   if(bc){const ys=part.match(/\b20\d\d\b/g)||[];const y=ys.length===1?ys[0]:'';
-   add('BCTC '+((bc[2]||'hợp nhất').toLowerCase())+(y?' '+y:'')+(/\(\s*CafeF/i.test(part)?' (CafeF)':''));hit=true;
+   add('BCTC '+((bc[2]||'hợp nhất').toLowerCase())+(y?' '+y:'')+(/bộ phận/i.test(part)?' – thuyết minh bộ phận':'')+(/\(\s*CafeF/i.test(part)?' (CafeF)':''));hit=true;
    part=part.replace(/\([^)]*CafeF[^)]*\)/gi,'');}
   part=part.replace(/\([^)]*\)/g,'');
-  const dom=part.match(/\b[a-z0-9-]+\.(com\.vn|vn|com)\b/i);if(dom){add(dom[0].toLowerCase());hit=true;}
+  const dom=orig.match(/\b[a-z0-9-]+\.(com\.vn|vn|com)\b/i);if(dom){add(dom[0].toLowerCase());hit=true;}
   NAMES.forEach(([re,n])=>{if(re.test(orig)){if(!out.some(o=>o.includes('('+n+')')))add(n);hit=true;}});
   if(!hit){const segs=part.split(':').map(x=>x.trim());const x=(segs.length>1&&!/\d/.test(segs[segs.length-1])?segs[segs.length-1]:segs[0]).split(/[,–(]/)[0].trim();if(x&&!/\d/.test(x)&&x.length<=40&&!/^(giá|số liệu|dữ liệu)$/i.test(x))add(x);}
  });
@@ -11765,7 +11765,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='dxs',BUILD='d75d4d8bf868',URL_JSON='../version.json';
+  const PAGE='dxs',BUILD='97731e69e597',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
