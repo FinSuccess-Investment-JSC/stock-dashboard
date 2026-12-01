@@ -4535,7 +4535,7 @@ function srcClean(value,forecast){
   const ticker=((window.PVS_DATA||{}).meta||{}).ticker;
   if(!part||part===ticker)return;
   if(/^FinSuccess tổng hợp$/i.test(part)||SRC_ANALYST.test(part)){out.push(forecast?ANALYST:'FinSuccess tổng hợp');return;}
-  part=part.replace(/\(([A-Z_]{3,}[,\s]*)+[^)]*\)/g,'').replace(/\b[a-z]+(?:_[a-z]+)+\b|\bratios\/latest\b|\bratios\b|\badClose\b/g,'')
+  part=part.replace(/^Nguồn\s*:\s*/i,'').replace(/\(([A-Z_]{3,}(?![a-z])[,\s]*)+[^)]*\)/g,'').replace(/\b[a-z]+(?:_[a-z]+)+\b|\bratios\/latest\b|\bratios\b|\badClose\b/g,'')
    .replace(/,?\s*(?:trích|xác minh)\s+\d[\d\/-]*/gi,'').replace(/\s*\+\s*(?=\s|$)/g,'').replace(/\s*\+\s*/g,', ')
    .replace(/\s{2,}/g,' ').replace(/\s+([,.)])/g,'$1').replace(/\(\s*\)/g,'').replace(/^[,.\s—-]+|[,\s—-]+$/g,'');
   if((part.match(/\(/g)||[]).length<(part.match(/\)/g)||[]).length)part=part.replace(/\)\s*$/,'');
@@ -4577,9 +4577,9 @@ function srcFor(card){
  if(has(/latestFilings/))return srcJoin([M.filings]);
  if(has(/\bchecklist\b/))return srcJoin([price,...fin]);
  if(has(/\bcore[A-Z]\w*/)&&D.coreFs)return srcJoin([D.coreFs.source||'BCTC hợp nhất (VNDirect finfo)']);
- if(has(/income10/)){const store=(window.FS_INCOME_HISTORY_10Y||{})[(D.meta||{}).ticker]||{};return 'BCTC hợp nhất theo quý'+((h=>h?' ('+h+')':'')(srcHosts(Object.values(store),3)));}
+ if(has(/income10/)){const store=(window.FS_INCOME_HISTORY_10Y||{})[(D.meta||{}).ticker]||{};const h=srcHosts(Object.values(store),3);return 'BCTC hợp nhất'+(h?' ('+h+')':'')+(D.coreFs?'; VNDirect finfo':'');}
  if(has(/\b(?:multiplesChart|peChart|pbChart|evChart)\b/))return valSrc();
- if(has(/wfChart|isBridge|sankey/))return srcJoin([D.isBridge&&D.isBridge.src])||finText();
+ if(has(/wfChart|isBridge|sankey/)){const b=srcJoin([D.isBridge&&D.isBridge.src]);return b&&/[a-z]+\.(vn|com)|cafef|vndirect|vietstock|BCTN|soát xét/i.test(b)?b:finText();}
  if(has(/finTableCard|finTable\b/))return srcJoin([D.financials&&D.financials.src])||finText();
  if(has(/\b(?:cashChart|netCashChart|finChart|finRatioChart|bsSeriesTable)\b/))return srcJoin([D.balance&&D.balance.src])||finText();
  if(sec==='cons'||has(/\b(?:cons[A-Z]\w*|tpChart)\b/))return srcJoin([M.consensus])||'PDF báo cáo CTCK';
@@ -11663,7 +11663,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='vcg',BUILD='3038b22a18c2',URL_JSON='../version.json';
+  const PAGE='vcg',BUILD='97adcf897a98',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
