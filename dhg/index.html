@@ -4799,7 +4799,78 @@ window.FS_ANALYST_VAULT={"iter": 600000, "salt": "1J1KSPRXSLtd3z2nYwmUpA==", "iv
     box._t = setTimeout(function () { box.remove(); }, ok === false ? 15000 : 9000);
   }
 
+  // GitLab (gitlab.fisc.vn, 12/2026): key bắt đầu bằng glpat- → dịch các lệnh REST kiểu GitHub mà
+  // các module đang gọi (contents, merges, refs, commits, compare) sang GitLab API, trả về cùng dạng
+  // dữ liệu. Key github_pat_ cũ vẫn đi GitHub như trước nên đổi key không làm gãy trang.
+  var GITLAB = 'https://gitlab.fisc.vn/api/v4';
+  var GL_REPOS = { 'FinSuccess-Investment-JSC/FinSuccess-dashboard-source': 'finsuccess/FinSuccess-dashboard-source' };
+  function isGitlab() { return /^glpat-/.test(token()); }
+  function gl(method, path, body) {
+    return fetch(GITLAB + path, {
+      method: method,
+      headers: { 'PRIVATE-TOKEN': token(), 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      if (r.status === 404 && method === 'GET') return null;
+      if (!r.ok) return r.text().then(function (t) {
+        var st = r.status === 400 && /already exists|has been changed|sha/i.test(t) ? 409 : r.status;   // giữ logic thử lại khi ghi trùng
+        var e = new Error('HTTP ' + r.status + ' ' + t.slice(0, 160)); e.status = st; throw e;
+      });
+      if (r.status === 204) return null;
+      return r.json();
+    });
+  }
+  function glApi(method, path, body) {
+    var m = /^\/repos\/([^\/]+\/[^\/?]+)(\/[^?]*)?(?:\?(.*))?$/.exec(path);
+    var proj = m && GL_REPOS[m[1]];
+    if (!proj) { var e0 = new Error('repo không có trên GitLab: ' + (m && m[1])); e0.status = 404; return Promise.reject(e0); }
+    var P = '/projects/' + encodeURIComponent(proj), rest = m[2] || '', q = new URLSearchParams(m[3] || '');
+    var ref = q.get('ref') || BRANCH, x;
+    if (!rest) return gl('GET', P).then(function (p) { return p && { full_name: m[1], permissions: { push: true } }; });
+    if ((x = /^\/contents\/(.+)$/.exec(rest))) {
+      var fp = decodeURIComponent(x[1]), F = P + '/repository/files/' + encodeURIComponent(fp);
+      if (method === 'GET') return gl('GET', F + '?ref=' + encodeURIComponent(ref)).then(function (f) {
+        if (f) return { type: 'file', name: f.file_name, path: f.file_path, sha: f.blob_id, encoding: 'base64', content: f.content };
+        return gl('GET', P + '/repository/tree?per_page=100&path=' + encodeURIComponent(fp) + '&ref=' + encodeURIComponent(ref)).then(function (t) {
+          return t && t.length ? t.map(function (i) { return { type: i.type === 'tree' ? 'dir' : 'file', name: i.name, path: i.path, sha: i.id }; }) : null;
+        });
+      });
+      var b = { branch: (body && body.branch) || BRANCH, commit_message: (body && body.message) || 'Analyst cập nhật' };
+      if (method === 'DELETE') return gl('DELETE', F, b);
+      b.content = body.content; b.encoding = 'base64';
+      return gl(body.sha ? 'PUT' : 'POST', F, b).then(function (r) { return { content: { path: fp }, commit: r }; });
+    }
+    if (rest === '/merges' && method === 'POST') {
+      // GitHub gộp thẳng commit; GitLab: tìm nhánh chứa commit → mở MR → gộp ngay.
+      return gl('GET', P + '/repository/commits/' + body.head + '/refs?type=branch').then(function (refs) {
+        var br = (refs || []).map(function (r) { return r.name; }).filter(function (n) { return n !== body.base; })[0];
+        if (!br) { var e1 = new Error('không thấy nhánh của commit'); e1.status = 409; throw e1; }
+        return gl('POST', P + '/merge_requests', { source_branch: br, target_branch: body.base, title: body.commit_message });
+      }).then(function (mr) {
+        // GitLab kiểm tra khả năng gộp bất đồng bộ: chờ hết trạng thái "checking" (tối đa ~20 giây).
+        var tries = 0;
+        return (function wait() {
+          return gl('GET', P + '/merge_requests/' + mr.iid).then(function (s) {
+            var st = s.detailed_merge_status || s.merge_status;
+            if (/checking|unchecked|preparing|approvals_syncing/.test(st) && ++tries < 20) return new Promise(function (ok) { setTimeout(ok, 1000); }).then(wait);
+            return gl('PUT', P + '/merge_requests/' + mr.iid + '/merge', { sha: body.head, merge_commit_message: body.commit_message });
+          });
+        })();
+      }).then(function (mr) { return { sha: mr.merge_commit_sha || mr.sha }; }, function (e) { if (e.status === 405 || e.status === 406) e.status = 409; throw e; });
+    }
+    if ((x = /^\/git\/refs\/heads\/(.+)$/.exec(rest)) && method === 'DELETE')
+      return gl('DELETE', P + '/repository/branches/' + encodeURIComponent(decodeURIComponent(x[1])));
+    if ((x = /^\/commits\/([0-9a-f]+)$/.exec(rest)))
+      return gl('GET', P + '/repository/commits/' + x[1]).then(function (c) { return c && { sha: c.id, parents: (c.parent_ids || []).map(function (s) { return { sha: s }; }) }; });
+    if ((x = /^\/compare\/([0-9a-f]+)\.\.\.([0-9a-f]+)$/.exec(rest)))
+      return gl('GET', P + '/repository/compare?from=' + x[1] + '&to=' + x[2]).then(function (c) {
+        return { files: ((c && c.diffs) || []).map(function (d) { return { filename: d.deleted_file ? d.old_path : d.new_path }; }) };
+      });
+    var e2 = new Error('lệnh chưa hỗ trợ trên GitLab: ' + method + ' ' + rest); e2.status = 501; return Promise.reject(e2);
+  }
+
   function api(method, path, body) {
+    if (isGitlab()) return glApi(method, path, body);
     return fetch('https://api.github.com' + path, {
       method: method,
       headers: { 'Authorization': 'Bearer ' + token(), 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
@@ -4923,7 +4994,7 @@ window.FS_ANALYST_VAULT={"iter": 600000, "salt": "1J1KSPRXSLtd3z2nYwmUpA==", "iv
   window.fsAnalystRepo = { repo: REPO, branch: BRANCH, b64encode: b64encode, b64decode: b64decode };
 
   function askTokenLegacy() {
-    var t = window.prompt('Chức năng lưu giả định dành cho analyst.\nNhập key analyst (bắt đầu bằng github_pat_):');
+    var t = window.prompt('Chức năng lưu giả định dành cho analyst.\nNhập key analyst (bắt đầu bằng glpat- hoặc github_pat_):');
     if (t === null) return;
     t = t.trim();
     if (!t) return;
@@ -11677,7 +11748,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='dhg',BUILD='7e67896d6786',URL_JSON='../version.json';
+  const PAGE='dhg',BUILD='d4e5c8e4a11b',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
