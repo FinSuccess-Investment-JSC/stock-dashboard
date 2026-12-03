@@ -352,6 +352,8 @@ window.PVS_DATA.coreFs={"annual":{"2024":{"rev":391.8,"cogs":282.8,"gp":109.1,"s
 })();
 
 
+window.PVS_DATA.valuation=window.PVS_DATA.valuation||{};window.PVS_DATA.valuation.dailyPx={"d":["2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02"],"p":[11.8,11.4,11.0,11.0,10.9,11.0,10.8,10.6,10.4,10.3,10.5,10.3,10.4,10.3,10.1,10.1,10.0,9.8,9.5,9.3,9.3,9.3,9.4,9.4,9.3,9.3,9.2,9.2,9.1,9.0,8.9,8.9,8.9,9.0,9.0,8.9,8.8,8.8,8.7,8.5,8.7,8.5,8.6,8.6,8.4,8.4,8.2,8.1]};
+
 window.PVS_DATA.sourceMeta=Object.assign(window.PVS_DATA.sourceMeta||{},{"insiderTrades":"CafeF giao dịch cổ đông lớn/nội bộ (tổng hợp CBTT HOSE/HNX), https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/GDCoDong.ashx?Symbol=DTR&PageIndex=1&PageSize=100, trích 02/12/2026","insiderPrices":"VNDirect finfo stock_prices adClose (giá điều chỉnh, nghìn đ ×1000), https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code:DTR~date:gte:2016-01-01&sort=date:asc&size=5000, trích 02/12/2026","price":"VNDirect finfo","room":"Vietstock Finance"});
 
 </script>
@@ -11728,7 +11730,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='dtr',BUILD='c9446ce96138',URL_JSON='../version.json';
+  const PAGE='dtr',BUILD='9c23aa38b4db',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
