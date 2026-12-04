@@ -6828,7 +6828,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     const items=cards.map(digest).filter(Boolean).slice(0,4);
     if(items.length<2){ if(strip) strip.remove(); return; }
     if(!strip){ strip=document.createElement('div'); strip.className='tb card'; }
-    const anchor=sec.querySelector('#finSubnav')||sec.querySelector('h2.sec');
+    const anchor=sec.querySelector('#finSubnav,#fsNav')||sec.querySelector('h2.sec');
     if(anchor&&strip.previousElementSibling!==anchor) anchor.after(strip); else if(!anchor&&!strip.isConnected) sec.prepend(strip);
     strip.dataset.key=key;
     strip.innerHTML=items.map(x=>{const n=cards.indexOf(x.card)+1;
@@ -11757,7 +11757,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='ksv',BUILD='734a55af900e',URL_JSON='../version.json';
+  const PAGE='ksv',BUILD='c6e8b3055f6b',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
