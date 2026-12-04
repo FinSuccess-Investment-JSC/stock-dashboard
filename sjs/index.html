@@ -184,9 +184,9 @@ Object.assign(window.PVS_DATA.governance,{"adjustedPrices":[{"date":"2016-01-04"
 
 window.PVS_DATA.rePack={"landbank":{"asOf":"2026-09-30","src":"baophapluat.vn 16/10/2026 (dẫn BCTC hợp nhất Q3/2026); NQ ĐHĐCĐ 2026 (báo chí dẫn)","note":"SJS chưa công bố tổng quỹ đất; danh mục theo các dự án được nêu trong BCTC/ĐHĐCĐ qua báo chí. Ô trống = chưa có số công bố.","rows":[{"name":"KĐT mới Nam An Khánh","region":"Hoài Đức, Hà Nội","type":"KĐT","areaHa":234,"ownership":null,"legal":null,"status":"Chuyển nhượng & bàn giao"},{"name":"Khu nhà ở Văn La (Vista Văn La)","region":"Hà Đông, Hà Nội","type":"Khu nhà ở","areaHa":12,"ownership":null,"legal":null,"status":"Chuẩn bị đầu tư (huy động vốn 2026)"},{"name":"KĐT Hòa Hải","region":"Ngũ Hành Sơn, Đà Nẵng","type":"KĐT","areaHa":null,"ownership":null,"legal":null,"status":"Đang đầu tư (XDCB dở dang 1.244 tỷ, 30/09/2026)"},{"name":"KĐT Mỹ Đình – Mễ Trì","region":"Nam Từ Liêm, Hà Nội","type":"KĐT","areaHa":null,"ownership":null,"legal":null,"status":"Đã hoàn thành; cho thuê/dịch vụ"}]},"bridge":{"src":"BCTC hợp nhất (VNDirect finfo)","note":"Doanh thu = doanh thu thuần hợp nhất; người mua trả trước = số dư cuối kỳ. SJS không công bố doanh số ký bán → để trống.","labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"presales":[null,null,null,null,null,null,null,null,null,null],"advances":[170.3,306.6,355.6,422.2,254.0,140.9,96.1,3.3,655.5,681.1],"revenue":[514.3,-20.2,467.1,696.0,1135.9,747.0,379.8,416.0,646.0,750.7],"npat":[179.0,131.3,109.6,104.8,30.6,64.8,119.7,185.3,268.5,361.3]}};
 
-Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"price":51000,"priceDate":"2026-12-03","priceNote":"đóng cửa 03/12/2026","mcap":15171.21,"mcapDate":"03/12/2026","peTTM":9.37,"pb":3.12});
+Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"price":32500,"priceDate":"2026-12-04","priceNote":"đóng cửa 04/12/2026","mcap":9667.93,"mcapDate":"04/12/2026","peTTM":5.97,"pb":1.99});
 
-(function(v){(window.PVS_DATA.signals||[]).forEach(function(s){if(Object.prototype.hasOwnProperty.call(v,s.id))s.value=v[s.id];});})({"pe":9.37});
+(function(v){(window.PVS_DATA.signals||[]).forEach(function(s){if(Object.prototype.hasOwnProperty.call(v,s.id))s.value=v[s.id];});})({"pe":5.97});
 
 Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"foreignRoom":{"shares":146950356,"percent":49.4,"limitPct":50.0,"foreignHeldPct":0.6,"listedShares":297474828,"basis":"trên KL cổ phiếu niêm yết","date":"2026-12-04","src":"https://finance.vietstock.vn/SJS/tai-chinh.htm"}});
 
@@ -11766,7 +11766,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='sjs',BUILD='f0e67714f186',URL_JSON='../version.json';
+  const PAGE='sjs',BUILD='3c1e84fc5f43',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
