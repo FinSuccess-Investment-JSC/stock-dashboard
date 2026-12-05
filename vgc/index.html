@@ -5,8 +5,9 @@
 /* Chế độ chỉ xem khi nhúng trong website tổng (người dùng chốt 01/12/2026).
    fisc.vn nhúng dashboard bằng iframe và gắn ?fisc_mode=view cho thành viên hạng Vàng, ?fisc_mode=full cho Kim cương.
    Chỉ xem: vẫn cuộn trang, chuyển tab, sub-tab, Danh mục, Rộng / 2 cột, mục lục "Trong tab", mở/đóng mục <details>,
-   nút "Tiếp theo" cuối tab, xem ghi chú ⓘ. Khóa mọi thao tác khác: rê chuột/kéo/nhấp trên chart, đổi kỳ/loại chart, Chart ⇄ Bảng, bảng, chia sẻ ảnh,
-   ghép chart, bố cục, ô tìm mã, Watchlist, Khách/Analyst, phím tắt.
+   nút "Tiếp theo" cuối tab, xem ghi chú ⓘ, ô tìm mã cổ phiếu (mở 03/12/2026; phím tắt ⌘K, "/" vẫn khóa).
+   Khóa mọi thao tác khác: rê chuột/kéo/nhấp trên chart, đổi kỳ/loại chart, Chart ⇄ Bảng, bảng, chia sẻ ảnh,
+   ghép chart, bố cục, Watchlist, Khách/Analyst, phím tắt.
    Build chèn file này vào đầu <head> mọi trang, trước mọi module: listener ở pha capture của window chạy trước mọi
    handler của trang, chặn ở đây thì không cần sửa từng module. Không chặn hành vi mặc định của cuộn/phím cuộn, nên bảng
    rộng vẫn kéo ngang được. Chế độ nhớ theo phiên (sessionStorage) để chuyển mã trong iframe (Danh mục) vẫn giữ; giá trị
@@ -24,8 +25,9 @@
   html.classList.add('fs-viewonly');
   window.FS_VIEW_ONLY=true;
 
-  // Vùng vẫn bấm được: điều hướng trong trang và đọc ghi chú. Nới/siết quyền thì sửa danh sách này (và CSS bên dưới).
-  var ZONES='nav.tabs,.fs-mega,[class*="subnav"],.sub-nav,#mktToc,#fs-update-bar';
+  // Vùng vẫn bấm được: điều hướng trong trang, ô tìm mã và đọc ghi chú. Nới/siết quyền thì sửa danh sách này (và CSS bên dưới).
+  // Ô tìm mã: phím gõ vẫn vào ô (chỉ chặn listener của trang, không chặn hành vi mặc định), nên ⌘K và "/" vẫn không mở được.
+  var ZONES='nav.tabs,.fs-mega,[class*="subnav"],.sub-nav,#mktToc,#fs-update-bar,.stock-search';
   var ITEMS='summary,.icon-note,.icon-note-popup,.fs-next';
   var ALLOW=ZONES+','+ITEMS;
   var NAV_KEYS=/^(Enter| |Spacebar|Tab|Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown)$/;
@@ -76,7 +78,8 @@
   css.id='fsViewOnlyStyle';
   css.textContent='html.fs-viewonly body,html.fs-viewonly body *{cursor:default!important}'
     +'html.fs-viewonly :is('+ZONES+') :is(button,a,[role=button],[role=tab]),html.fs-viewonly :is('+ITEMS+'){cursor:pointer!important}'
-    +'html.fs-viewonly :is('+CONTROL+',[role=button]):not(:is('+ZONES+',summary) *):not(:is('+ITEMS+')){cursor:not-allowed!important}';
+    +'html.fs-viewonly :is('+CONTROL+',[role=button]):not(:is('+ZONES+',summary) *):not(:is('+ITEMS+')){cursor:not-allowed!important}'
+    +'html.fs-viewonly .stock-search input{cursor:text!important}';
   (document.head||html).appendChild(css);
 })();
 
@@ -11755,7 +11758,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='vgc',BUILD='8dce63f81139',URL_JSON='../version.json';
+  const PAGE='vgc',BUILD='065589609c7a',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
