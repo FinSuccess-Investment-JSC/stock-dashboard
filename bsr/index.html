@@ -5403,7 +5403,7 @@ window.FS_ANALYST_VAULT={"iter": 600000, "salt": "Rf+FmTFG/lEfB41SVfGuRg==", "iv
       var gl = /^glpat-/.test(localStorage.getItem('fs_analyst_token') || '');
       if ((e.status === 401 || e.status === 403) && !gl) { try { localStorage.removeItem('fs_analyst_token'); } catch (_) {} }
       window.fsAnalystToast(e.status === 401 || e.status === 403
-        ? (gl ? 'Key GitLab không có quyền ghi (cần quyền Developer + scope api). Báo admin cấp lại key.' : 'Key GitHub cũ đã hết dùng (repo chuyển sang GitLab từ 02/12). Bấm Analyst và nhập key GitLab mới (bắt đầu bằng glpat-).')
+        ? (gl ? 'Key GitLab không có quyền ghi (cần quyền Developer + scope api). Báo admin cấp lại key.' : 'Key GitHub cũ đã hết dùng (repo chuyển sang GitLab từ 02/12). Tải lại trang, bấm nút ✎ và nhập lại mật khẩu analyst.')
         : 'Gửi chưa được (' + (e.status || 'lỗi mạng') + '). Thử lại sau.', false);
     }).then(function () { btn.disabled = false; btn.textContent = 'Gửi cho AI đọc'; });
   }
@@ -11928,7 +11928,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='bsr',BUILD='66115162e465',URL_JSON='../version.json';
+  const PAGE='bsr',BUILD='73dcc2031aef',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
