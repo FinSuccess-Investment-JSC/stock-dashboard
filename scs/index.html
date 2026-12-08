@@ -7791,6 +7791,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
           + '<b style="color:#243878">' + fmtDate(e.date) + '</b>'
           + '<span style="border-radius:6px;padding:1px 8px;font-weight:600;' + (e.type === 'rumor' || e.type === 'risk' ? 'background:#FFF4D6;color:#8A6100' : 'background:#E6F6F6;color:#1D6F72') + '">' + esc(typeName(e.type)) + '</span>'
           + (e.author ? '<span>' + esc(e.author) + '</span>' : '')
+          + (e.community ? '<span title="Đã đăng lên Cộng đồng fisc.vn" style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
           + '<span class="fsj-adm" style="margin-left:auto;display:none;gap:10px"><a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span></div>'
           + '<div style="font-weight:650;font-size:16px;color:#243878;margin:6px 0 0 20px">' + esc(e.title || (e.body || '').split('\n')[0].slice(0, 90)) + '</div></summary>'
           + '<div style="font-size:14.5px;line-height:1.6;color:#334155;padding:0 14px 14px 34px;border-top:1px solid #EEF2F7;padding-top:10px" class="fsj-body">' + bodyHtml(e) + '</div></details>';
@@ -7817,7 +7818,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       + '<label title="Tô nền chữ" style="display:inline-flex;align-items:center;gap:2px;font-size:13px;color:#243878">🖍<input type="color" data-color="hiliteColor" value="#FFD45D" style="width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer"></label>'
       + ['#1D2678','#2938A8','#27AF95','#861C52','#C0392B','#334155'].map(function (c) { return '<button type="button" data-swatch="' + c + '" title="Màu chữ ' + c + '" style="width:18px;height:18px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #D6DDE8;background:' + c + ';cursor:pointer;padding:0"></button>'; }).join('')
       + '</div><div class="fsj-ed" contenteditable="true" style="' + inp + ';border-radius:0 0 8px 8px;min-height:180px;max-height:520px;overflow-y:auto;overflow-x:hidden;background:#fff;line-height:1.6">' + bodyHtml(e) + '</div></div>'
-      + (C.fb ? '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="facebook"' + (e.facebook ? ' checked' : '') + '> Đăng nhóm Facebook <span style="color:#64748B;font-size:12.5px">(mọi bài đều tự lên trang Cộng đồng; tin đồn không đăng Facebook)</span></label>' : '')
+      + '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="community"' + (e.community ? ' checked' : '') + '> Đăng lên Cộng đồng fisc.vn <span style="color:#64748B;font-size:12.5px">(thành viên hạng Vàng trở lên; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</span></label>'
+      + (C.fb ? '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="facebook"' + (e.facebook ? ' checked' : '') + '> Đăng nhóm Facebook <span style="color:#64748B;font-size:12.5px">(tin đồn không đăng Facebook)</span></label>' : '')
       + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="fsj-cancel" style="border:0;border-radius:8px;padding:8px 14px;background:#e8ebf7;color:#1D2678;font-weight:600;cursor:pointer">Hủy</button>'
       + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer">Đăng cho mọi người</button></div></form>';
     var f = box.querySelector('form');
@@ -7825,6 +7827,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     f.onsubmit = function (ev) {
       ev.preventDefault();
       var x = { id: e.id || (C.idPrefix + Date.now().toString(36)), date: f.date.value, type: f.type.value, title: f.title.value.trim(), body: '', bodyHtml: clean(ed.innerHTML), author: f.author.value.trim(), ts: new Date().toISOString() };
+      x.community = !!(f.community && f.community.checked);
       if (C.fb) x.facebook = !!(f.facebook && f.facebook.checked) && x.type !== 'rumor';
       x.body = ed.innerText.trim(); if (!x.body && !ed.querySelector('img')) { ed.focus(); return; }
       try { localStorage.setItem('fs_journal_author', x.author); } catch (er) {}
@@ -11729,7 +11732,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='scs',BUILD='c8c2a78ef6cd',URL_JSON='../version.json';
+  const PAGE='scs',BUILD='a9ca5e0832df',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
