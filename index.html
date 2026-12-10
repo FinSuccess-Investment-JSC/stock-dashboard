@@ -3096,7 +3096,7 @@ function renderSeg(){
       +`<div class="card" style="margin-bottom:16px"><details class="dd"><summary>Bảng ${esc(metric)} tháng (${esc(unit)}) <span class="hint">bấm để mở/đóng</span></summary><div class="body"><div class="filters" id="segMFilters"></div><div class="tbl-wrap"><table id="segMTable"></table></div><div class="note">${esc(m.note||'')}</div></div></details></div>`;
     m.chains.forEach((c,i)=>{
       const years=Object.keys(c.data);
-      mk('segM'+i,{type:'line',data:{labels:m.months,datasets:years.map((y,k)=>({label:y,data:c.data[y],borderColor:CAT[k%CAT.length],backgroundColor:CAT[k%CAT.length],borderWidth:k===years.length-1?3:2,pointRadius:3,tension:.25,spanGaps:false}))},
+      mk('segM'+i,{type:'bar',data:{labels:m.months,datasets:years.map((y,k)=>({label:y,data:c.data[y],backgroundColor:CAT[k%CAT.length],borderRadius:3,maxBarThickness:22}))},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true}},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': '+vnd(c.parsed.y)+' '+unit}}},interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#EEF0F6'},ticks:{callback:v=>vnd(v)}}}}});
     });
     window.segMSel=window.segMSel??0;
@@ -12333,7 +12333,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='938736efbe97',URL_JSON='./version.json';
+  const PAGE='',BUILD='46d5b10b4adf',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
