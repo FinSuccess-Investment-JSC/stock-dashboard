@@ -298,6 +298,17 @@ window.PVS_DATA = {
       { label:"Q1/2026", values:{ "Điện Máy Xanh (DMX)":19.2, "Bách Hóa Xanh":24.9, "MWG hợp nhất":20.9 } },
       { label:"Q2/2026", values:{ "Điện Máy Xanh (DMX)":21.1, "Bách Hóa Xanh":24.4, "MWG hợp nhất":22.2 } }
     ],
+    // Biên lãi ròng theo mảng theo quý (bảng analyst FinSuccess gửi 10/12/2026). Năm chưa có số cùng định nghĩa.
+    netMarginTitle: "Biên lãi ròng theo mảng (%)",
+    netMarginSeries: {
+      labels: ["Q1/2025","Q2/2025","Q3/2025","Q4/2025","Q1/2026","Q2/2026","Q3/2026"],
+      values: {
+        "Điện Máy Xanh (DMX)": [6.1,5.3,5.1,5.8,6.8,8.1,8.2],
+        "Bách Hóa Xanh":       [0.2,1.8,2.2,3.0,2.9,3.4,3.1],
+        "MWG hợp nhất":        [4.3,4.4,4.4,4.9,5.8,6.8,5.9]
+      }
+    },
+    nmNote: "Biên lãi ròng = LNST ÷ doanh thu thuần của từng mảng trong quý (riêng quý, không lũy kế). DMX gồm TGDĐ, ĐMX, TopZone, Erablue; BHX theo số MWG công bố cho chuỗi Bách Hóa Xanh. Dòng MWG hợp nhất (nét đứt) để đối chiếu. Số do analyst FinSuccess tổng hợp ngày 10/12/2026 từ BCTC, tài liệu họp NĐT và bản tin IR của MWG; khớp các mốc đã công bố: DMX Q2/26 8,1%, BHX Q1/26 2,9%, Q2/26 3,4%.\nNguồn: BCTC MWG, BCTC riêng CTCP ĐT Điện Máy Xanh, tài liệu NĐT MWG (analyst FinSuccess tổng hợp)",
     gmNote: "Cách tính: DMX = LN gộp/DT thuần theo BCTC CTCP ĐT Điện Máy Xanh (2024: 17.089/93.357; 2025: 19.487/109.479; Q1/26: 6.241/32.542; Q2/26: 6.906/32.738). 'Bách Hóa Xanh' = phần dư MWG hợp nhất − DMX (2024: 10.410/40.985; 2025: 11.515/46.449; Q1/26: 3.469/13.920; Q2/26: 3.903/16.014) — gồm cả An Khang, AvaKids nên biên thật của BHX cao hơn chút. Dòng 'MWG hợp nhất' = biên gộp hợp nhất để đối chiếu (20,5% → 19,9% → 20,9% → 22,2%). Biên ròng đã công bố: DMX Q2/26 8,1%; BHX Q1/26 2,9%, Q2/26 3,4%.",
 
 
@@ -2745,6 +2756,7 @@ html[data-theme="dark"] .card > .fs-src-line{color:#A3A3A3}
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card" id="segGMCard"><h3 class="sub" id="segGMTitle">Biên theo mảng (%)</h3><div class="chart tall"><canvas id="segGM"></canvas></div><div id="segGMAll"></div><div class="note" id="segGMNote"></div></div>
+    <div class="card" id="segNMCard" style="display:none"><h3 class="sub" id="segNMTitle">Biên lãi ròng theo mảng (%)</h3><div class="chart tall"><canvas id="segNM"></canvas></div><div class="note" id="segNMNote"></div></div>
     <div class="card" id="segDriversCard"><h3 class="sub">Driver từng mảng</h3><div class="tbl-wrap"><table id="segDrivers"></table></div></div>
   </div>
   <div class="card" style="margin-top:16px" id="segFactsCard"><h3 class="sub" id="segFactsTitle">Lợi nhuận theo chuỗi — số đã công bố</h3><div class="tbl-wrap"><table id="segFacts"></table></div></div>
@@ -3144,7 +3156,16 @@ function renderSeg(){
     }
     $('segGMNote').textContent=s.gmNote||''; } else $('segGMCard').style.display='none';
   if(s.drivers&&Object.keys(s.drivers).length){ $('segDrivers').innerHTML='<tr><th>Mảng</th><th>Driver / điều cần theo dõi</th></tr>'+s.names.map(k=>`<tr><td><b>${esc(k)}</b></td><td style="font-size:12.5px">${esc(s.drivers[k]||'')}</td></tr>`).join(''); }
-  else { $('segDriversCard').style.display='none'; $('segGMCard').style.gridColumn='1/-1'; }
+  else { $('segDriversCard').style.display='none'; if(!(s.netMarginSeries&&s.netMarginSeries.labels?.length))$('segGMCard').style.gridColumn='1/-1'; }
+  // --- biên lãi ròng theo mảng (quý, dạng đường; đứng cạnh biên gộp) ---
+  const nm=s.netMarginSeries;
+  if(nm&&nm.labels?.length){ $('segNMCard').style.display=''; if(s.netMarginTitle)$('segNMTitle').textContent=s.netMarginTitle; $('segNMNote').textContent=s.nmNote||'';
+    const isRef=k=>/hợp nhất/i.test(k);
+    const nmDs=Object.keys(nm.values).map(k=>{ const i=s.names.indexOf(k), col=isRef(k)?GREY:CAT[(i<0?0:i)%CAT.length];
+      return {label:k,data:nm.values[k],borderColor:col,backgroundColor:col,borderWidth:isRef(k)?2:2.5,pointRadius:3,tension:0,fill:false,spanGaps:false,...(isRef(k)?{borderDash:[6,4]}:{})}; });
+    mkTS('segNM',{def:'q',q:{labels:nm.labels,datasets:nmDs},cfg:(labels,datasets)=>({type:'line',data:{labels,datasets},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true}},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':Number(c.parsed.y).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%')}}},interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#EEF0F6'},ticks:{callback:v=>v+'%'}}}}})});
+  }
   // --- facts (chain-level disclosed numbers) ---
   if(s.facts&&s.facts.length){ if(s.factsTitle)$('segFactsTitle').textContent=s.factsTitle;
     $('segFacts').innerHTML='<tr><th>Chuỗi / mảng</th><th>Kỳ</th><th class="num">Doanh thu</th><th class="num">Lợi nhuận</th><th class="num">Biên</th><th>Ghi chú</th></tr>'+s.facts.map(f=>`<tr><td><b>${esc(f.name)}</b></td><td>${esc(f.period)}</td><td class="num">${f.rev==null?'—':money(f.rev)}</td><td class="num">${f.profit==null?'—':money(f.profit)}</td><td class="num">${f.margin==null?'—':f.margin+'%'}</td><td style="font-size:12px">${esc(f.note||'')}</td></tr>`).join(''); }
@@ -12333,7 +12354,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='df5ed149587a',URL_JSON='./version.json';
+  const PAGE='',BUILD='f43ed7ffb39d',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
