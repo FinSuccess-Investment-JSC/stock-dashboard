@@ -4378,7 +4378,7 @@ function tsWire(){
     const moUnit=mo.unitLabel||'tỷ VND', moMetric=mo.metricLabel||'doanh thu', moName=moMetric.charAt(0).toUpperCase()+moMetric.slice(1);
     mo.chains.forEach((c,i)=>{
       const years=Object.keys(c.data);
-      const mDs=years.map((y,k)=>({label:y,data:c.data[y],borderColor:CAT[k%CAT.length],backgroundColor:CAT[k%CAT.length],borderWidth:k===years.length-1?3:2,pointRadius:3,tension:.25,spanGaps:false}));
+      const mDs=years.map((y,k)=>({label:y,data:c.data[y],backgroundColor:CAT[k%CAT.length],borderRadius:3,maxBarThickness:22}));
       const yLab=years.map(y=>{ const n=c.data[y].filter(v=>v!=null).length; const doneM=n?n+1:0; return doneM>=12?y:y+' ('+doneM+'T)'; });
       const yVal=years.map(y=>{ const a=c.data[y].filter(v=>v!=null); return a.length?a.reduce((x,z)=>x+z,0):null; });
       const fq=monthsToFlatQ(c.data);
@@ -4389,7 +4389,7 @@ function tsWire(){
         cfg:(labels,datasets,p)=>{
           if(p==='q'||p==='y'||p==='l')return {type:'bar',data:{labels,datasets},
             options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.parsed.y==null?'chưa có số':money(x.parsed.y)+' '+moUnit}}}})};
-          return {type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,
+          return {type:'bar',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,
             plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true}},tooltip:{mode:'index',intersect:false,callbacks:{label:x=>x.dataset.label+': '+money(x.parsed.y)+' '+moUnit}}},
             interaction:{mode:'index',intersect:false},
             scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#EEF0F6'},ticks:{callback:v=>vnd(v)}}}}};
@@ -12333,7 +12333,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='46d5b10b4adf',URL_JSON='./version.json';
+  const PAGE='',BUILD='df5ed149587a',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
