@@ -187,9 +187,9 @@ Object.assign(window.PVS_DATA.governance,{"adjustedPrices":[{"date":"2017-01-13"
 
 Object.assign(window.PVS_DATA,{"consensus":[{"broker":"TCBS","date":"2026-07-20","rating":"KHÁC","tpRaw":null,"tpAdj":null,"adjusted":false,"revF":null,"revF1":null,"npF":3967,"npF1":null,"thesis":"Báo cáo phân tích lần đầu","src":"","origin":"Báo cáo CTCK (dữ liệu tổng hợp)","verified":"2026-11-08"},{"broker":"VPBS","date":"2026-04-21","rating":"KHÁC","tpRaw":92600,"tpAdj":92600,"adjusted":false,"revF":22000,"revF1":null,"npF":null,"npF1":null,"thesis":"Tăng trưởng hai chữ số được củng cố, mở khóa các động lực tăng trưởng mới","src":"","origin":"Báo cáo CTCK (dữ liệu tổng hợp)","verified":"2026-11-08"},{"broker":"BSC","date":"2026-03-27","rating":"KHÁC","tpRaw":null,"tpAdj":null,"adjusted":false,"revF":21417,"revF1":null,"npF":3838,"npF1":null,"thesis":"Duy trì tăng trưởng 2 chữ số","src":"","origin":"Báo cáo CTCK (dữ liệu tổng hợp)","verified":"2026-11-08"},{"broker":"MBS","date":"2026-03-24","rating":"MUA","tpRaw":93000,"tpAdj":93000,"adjusted":false,"revF":21555,"revF1":23869,"npF":3900,"npF1":4488,"thesis":"Triển vọng tăng trưởng bền vững","src":"","origin":"Báo cáo CTCK (dữ liệu tổng hợp)","verified":"2026-11-08"}],"consensusFY":["2026F","2027F"],"consensusNote":"Báo cáo phân tích doanh nghiệp của CTCK công bố công khai; khuyến nghị chuẩn hóa MUA/BÁN/TRUNG LẬP/KHÁC (KHÁC = báo cáo cập nhật không nêu khuyến nghị); cột thiếu giữ trống; chỉ giữ báo cáo có giá mục tiêu hoặc dự phóng.","consensusFcstNote":"Dự phóng theo báo cáo CTCK; LNST = lợi nhuận cổ đông mẹ (tỷ VND); với báo cáo phát hành năm 2025, cột 2026F lấy dự phóng năm kế tiếp của báo cáo; giá mục tiêu điều chỉnh (tpAdj) theo cổ tức/phát hành thêm sau ngày báo cáo; ô trống là báo cáo không nêu số.","consensusBase":{"rev":19506.7,"revLabel":"DT 2025","np":3418.0,"npLabel":"LNST 2025"}});
 
-Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"price":49600,"priceDate":"2026-12-09","priceNote":"đóng cửa 09/12/2026","mcap":36642.67,"mcapDate":"09/12/2026","peTTM":9.72,"pb":2.66});
+Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"price":48000,"priceDate":"2026-12-10","priceNote":"đóng cửa 10/12/2026","mcap":35460.65,"mcapDate":"10/12/2026","peTTM":9.41,"pb":2.57});
 
-(function(v){(window.PVS_DATA.signals||[]).forEach(function(s){if(Object.prototype.hasOwnProperty.call(v,s.id))s.value=v[s.id];});})({"pe":9.72});
+(function(v){(window.PVS_DATA.signals||[]).forEach(function(s){if(Object.prototype.hasOwnProperty.call(v,s.id))s.value=v[s.id];});})({"pe":9.41});
 
 Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"roe":30.75,"roePeriod":"TTM Q3/2026","roa":13.23,"roaPeriod":"TTM Q3/2026","wiDataAsOf":null,"evEbitda":5.28,"evEbitdaPeriod":"TTM Q3/2026 · giá 04/12/2026","sharesOutstanding":738.763463,"sharesOutstandingNote":"CP lưu hành 07/12/2026","bookValueDate":"BCTC hợp nhất Q3/2026","auditPeriod":"BCTC hợp nhất kiểm toán 2025"});
 
@@ -11731,7 +11731,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='fox',BUILD='a7552c0983d9',URL_JSON='../version.json';
+  const PAGE='fox',BUILD='d8966ad3d423',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
