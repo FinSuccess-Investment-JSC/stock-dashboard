@@ -187,7 +187,7 @@ Object.assign(window.PVS_DATA.governance,{"adjustedPrices":[{"date":"2016-01-04"
 
 Object.assign(window.PVS_DATA,{"consensus":[{"broker":"FPTS","date":"2026-08-07","rating":"TRUNG LẬP","tpRaw":60800,"tpAdj":60800,"adjusted":false,"revF":1403,"revF1":1599,"npF":168,"npF1":233,"thesis":"Chờ cất cánh cùng Long Thành","src":"","origin":"Báo cáo CTCK (dữ liệu tổng hợp)","verified":"2026-11-08"},{"broker":"ABS","date":"2026-04-01","rating":"KHÁC","tpRaw":null,"tpAdj":null,"adjusted":false,"revF":null,"revF1":null,"npF":216,"npF1":null,"thesis":"Triển vọng năm 2026 thận trọng","src":"","origin":"Báo cáo CTCK (dữ liệu tổng hợp)","verified":"2026-11-08"}],"consensusFY":["2026F","2027F"],"consensusNote":"Báo cáo phân tích doanh nghiệp của CTCK công bố công khai; khuyến nghị chuẩn hóa MUA/BÁN/TRUNG LẬP/KHÁC (KHÁC = báo cáo cập nhật không nêu khuyến nghị); cột thiếu giữ trống; chỉ giữ báo cáo có giá mục tiêu hoặc dự phóng.","consensusFcstNote":"Dự phóng theo báo cáo CTCK; LNST = lợi nhuận cổ đông mẹ (tỷ VND); với báo cáo phát hành năm 2025, cột 2026F lấy dự phóng năm kế tiếp của báo cáo; giá mục tiêu điều chỉnh (tpAdj) theo cổ tức/phát hành thêm sau ngày báo cáo; ô trống là báo cáo không nêu số.","consensusBase":{"rev":1480.7,"revLabel":"DT 2025","np":208.2,"npLabel":"LNST 2025"}});
 
-Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"foreignRoom":{"shares":822149,"percent":2.45,"limitPct":30.0,"foreignHeldPct":27.55,"listedShares":33581691,"basis":"trên KL cổ phiếu niêm yết","date":"2026-12-10","src":"https://finance.vietstock.vn/SGN/tai-chinh.htm"}});
+Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"foreignRoom":{"shares":822149,"percent":2.45,"limitPct":30.0,"foreignHeldPct":27.55,"listedShares":33581691,"basis":"trên KL cổ phiếu niêm yết","date":"2026-12-11","src":"https://finance.vietstock.vn/SGN/tai-chinh.htm"}});
 
 Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"price":53200,"priceDate":"2026-12-10","priceNote":"đóng cửa 10/12/2026","mcap":1782.13,"mcapDate":"10/12/2026","peTTM":6.24,"pb":1.39});
 
@@ -11738,7 +11738,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='sgn',BUILD='fe2d447fb148',URL_JSON='../version.json';
+  const PAGE='sgn',BUILD='defcdc8b6a06',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
