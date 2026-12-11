@@ -3885,7 +3885,7 @@ function go(){const p=document.getElementById('seg');if(!p||p.querySelector('.dr
  const g=document.createElement('div');g.className='grid g2 dri-monthly';g.style.marginTop='12px';p.appendChild(g);
  card(g,'driMPrice','Giá bán bình quân mủ cao su (USD/tấn)','Giá bán bình quân theo tháng. Giá là bình quân nên không cộng thành quý/năm.');
  mkTS('driMPrice',{unitLabel:'USD/tấn',noShare:true,m:{labels:M.labels,datasets:[{label:'Giá bán bình quân',data:M.price,borderColor:'#1D2678',backgroundColor:'#1D2678'}]},
-  cfg:(labels,datasets)=>({type:'line',data:{labels,datasets:datasets.map(d=>Object.assign({pointRadius:2,tension:.2},d))},options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>fmt(t.parsed.y)+' USD/tấn'}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:fmt}}}})})});
+  cfg:(labels,datasets)=>({type:'line',data:{labels,datasets:datasets.map(d=>Object.assign({pointRadius:2,tension:.2},d))},options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>fmt(t.parsed.y)+' USD/tấn'}}},scales:{x:{grid:{display:false}},y:{beginAtZero:false,suggestedMin:1000,ticks:{callback:fmt}}}})})}); // người dùng chốt 11/12/2026: trục bắt đầu từ 1.000 USD/tấn (giá thấp hơn thì trục tự hạ theo)
  card(g,'driMRev','Doanh thu & LNTT (tỷ VND)','Doanh thu tháng từ T1/2025; LNTT tháng từ T1/2025 (số 2024 trong nguồn là số quý chia đều nên bỏ). Tổng tháng Q3/2025–Q3/2026 khớp BCTC quý; Q1/2025 (209,2 vs 205,1 tỷ) và Q2/2025 (119,6 vs 98,4 tỷ) lệch doanh thu BCTC, chưa đối chiếu được.');
  const ds=(r,v)=>[{label:'Doanh thu',data:r,backgroundColor:'#2938A8',borderColor:'#2938A8'},{label:'LNTT',data:v,backgroundColor:'#59C5C8',borderColor:'#59C5C8'}];
  const k0=M.rev.findIndex(x=>x!=null),ML=M.labels.slice(k0),MR=M.rev.slice(k0),MP=M.pbt.slice(k0);
@@ -11779,7 +11779,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='dri',BUILD='a2c24c5b26a2',URL_JSON='../version.json';
+  const PAGE='dri',BUILD='af3f3b57d888',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
