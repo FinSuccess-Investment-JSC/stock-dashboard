@@ -3952,13 +3952,19 @@ const colors=['#2938A8','#59C5C8','#861C52','#FFD45D'];
 function card(parent,title,id,note){const el=document.createElement('div');el.className='card';el.innerHTML=`<h3 class="sub">${title}</h3><div class="chart tall"><canvas id="${id}"></canvas></div>${note?`<p class="note">${note}</p>`:''}`;parent.appendChild(el);return el;}
 function opts(labels,datasets,percent=false){return {type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+(percent?'%':'')}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>fmt(v)+(percent?'%':'')}}}}};}
 function renderBusiness(){const seg=document.getElementById('seg');if(!seg)return;
- const host=document.createElement('div');host.className='grid g2';host.style.marginBottom='16px';const first=seg.querySelector('.card');first.parentElement.insertBefore(host,first);
+ const host=document.createElement('div');host.className='grid g2';host.style.marginBottom='16px';const first=seg.querySelector('.card'),fg=first.parentElement.classList.contains('grid')?first.parentElement:first;fg.parentElement.insertBefore(host,fg); // đặt ngang hàng lưới gốc, không lồng vào một ô của lưới
  card(host,'Mạng lưới cửa hàng cuối kỳ','frtStores','Số cuối kỳ; Q2/2026 chưa có snapshot cửa hàng được đối chiếu nên để trống.');
  const q=D.stores.quarterly,y={labels:D.stores.years,datasets:D.stores.series.map((s,i)=>({label:s.name,data:s.values,backgroundColor:colors[i],borderColor:colors[i],borderWidth:2,pointRadius:3}))},qq={labels:q.labels,datasets:q.series.map((s,i)=>({label:s.name,data:s.values,backgroundColor:colors[i],borderColor:colors[i],borderWidth:2,pointRadius:3}))};
  mkTS('frtStores',{def:'q',y,q:qq,cfg:(ls,ds)=>opts(ls,ds)});
  card(host,'Doanh thu / cửa hàng / tháng (tỷ VND)','frtPerStore','Doanh thu năm / số cửa hàng cuối kỳ / 12; dùng để đọc hướng, chưa điều chỉnh số cửa hàng bình quân.');
  mkTS('frtPerStore',{def:'y',y:{labels:D.stores.perStore.labels,datasets:D.stores.perStore.series.map((s,i)=>({label:s.name,data:s.values,borderColor:colors[i],backgroundColor:colors[i],borderWidth:2,pointRadius:4}))},cfg:(ls,ds)=>opts(ls,ds)});
- const X=F.segExtra;if(X){const h2=document.createElement('div');h2.className='grid g2';h2.style.marginBottom='16px';host.after(h2);
+ // Doanh thu theo quý từng chuỗi (người dùng yêu cầu 14/12/2026): cột, tooltip kèm tăng trưởng YoY.
+ const SQ=D.segments&&D.segments.quarterly;let after=host;if(SQ&&SQ.revenue){const hr=document.createElement('div');hr.className='grid g2';hr.style.marginBottom='16px';host.after(hr);after=hr;
+  (D.segments.names||[]).forEach((nm,i)=>{const id='frtRevQ'+i,vals=SQ.revenue[i];if(!vals)return;
+   card(hr,'Doanh thu '+nm+' theo quý (tỷ VND)',id,'Doanh thu thuần từng quý của chuỗi '+nm+'; di chuột để xem tăng trưởng so với cùng kỳ.');
+   mkTS(id,{def:'q',q:{labels:SQ.labels,datasets:[{label:nm,data:vals,backgroundColor:colors[i],borderColor:colors[i],borderRadius:4}]},cfg:(ls,ds)=>{const o=opts(ls,ds);o.type='bar';o.options.plugins.legend={display:false};
+    o.options.plugins.tooltip.callbacks.afterLabel=c=>{const d=c.dataset.data,j=c.dataIndex,p=j>=4?d[j-4]:null;return p?'YoY: '+(c.parsed.y/p*100-100).toFixed(1).replace('.',',')+'%':'';};return o;}});});}
+ const X=F.segExtra;if(X){const h2=document.createElement('div');h2.className='grid g2';h2.style.marginBottom='16px';after.after(h2);
   const ds=o=>Object.keys(o).map((k,i)=>({label:k,data:o[k],borderColor:colors[i],backgroundColor:colors[i],borderWidth:2,pointRadius:3}));
   card(h2,'SG&A / doanh thu theo chuỗi (%)','frtSgaSeg','Chi phí bán hàng & quản lý ÷ doanh thu của từng chuỗi, theo quý. Nguồn: Số liệu analyst FinSuccess tổng hợp');
   mkTS('frtSgaSeg',{def:'q',q:{labels:X.labels,datasets:ds(X.sgaPct)},cfg:(ls,d)=>opts(ls,d,true)});
@@ -11869,7 +11875,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='frt',BUILD='3c1edd8ed0d8',URL_JSON='../version.json';
+  const PAGE='frt',BUILD='e7f661a3590f',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
