@@ -285,9 +285,9 @@ window.PVS_DATA = {
           "2023":[14543,5403,7358,7630,6645,6759,6863,7163,7837,6554,6751],
           "2024":[14891,6426,8079,7433,7465,7065,7491,7894,7863,7088,7910],
           "2025":[16897,7356,8332,8377,8467,8700,8937,9390,10396,9629,9243],
-          "2026":[22800,9616,10894,11151,10818,9912,11528,12481,12900,11300,null] } }
+          "2026":[22800,9616,10894,11151,10818,9912,11528,12481,12847,11190,null] } }
       ],
-      note: "T1+T2 gộp vì lệch Tết. Cách lấy: mwg.vn/bao-cao › Báo cáo KQKD theo tháng (PDF) → doanh thu tổng × tỷ trọng chuỗi. 8T2026 khớp IR: BHX 40.124 (IR 40,1 nghìn tỷ), DMX 86.719 (IR 86,8 nghìn tỷ). T9/2026 = lũy kế 9T theo bản tin (BHX ~45,9; DMX ~99,2 nghìn tỷ, đã làm tròn) − 8T: BHX 5.776, DMX 12.481 — sai số ±50 tỷ do làm tròn. T10–T11/2026 lấy theo cùng cách từ bản tin 10T (16/11) và 11T (14/12): DMX lũy kế 112,1 → 123,4 nghìn tỷ (đã loại doanh thu nội bộ) nên T10 12.900, T11 11.300; BHX lũy kế = DT tổng × tỷ trọng: 10T 31% × 167.235 = 51.843 ('gần 52 nghìn tỷ'), 11T 31,4% × 185.040 = 58.103 ('hơn 58 nghìn tỷ') nên T10 5.943, T11 6.260 — sai số ±100 tỷ do tỷ trọng làm tròn."
+      note: "T1+T2 gộp vì lệch Tết. Cách lấy: mwg.vn/bao-cao › Báo cáo KQKD theo tháng (PDF) → doanh thu tổng × tỷ trọng chuỗi. 8T2026 khớp IR: BHX 40.124 (IR 40,1 nghìn tỷ), DMX 86.719 (IR 86,8 nghìn tỷ). T9/2026 = lũy kế 9T theo bản tin (BHX ~45,9; DMX ~99,2 nghìn tỷ, đã làm tròn) − 8T: BHX 5.776, DMX 12.481 — sai số ±50 tỷ do làm tròn. T10–T11/2026 lấy theo cùng cách từ bản tin 10T (16/11) và 11T (14/12): DMX lũy kế = DT tổng × tỷ trọng (ĐMX + TGDĐ): 10T 67% × 167.235 = 112.047 (bản tin: 112,1 nghìn tỷ), 11T 66,6% × 185.040 = 123.237 (bản tin: 123,4 nghìn tỷ) nên T10 12.847, T11 11.190; BHX lũy kế = DT tổng × tỷ trọng: 10T 31% × 167.235 = 51.843 ('gần 52 nghìn tỷ'), 11T 31,4% × 185.040 = 58.103 ('hơn 58 nghìn tỷ') nên T10 5.943, T11 6.260 — sai số ±100 tỷ do tỷ trọng làm tròn."
     },
     marginTitle: "Biên gộp theo mảng (%)",
     showMarginTable: true,
@@ -980,7 +980,7 @@ window.PVS_DATA.valuation=window.PVS_DATA.valuation||{};window.PVS_DATA.valuatio
 
 (function(v){var o=window.PVS_DATA;o=o["segments"]=o["segments"]||{};o=o["monthly"]=o["monthly"]||{};o=o["chains"]=o["chains"]||{};o=o["0"]=o["0"]||{};o=o["data"]=o["data"]||{};o["2026"]=v;})([8792,4323,4821,5178,5192,5669,6149,5776,5943,6260,null]);
 
-(function(v){var o=window.PVS_DATA;o=o["segments"]=o["segments"]||{};o=o["monthly"]=o["monthly"]||{};o=o["chains"]=o["chains"]||{};o=o["1"]=o["1"]||{};o=o["data"]=o["data"]||{};o["2026"]=v;})([22800,9616,10894,11151,10818,9912,11528,12481,12900,11300,null]);
+(function(v){var o=window.PVS_DATA;o=o["segments"]=o["segments"]||{};o=o["monthly"]=o["monthly"]||{};o=o["chains"]=o["chains"]||{};o=o["1"]=o["1"]||{};o=o["data"]=o["data"]||{};o["2026"]=v;})([22800,9616,10894,11151,10818,9912,11528,12481,12847,11190,null]);
 
 (function(v){var o=window.PVS_DATA;o=o["stores"]=o["stores"]||{};o=o["network"]=o["network"]||{};o["periods"]=v;})(["2019","2020","2021","2022","2023","2024","2025","11T/2026"]);
 
@@ -12369,7 +12369,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='d579bad05729',URL_JSON='./version.json';
+  const PAGE='',BUILD='27af7ac90b9d',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
