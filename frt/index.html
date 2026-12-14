@@ -3960,9 +3960,10 @@ function renderBusiness(){const seg=document.getElementById('seg');if(!seg)retur
  mkTS('frtPerStore',{def:'y',y:{labels:D.stores.perStore.labels,datasets:D.stores.perStore.series.map((s,i)=>({label:s.name,data:s.values,borderColor:colors[i],backgroundColor:colors[i],borderWidth:2,pointRadius:4}))},cfg:(ls,ds)=>opts(ls,ds)});
  // Doanh thu theo quý từng chuỗi (người dùng yêu cầu 14/12/2026): cột, tooltip kèm tăng trưởng YoY.
  const SQ=D.segments&&D.segments.quarterly;let after=host;if(SQ&&SQ.revenue){const hr=document.createElement('div');hr.className='grid g2';hr.style.marginBottom='16px';host.after(hr);after=hr;
+  const revC=['#2938A8','#861C52']; // FPT Shop dùng mận đậm thay xanh ngọc (người dùng: xanh ngọc nhạt khó nhìn)
   (D.segments.names||[]).forEach((nm,i)=>{const id='frtRevQ'+i,vals=SQ.revenue[i];if(!vals)return;
    card(hr,'Doanh thu '+nm+' theo quý (tỷ VND)',id,'Doanh thu thuần từng quý của chuỗi '+nm+'; di chuột để xem tăng trưởng so với cùng kỳ.');
-   mkTS(id,{def:'q',q:{labels:SQ.labels,datasets:[{label:nm,data:vals,backgroundColor:colors[i],borderColor:colors[i],borderRadius:4}]},cfg:(ls,ds)=>{const o=opts(ls,ds);o.type='bar';o.options.plugins.legend={display:false};
+   mkTS(id,{def:'q',q:{labels:SQ.labels,datasets:[{label:nm,data:vals,backgroundColor:revC[i]||colors[i],borderColor:revC[i]||colors[i],borderRadius:4}]},cfg:(ls,ds)=>{const o=opts(ls,ds);o.type='bar';o.options.plugins.legend={display:false};
     o.options.plugins.tooltip.callbacks.afterLabel=c=>{const d=c.dataset.data,j=c.dataIndex,p=j>=4?d[j-4]:null;return p?'YoY: '+(c.parsed.y/p*100-100).toFixed(1).replace('.',',')+'%':'';};return o;}});});}
  const X=F.segExtra;if(X){const h2=document.createElement('div');h2.className='grid g2';h2.style.marginBottom='16px';after.after(h2);
   const ds=o=>Object.keys(o).map((k,i)=>({label:k,data:o[k],borderColor:colors[i],backgroundColor:colors[i],borderWidth:2,pointRadius:3}));
@@ -11875,7 +11876,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='frt',BUILD='e7f661a3590f',URL_JSON='../version.json';
+  const PAGE='frt',BUILD='b71f931c8183',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
