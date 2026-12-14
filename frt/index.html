@@ -3979,6 +3979,8 @@ function renderBusiness(){const seg=document.getElementById('seg');if(!seg)retur
   const revCard=document.getElementById('segRev')&&document.getElementById('segRev').closest('.card'),sgaHost=revCard?revCard.parentElement:h2;
   const sgaCard=card(sgaHost,'SG&A / doanh thu theo chuỗi (%)','frtSgaSeg','Chi phí bán hàng & quản lý ÷ doanh thu của từng chuỗi, theo quý. Nguồn: Số liệu analyst FinSuccess tổng hợp');
   if(revCard){sgaHost.insertBefore(sgaCard,revCard);revCard.style.display='none';}
+  // Người dùng chốt 14/12/2026: xóa chart biên gộp theo chuỗi bản năm cũ (trùng chart quý frtGmSeg).
+  {const g=document.getElementById('segGMCard');if(g)g.style.display='none';}
   mkTS('frtSgaSeg',{def:'q',q:{labels:X.labels,datasets:ds(X.sgaPct)},cfg:(ls,d)=>opts(ls,d,true)});
   card(h2,'Biên lợi nhuận ròng theo chuỗi (%)','frtNmSeg','LNST phân bổ cho từng chuỗi ÷ doanh thu chuỗi, theo quý; phân bổ theo analyst. Nguồn: Số liệu analyst FinSuccess tổng hợp');
   mkTS('frtNmSeg',{def:'q',q:{labels:X.labels,datasets:ds(X.netMargin)},cfg:(ls,d)=>opts(ls,d,true)});}
@@ -6230,10 +6232,10 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     const miss=missing(e,['headcount','laborCost']);
     const id=card('empPay',e.title||'Số lượng nhân viên &amp; lương bình quân / người / năm',
       (e.note||'')+(miss.length?` Năm chưa đủ số để tính lương bình quân (chờ bổ sung): ${miss.join(', ')}.`:''));
-    combo(id,e,{label:'Số nhân viên cuối năm',data:e.headcount},{label:'Lương bình quân (triệu đ/người/năm)',data:pay},
-      'Nhân viên',{title:{display:true,text:'Triệu đ/người/năm'},ticks:{callback:v=>v.toLocaleString('vi-VN')}},
+    combo(id,e,{label:'Số nhân viên cuối năm',data:e.headcount},{label:e.lineLabel||'Lương bình quân (triệu đ/người/năm)',data:pay},
+      'Nhân viên',{title:{display:true,text:e.lineAxis||'Triệu đ/người/năm'},ticks:{callback:v=>v.toLocaleString('vi-VN')}},
       {label:c=>c.dataset.yAxisID==='y1'?`${c.dataset.label}: ${vi(c.parsed.y,1)}${c.parsed.y==null?'':` (≈ ${vi(c.parsed.y/12,1)} tr/tháng)`}`:`${c.dataset.label}: ${vi(c.parsed.y)} người`,
-       afterBody:it=>{const v=e.laborCost[it[0].dataIndex];return v==null?'':`Chi phí nhân viên: ${vi(Math.round(v))} tỷ`;}});
+       afterBody:it=>{const v=e.laborCost[it[0].dataIndex];return v==null?'':`${e.costLabel||'Chi phí nhân viên'}: ${vi(Math.round(v))} tỷ`;}});
   }
 })();
 
@@ -11948,7 +11950,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='frt',BUILD='126c8593da8f',URL_JSON='../version.json';
+  const PAGE='frt',BUILD='e65cb5458f61',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
