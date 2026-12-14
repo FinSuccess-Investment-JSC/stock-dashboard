@@ -368,6 +368,14 @@ window.PVS_DATA = {
     note: "Cột: số cổ đông/đại diện tham dự (gồm ủy quyền) theo Báo cáo thẩm tra tư cách cổ đông. Đường: tỷ lệ cổ phần của cổ đông dự họp trên tổng cổ phần có quyền biểu quyết. Biên bản 2024 chỉ nêu số cổ phần (810.824.854 cp), không nêu số cổ đông dự họp. Biên bản 2020 trên IR không còn tải được.",
     src: "Biên bản họp ĐHĐCĐ thường niên MWG 2021–2026 (trang IR mwg.vn)"
   },
+  empPay: {
+    title: "Số lượng nhân viên & lương bình quân / người / năm",
+    labels: ["2020","2021","2022","2023","2024","2025"],
+    headcount: [68097, 70472, 74008, 65414, 63132, 64727],
+    laborCost: [10026.483, 9699.369, 9386.438, 8102.567, 10803.735, 12201.691],
+    note: "Cột: số nhân viên của Nhóm Công ty tại 31/12 (thuyết minh 1 — Thông tin công ty). Chi phí nhân viên lấy ở thuyết minh Chi phí kinh doanh theo yếu tố (tỷ VND). Đường: lương bình quân = chi phí nhân viên ÷ số nhân viên cuối năm (triệu đ/người/năm). Số năm trước lấy theo cột so sánh của BCTC năm sau (BCTC 2021, 2023, 2025).",
+    src: "BCTC hợp nhất kiểm toán MWG 2021, 2023, 2025"
+  },
   plan2026: { revenue: 185000, npat: 9200, npatGrowth: 30, cashDividend: 2000, src: "ĐHĐCĐ 18/04/2026; Định hướng KD 2026 (30/01/2026)" },
 
   // ---------- TAB 3: CỬA HÀNG & MẠNG LƯỚI (thay cho Backlog) ----------
@@ -2842,6 +2850,7 @@ html[data-theme="dark"] .card > .fs-src-line{color:#A3A3A3}
     <div class="card"><h3 class="sub">Bảng số liệu</h3><div class="tbl-wrap"><table id="bsSeriesTable"></table></div></div>
   </div>
   <div class="card" id="agmAttendanceCard" style="margin-top:16px" hidden><h3 class="sub" id="agmTitle">ĐHĐCĐ thường niên — số cổ đông dự họp &amp; tỷ lệ đi họp</h3><div class="chart tall"><canvas id="agmAttendanceChart"></canvas></div><div class="note" id="agmNote"></div></div>
+  <div class="card" id="empPayCard" style="margin-top:16px" hidden><h3 class="sub" id="empPayTitle">Số lượng nhân viên &amp; lương bình quân / người / năm</h3><div class="chart tall"><canvas id="empPayChart"></canvas></div><div class="note" id="empPayNote"></div></div>
   <div class="card" style="margin-top:16px">
     <div class="callout" id="bsTodoBox">Các khoản mục <b>chưa có số tuyệt đối</b> — cần bóc từ thuyết minh BCTC kỳ gần nhất:
       <ul style="margin:6px 0 0 18px" id="bsTodo"></ul></div>
@@ -3408,6 +3417,23 @@ function renderBS(){
           y1:{position:'right',min:0,max:100,grid:{display:false},title:{display:true,text:'%'},ticks:{callback:v=>v+'%'}}}}});
     const miss=agm.labels.filter((l,i)=>agm.shareholders[i]==null||agm.pct[i]==null);
     $('agmNote').textContent=(agm.note||'')+(miss.length?` Năm chưa có số (chờ bổ sung): ${miss.join(', ')}.`:'');
+  }
+  const sc=D.empPay;
+  if(sc&&sc.labels&&sc.labels.length){
+    {const P=D.financialProfile=D.financialProfile||{};P.layout=P.layout||{};P.layout.subTabs=P.layout.subTabs||{};P.layout.subTabs.empPayCard=P.layout.subTabs.empPayCard||'dividend';}
+    $('empPayCard').hidden=false; if(sc.title)$('empPayTitle').textContent=sc.title;
+    const pay=sc.labels.map((l,i)=>sc.headcount[i]&&sc.laborCost[i]!=null?Math.round(sc.laborCost[i]*1e4/sc.headcount[i])/10:null);
+    const f0=v=>v==null?'chưa có':v.toLocaleString('vi-VN'),f1=v=>v==null?'chưa có':v.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+    mk('empPayChart',{type:'bar',data:{labels:sc.labels,datasets:[
+      {type:'line',label:'Lương bình quân (triệu đ/người/năm)',data:pay,yAxisID:'y1',borderColor:PURPLE,backgroundColor:PURPLE,borderWidth:2.5,pointRadius:4,tension:.2,spanGaps:true,order:0},
+      {label:'Số nhân viên cuối năm',data:sc.headcount,yAxisID:'y',backgroundColor:BLUE,borderRadius:4,maxBarThickness:48,order:1}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y1'?`${c.dataset.label}: ${f1(c.parsed.y)} (≈ ${c.parsed.y==null?'—':f1(c.parsed.y/12)} tr/tháng)`:`${c.dataset.label}: ${f0(c.parsed.y)} người`,
+          afterBody:it=>{const i=it[0].dataIndex;return sc.laborCost[i]==null?'':`Chi phí nhân viên: ${sc.laborCost[i].toLocaleString('vi-VN',{maximumFractionDigits:0})} tỷ`;}}}},
+        scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#EEF0F6'},title:{display:true,text:'Nhân viên'},ticks:{callback:v=>v.toLocaleString('vi-VN')}},
+          y1:{position:'right',beginAtZero:true,grid:{display:false},title:{display:true,text:'Triệu đ/người/năm'},ticks:{callback:v=>v.toLocaleString('vi-VN')}}}}});
+    const miss=sc.labels.filter((l,i)=>sc.headcount[i]==null||sc.laborCost[i]==null);
+    $('empPayNote').textContent=(sc.note||'')+(miss.length?` Năm chưa có số (chờ bổ sung): ${miss.join(', ')}.`:'');
   }
 }
 
@@ -12418,7 +12444,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='11a76ac5ec9d',URL_JSON='./version.json';
+  const PAGE='',BUILD='e1ccb2518388',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
