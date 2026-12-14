@@ -368,7 +368,7 @@ window.PVS_DATA = {
     note: "Cột: số cổ đông/đại diện tham dự (gồm ủy quyền) theo Báo cáo thẩm tra tư cách cổ đông. Đường: tỷ lệ cổ phần của cổ đông dự họp trên tổng cổ phần có quyền biểu quyết. Biên bản 2024 chỉ nêu số cổ phần (810.824.854 cp), không nêu số cổ đông dự họp. Biên bản 2020 trên IR không còn tải được.",
     src: "Biên bản họp ĐHĐCĐ thường niên MWG 2021–2026 (trang IR mwg.vn)"
   },
-  empPay: {
+  empPay: {"asOf": "2026-12-14", 
     title: "Số lượng nhân viên & lương bình quân / người / năm",
     labels: ["2020","2021","2022","2023","2024","2025"],
     headcount: [68097, 70472, 74008, 65414, 63132, 64727],
@@ -12472,7 +12472,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='5c104cc60b3f',URL_JSON='./version.json';
+  const PAGE='',BUILD='7cb569527888',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
