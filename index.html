@@ -289,7 +289,7 @@ window.PVS_DATA = {
       ],
       note: "T1+T2 gộp vì lệch Tết. Cách lấy: mwg.vn/bao-cao › Báo cáo KQKD theo tháng (PDF) → doanh thu tổng × tỷ trọng chuỗi. 8T2026 khớp IR: BHX 40.124 (IR 40,1 nghìn tỷ), DMX 86.719 (IR 86,8 nghìn tỷ). T9/2026 = lũy kế 9T theo bản tin (BHX ~45,9; DMX ~99,2 nghìn tỷ, đã làm tròn) − 8T: BHX 5.776, DMX 12.481 — sai số ±50 tỷ do làm tròn. T10–T11/2026 lấy theo cùng cách từ bản tin 10T (16/11) và 11T (14/12): DMX lũy kế = DT tổng × tỷ trọng (ĐMX + TGDĐ): 10T 67% × 167.235 = 112.047 (bản tin: 112,1 nghìn tỷ), 11T 66,6% × 185.040 = 123.237 (bản tin: 123,4 nghìn tỷ) nên T10 12.847, T11 11.190; BHX lũy kế = DT tổng × tỷ trọng: 10T 31% × 167.235 = 51.843 ('gần 52 nghìn tỷ'), 11T 31,4% × 185.040 = 58.103 ('hơn 58 nghìn tỷ') nên T10 5.943, T11 6.260 — sai số ±100 tỷ do tỷ trọng làm tròn."
     },
-    marginTitle: "Biên gộp theo mảng (%)",
+    marginTitle: "Biên lãi gộp theo mảng (%)",
     showMarginTable: true,
     // Biên gộp DMX = BCTC riêng CTCP ĐT Điện Máy Xanh (CafeF). "Bách Hóa Xanh" ở đây = phần dư (MWG hợp nhất − DMX), gồm cả An Khang, AvaKids (~7% doanh thu phần dư)
     marginSeries: [
@@ -298,6 +298,15 @@ window.PVS_DATA = {
       { label:"Q1/2026", values:{ "Điện Máy Xanh (DMX)":19.2, "Bách Hóa Xanh":24.9, "MWG hợp nhất":20.9 } },
       { label:"Q2/2026", values:{ "Điện Máy Xanh (DMX)":21.1, "Bách Hóa Xanh":24.4, "MWG hợp nhất":22.2 } }
     ],
+    // Biên lãi gộp theo mảng theo quý (bảng analyst FinSuccess gửi 14/12/2026) — chart segGM dạng đường như biên ròng; năm vẫn lấy từ marginSeries.
+    gmQuarterly: {
+      labels: ["Q1/2025","Q2/2025","Q3/2025","Q4/2025","Q1/2026","Q2/2026","Q3/2026"],
+      values: {
+        "Điện Máy Xanh (DMX)": [18.0,17.5,17.1,18.9,19.2,21.0,20.2],
+        "Bách Hóa Xanh":       [23.8,25.2,23.1,23.8,26.1,25.7,25.2],
+        "MWG hợp nhất":        [19.9,20.1,18.8,20.7,20.9,22.2,21.7]
+      }
+    },
     // Biên lãi ròng theo mảng theo quý (bảng analyst FinSuccess gửi 10/12/2026). Năm chưa có số cùng định nghĩa.
     netMarginTitle: "Biên lãi ròng theo mảng (%)",
     netMarginSeries: {
@@ -309,6 +318,7 @@ window.PVS_DATA = {
       }
     },
     nmNote: "Biên lãi ròng = LNST ÷ doanh thu thuần của từng mảng trong quý (riêng quý, không lũy kế). DMX gồm TGDĐ, ĐMX, TopZone, Erablue; BHX theo số MWG công bố cho chuỗi Bách Hóa Xanh. Dòng MWG hợp nhất (nét đứt) để đối chiếu. Số do analyst FinSuccess tổng hợp ngày 10/12/2026 từ BCTC, tài liệu họp NĐT và bản tin IR của MWG; khớp các mốc đã công bố: DMX Q2/26 8,1%, BHX Q1/26 2,9%, Q2/26 3,4%.\nNguồn: BCTC MWG, BCTC riêng CTCP ĐT Điện Máy Xanh, tài liệu NĐT MWG (analyst FinSuccess tổng hợp)",
+    gmNoteQ: "Quý: biên lãi gộp = LN gộp ÷ doanh thu thuần của từng mảng trong quý (riêng quý). DMX gồm TGDĐ, ĐMX, TopZone, Erablue; BHX là chuỗi Bách Hóa Xanh. Dòng MWG hợp nhất (nét đứt) để đối chiếu. Số do analyst FinSuccess tổng hợp ngày 14/12/2026 từ BCTC và tài liệu NĐT MWG. Năm 2024–2025: cách tính bên dưới.\nNguồn: BCTC MWG, BCTC riêng CTCP ĐT Điện Máy Xanh, tài liệu NĐT MWG (analyst FinSuccess tổng hợp)",
     gmNote: "Cách tính: DMX = LN gộp/DT thuần theo BCTC CTCP ĐT Điện Máy Xanh (2024: 17.089/93.357; 2025: 19.487/109.479; Q1/26: 6.241/32.542; Q2/26: 6.906/32.738). 'Bách Hóa Xanh' = phần dư MWG hợp nhất − DMX (2024: 10.410/40.985; 2025: 11.515/46.449; Q1/26: 3.469/13.920; Q2/26: 3.903/16.014) — gồm cả An Khang, AvaKids nên biên thật của BHX cao hơn chút. Dòng 'MWG hợp nhất' = biên gộp hợp nhất để đối chiếu (20,5% → 19,9% → 20,9% → 22,2%). Biên ròng đã công bố: DMX Q2/26 8,1%; BHX Q1/26 2,9%, Q2/26 3,4%.",
 
 
@@ -3161,6 +3171,21 @@ function renderSeg(){
       $('segGMAll').innerHTML='<details class="dd" open><summary>Toàn bộ kỳ có số liệu biên gộp</summary><div class="body"><div class="tbl-wrap"><table><tr><th>Kỳ</th>'+names.map(name=>'<th class="num">'+esc(name)+'</th>').join('')+'</tr>'+ms.map(row=>'<tr><td>'+esc(row.label)+'</td>'+names.map(name=>'<td class="num">'+(row.values[name]==null?'—':Number(row.values[name]).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%')+'</td>').join('')+'</tr>').join('')+'</table></div></div></details>';
     }
     $('segGMNote').textContent=s.gmNote||''; } else $('segGMCard').style.display='none';
+  // Biên gộp theo quý dạng đường như biên ròng (người dùng chốt 14/12/2026): có gmQuarterly thì dựng lại segGM bằng mkTS (Quý mặc định, Năm = các dòng năm của marginSeries).
+  const gq=s.gmQuarterly;
+  if(gq&&gq.labels?.length){ $('segGMCard').style.display=''; if(s.marginTitle)$('segGMTitle').textContent=s.marginTitle;
+    { const ex=Chart.getChart($('segGM')); if(ex) ex.destroy(); }
+    const isRefG=k=>/hợp nhất/i.test(k), keysG=Object.keys(gq.values);
+    const lineDs=(get)=>keysG.map(k=>{ const i=s.names.indexOf(k), col=isRefG(k)?GREY:CAT[(i<0?0:i)%CAT.length];
+      return {label:k,data:get(k),borderColor:col,backgroundColor:col,borderWidth:isRefG(k)?2:2.5,pointRadius:3,tension:0,fill:false,spanGaps:false,...(isRefG(k)?{borderDash:[6,4]}:{})}; });
+    const yrRows=(s.marginSeries||[]).filter(r=>/^\d{4}$/.test(r.label));
+    const spec={def:'q',q:{labels:gq.labels,datasets:lineDs(k=>gq.values[k])},cfg:(labels,datasets)=>({type:'line',data:{labels,datasets},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true}},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':Number(c.parsed.y).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%')}}},interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#EEF0F6'},ticks:{callback:v=>v+'%'}}}}})};
+    if(yrRows.length>=2) spec.y={labels:yrRows.map(r=>r.label),datasets:lineDs(k=>yrRows.map(r=>r.values[k]??null))};
+    mkTS('segGM',spec);
+    if(s.showMarginTable){ const rows=[...yrRows.map(r=>({label:r.label,v:k=>r.values[k]})),...gq.labels.map((l,j)=>({label:l,v:k=>gq.values[k][j]}))];
+      $('segGMAll').innerHTML='<details class="dd"><summary>Toàn bộ kỳ có số liệu biên gộp</summary><div class="body"><div class="tbl-wrap"><table><tr><th>Kỳ</th>'+keysG.map(k=>'<th class="num">'+esc(k)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><td>'+esc(r.label)+'</td>'+keysG.map(k=>{const v=r.v(k);return '<td class="num">'+(v==null?'—':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%')+'</td>';}).join('')+'</tr>').join('')+'</table></div></div></details>'; }
+    $('segGMNote').textContent=s.gmNoteQ||s.gmNote||''; }
   if(s.drivers&&Object.keys(s.drivers).length){ $('segDrivers').innerHTML='<tr><th>Mảng</th><th>Driver / điều cần theo dõi</th></tr>'+s.names.map(k=>`<tr><td><b>${esc(k)}</b></td><td style="font-size:12.5px">${esc(s.drivers[k]||'')}</td></tr>`).join(''); }
   else { $('segDriversCard').style.display='none'; if(!(s.netMarginSeries&&s.netMarginSeries.labels?.length))$('segGMCard').style.gridColumn='1/-1'; }
   // --- biên lãi ròng theo mảng (quý, dạng đường; đứng cạnh biên gộp) ---
@@ -12369,7 +12394,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='27af7ac90b9d',URL_JSON='./version.json';
+  const PAGE='',BUILD='d0d6b363568c',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
