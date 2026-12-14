@@ -3952,6 +3952,8 @@ const colors=['#2938A8','#59C5C8','#861C52','#FFD45D'];
 function card(parent,title,id,note){const el=document.createElement('div');el.className='card';el.innerHTML=`<h3 class="sub">${title}</h3><div class="chart tall"><canvas id="${id}"></canvas></div>${note?`<p class="note">${note}</p>`:''}`;parent.appendChild(el);return el;}
 function opts(labels,datasets,percent=false){return {type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+(percent?'%':'')}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>fmt(v)+(percent?'%':'')}}}}};}
 function renderBusiness(){const seg=document.getElementById('seg');if(!seg)return;
+ // Người dùng chốt 14/12/2026: bỏ mục 'Mạng lưới & hiệu suất cửa hàng' (Số cửa hàng theo chuỗi, DT/cửa hàng/tháng theo năm) — trùng 2 chart frtStores/frtPerStore phía trên.
+ {const ts=document.getElementById('tab3Stores');if(ts)ts.style.display='none';}
  const host=document.createElement('div');host.className='grid g2';host.style.marginBottom='16px';const first=seg.querySelector('.card'),fg=first.parentElement.classList.contains('grid')?first.parentElement:first;fg.parentElement.insertBefore(host,fg); // đặt ngang hàng lưới gốc, không lồng vào một ô của lưới
  card(host,'Mạng lưới cửa hàng cuối kỳ','frtStores','Số cuối kỳ; Q2/2026 chưa có snapshot cửa hàng được đối chiếu nên để trống.');
  const q=D.stores.quarterly,y={labels:D.stores.years,datasets:D.stores.series.map((s,i)=>({label:s.name,data:s.values,backgroundColor:colors[i],borderColor:colors[i],borderWidth:2,pointRadius:3}))},qq={labels:q.labels,datasets:q.series.map((s,i)=>({label:s.name,data:s.values,backgroundColor:colors[i],borderColor:colors[i],borderWidth:2,pointRadius:3}))};
@@ -11885,7 +11887,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='frt',BUILD='1243ccd8c960',URL_JSON='../version.json';
+  const PAGE='frt',BUILD='5d8b53d80188',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
