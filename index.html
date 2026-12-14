@@ -293,8 +293,8 @@ window.PVS_DATA = {
     showMarginTable: true,
     // Biên gộp DMX = BCTC riêng CTCP ĐT Điện Máy Xanh (CafeF). "Bách Hóa Xanh" ở đây = phần dư (MWG hợp nhất − DMX), gồm cả An Khang, AvaKids (~7% doanh thu phần dư)
     marginSeries: [
-      { label:"2024",    values:{ "Điện Máy Xanh (DMX)":18.3, "Bách Hóa Xanh":25.4, "MWG hợp nhất":20.5 } },
-      { label:"2025",    values:{ "Điện Máy Xanh (DMX)":17.8, "Bách Hóa Xanh":24.8, "MWG hợp nhất":19.9 } },
+      { label:"2024",    values:{ "Điện Máy Xanh (DMX)":18.3, "Bách Hóa Xanh":null, "MWG hợp nhất":20.5 } },
+      { label:"2025",    values:{ "Điện Máy Xanh (DMX)":17.8, "Bách Hóa Xanh":24.0, "MWG hợp nhất":19.9 } },
       { label:"Q1/2026", values:{ "Điện Máy Xanh (DMX)":19.2, "Bách Hóa Xanh":24.9, "MWG hợp nhất":20.9 } },
       { label:"Q2/2026", values:{ "Điện Máy Xanh (DMX)":21.1, "Bách Hóa Xanh":24.4, "MWG hợp nhất":22.2 } }
     ],
@@ -318,7 +318,7 @@ window.PVS_DATA = {
       }
     },
     nmNote: "Biên lãi ròng = LNST ÷ doanh thu thuần của từng mảng trong quý (riêng quý, không lũy kế). DMX gồm TGDĐ, ĐMX, TopZone, Erablue; BHX theo số MWG công bố cho chuỗi Bách Hóa Xanh. Dòng MWG hợp nhất (nét đứt) để đối chiếu. Số do analyst FinSuccess tổng hợp ngày 10/12/2026 từ BCTC, tài liệu họp NĐT và bản tin IR của MWG; khớp các mốc đã công bố: DMX Q2/26 8,1%, BHX Q1/26 2,9%, Q2/26 3,4%.\nNguồn: BCTC MWG, BCTC riêng CTCP ĐT Điện Máy Xanh, tài liệu NĐT MWG (analyst FinSuccess tổng hợp)",
-    gmNoteQ: "Quý: biên lãi gộp = LN gộp ÷ doanh thu thuần của từng mảng trong quý (riêng quý). DMX gồm TGDĐ, ĐMX, TopZone, Erablue; BHX là chuỗi Bách Hóa Xanh. Dòng MWG hợp nhất (nét đứt) để đối chiếu. Số do analyst FinSuccess tổng hợp ngày 14/12/2026 từ BCTC và tài liệu NĐT MWG. Năm 2024–2025: cách tính bên dưới.\nNguồn: BCTC MWG, BCTC riêng CTCP ĐT Điện Máy Xanh, tài liệu NĐT MWG (analyst FinSuccess tổng hợp)",
+    gmNoteQ: "Quý: biên lãi gộp = LN gộp ÷ doanh thu thuần của từng mảng trong quý (riêng quý). DMX gồm TGDĐ, ĐMX, TopZone, Erablue; BHX là chuỗi Bách Hóa Xanh. Dòng MWG hợp nhất (nét đứt) để đối chiếu. Số do analyst FinSuccess tổng hợp ngày 14/12/2026 từ BCTC và tài liệu NĐT MWG. Năm: DMX theo BCTC CTCP ĐT Điện Máy Xanh; BHX 2025 = bình quân 4 quý theo bảng quý, gia quyền theo doanh thu quý của chuỗi (doanh thu tháng × tỷ trọng) = 24,0%; BHX 2024 để trống vì chưa có số quý cùng cách tính. Năm 2024–2025 MWG hợp nhất và DMX: cách tính bên dưới.\nNguồn: BCTC MWG, BCTC riêng CTCP ĐT Điện Máy Xanh, tài liệu NĐT MWG (analyst FinSuccess tổng hợp)",
     gmNote: "Cách tính: DMX = LN gộp/DT thuần theo BCTC CTCP ĐT Điện Máy Xanh (2024: 17.089/93.357; 2025: 19.487/109.479; Q1/26: 6.241/32.542; Q2/26: 6.906/32.738). 'Bách Hóa Xanh' = phần dư MWG hợp nhất − DMX (2024: 10.410/40.985; 2025: 11.515/46.449; Q1/26: 3.469/13.920; Q2/26: 3.903/16.014) — gồm cả An Khang, AvaKids nên biên thật của BHX cao hơn chút. Dòng 'MWG hợp nhất' = biên gộp hợp nhất để đối chiếu (20,5% → 19,9% → 20,9% → 22,2%). Biên ròng đã công bố: DMX Q2/26 8,1%; BHX Q1/26 2,9%, Q2/26 3,4%.",
 
 
@@ -1000,7 +1000,7 @@ window.PVS_DATA.valuation=window.PVS_DATA.valuation||{};window.PVS_DATA.valuatio
 
 (function(v){var o=window.PVS_DATA;o=o["stores"]=o["stores"]||{};o=o["network"]=o["network"]||{};o["note"]=v;})("Số cửa hàng cuối kỳ. Năm: cuối năm 2019–2025, cột cuối là lũy kế năm hiện tại (11T/2026). Tháng: cuối tháng T12/2025, T2–T11/2026 theo báo cáo KQKD tháng của MWG (không có báo cáo riêng T1 vì T1+T2 gộp); Quý: cuối quý lấy từ tháng 3/6/9/12. TGDĐ gồm TopZone. T8/2026 báo cáo chỉ ghi nhóm DMX 3.314, không tách TGDĐ/ĐMX nên để trống; Erablue T8 = 181 + 126 cửa hàng mở mới 8T. Dòng DMX gồm = TGDĐ + ĐMX + Erablue (không cộng thêm). 11T/2026: ĐMX 2.000, TGDĐ 921 + TopZone 86 = 1.007, Erablue 404, nhóm DMX 3.411; BHX 4.626; An Khang 457; AvaKids 94; tổng 8.588.\nNguồn: MWG IR – báo cáo KQKD tháng (mwg.vn); bản tin nhà đầu tư DMX 10T và 11T/2026");
 
-(function(v){var o=window.PVS_DATA;o=o["segments"]=o["segments"]||{};o["marginSeries"]=v;})([{"label":"2024","values":{"Điện Máy Xanh (DMX)":18.3,"Bách Hóa Xanh":25.4,"MWG hợp nhất":20.5}},{"label":"2025","values":{"Điện Máy Xanh (DMX)":17.8,"Bách Hóa Xanh":24.8,"MWG hợp nhất":19.9}},{"label":"Q1/2026","values":{"Điện Máy Xanh (DMX)":19.2,"Bách Hóa Xanh":24.9,"MWG hợp nhất":20.9}},{"label":"Q2/2026","values":{"Điện Máy Xanh (DMX)":21.1,"Bách Hóa Xanh":24.4,"MWG hợp nhất":22.2}},{"label":"Q3/2026","values":{"Điện Máy Xanh (DMX)":20.2,"Bách Hóa Xanh":25.2,"MWG hợp nhất":21.7}}]);
+(function(v){var o=window.PVS_DATA;o=o["segments"]=o["segments"]||{};o["marginSeries"]=v;})([{"label":"2024","values":{"Điện Máy Xanh (DMX)":18.3,"Bách Hóa Xanh":null,"MWG hợp nhất":20.5}},{"label":"2025","values":{"Điện Máy Xanh (DMX)":17.8,"Bách Hóa Xanh":24.0,"MWG hợp nhất":19.9}},{"label":"Q1/2026","values":{"Điện Máy Xanh (DMX)":19.2,"Bách Hóa Xanh":24.9,"MWG hợp nhất":20.9}},{"label":"Q2/2026","values":{"Điện Máy Xanh (DMX)":21.1,"Bách Hóa Xanh":24.4,"MWG hợp nhất":22.2}},{"label":"Q3/2026","values":{"Điện Máy Xanh (DMX)":20.2,"Bách Hóa Xanh":25.2,"MWG hợp nhất":21.7}}]);
 
 (function(v){var o=window.PVS_DATA;o=o["financials"]=o["financials"]||{};o["asOf"]=v;})("Số liệu đến Q3/2026 (30/09/2026)");
 
@@ -12472,7 +12472,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='',BUILD='a48d390ea039',URL_JSON='./version.json';
+  const PAGE='',BUILD='5c104cc60b3f',URL_JSON='./version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
