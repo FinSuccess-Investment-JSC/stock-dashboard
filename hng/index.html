@@ -7766,7 +7766,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   var typeName = function (t) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === t) return TYPES[i][1]; return 'Short note'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   // Nội dung định dạng (bodyHtml) chỉ giữ thẻ/kiểu chữ an toàn; bản cũ chỉ có chữ thường (body).
-  var TAGS = /^(B|STRONG|I|EM|U|S|STRIKE|BR|P|DIV|SPAN|FONT|UL|OL|LI|H3|H4|A|BLOCKQUOTE|SUB|SUP|IMG)$/;
+  var TAGS = /^(B|STRONG|I|EM|U|S|STRIKE|BR|P|DIV|SPAN|FONT|UL|OL|LI|H3|H4|A|BLOCKQUOTE|SUB|SUP|IMG|TABLE|THEAD|TBODY|TR|TH|TD)$/;
   var IMGSRC = /^(data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=\s]+|https:\/\/[^\s"'<>]+)$/i;
   var CSS = /^(color|background-color|text-align|font-weight|font-style|text-decoration|text-decoration-line|font-size|text-transform)$/;
   function clean(html) {
@@ -7791,7 +7791,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     [].forEach.call(t.content.querySelectorAll('img'), function (i) { if (!i.getAttribute('src')) i.remove(); else i.removeAttribute('style'); });
     return t.innerHTML;
   }
-  if (!document.getElementById('fsjCss')) { var st = document.createElement('style'); st.id = 'fsjCss'; st.textContent = '.fsj-body h3,.fsj-ed h3{font-size:18px;color:#243878;margin:10px 0 4px}.fsj-body h4,.fsj-ed h4{font-size:15.5px;color:#243878;margin:8px 0 4px}.fsj-body p,.fsj-ed p{margin:0 0 6px}.fsj-body blockquote,.fsj-ed blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid #27AF95;background:#F8FAFC}.fsj-body ul,.fsj-body ol,.fsj-ed ul,.fsj-ed ol{margin:4px 0 6px;padding-left:22px}.fsj-item>summary::-webkit-details-marker{display:none}.fsj-item[open] .fsj-car{transform:rotate(90deg)}.fsj-item>summary:hover{background:#F8FAFC;border-radius:10px}.fsj-tb button:hover{border-color:#D6DDE8!important;background:#EEF2F7!important}.fsj-body img,.fsj-ed img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:6px;border:1px solid #E3E8F0;cursor:zoom-in}.fsj-body img[data-w=s],.fsj-ed img[data-w=s]{max-width:40%}.fsj-body img[data-w=m],.fsj-ed img[data-w=m]{max-width:70%}.fsj-ed img{cursor:pointer}.fsj-body,.fsj-ed{overflow-wrap:anywhere;min-width:0}.fsj-form,.fsj-form form{max-width:100%;min-width:0;box-sizing:border-box}.fsj-zoom{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px}.fsj-zoom img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff}'; document.head.appendChild(st); }
+  if (!document.getElementById('fsjCss')) { var st = document.createElement('style'); st.id = 'fsjCss'; st.textContent = '.fsj-body table,.fsj-ed table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:8px 0;font-size:13.5px;line-height:1.45}.fsj-body th,.fsj-ed th{text-align:left;font-size:12px;font-weight:600;color:#64748B}.fsj-body th,.fsj-body td,.fsj-ed th,.fsj-ed td{padding:7px 10px;border-bottom:1px solid #E3E8F0;vertical-align:top}.fsj-body h3,.fsj-ed h3{font-size:18px;color:#243878;margin:10px 0 4px}.fsj-body h4,.fsj-ed h4{font-size:15.5px;color:#243878;margin:8px 0 4px}.fsj-body p,.fsj-ed p{margin:0 0 6px}.fsj-body blockquote,.fsj-ed blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid #27AF95;background:#F8FAFC}.fsj-body ul,.fsj-body ol,.fsj-ed ul,.fsj-ed ol{margin:4px 0 6px;padding-left:22px}.fsj-item>summary::-webkit-details-marker{display:none}.fsj-item[open] .fsj-car{transform:rotate(90deg)}.fsj-item>summary:hover{background:#F8FAFC;border-radius:10px}.fsj-tb button:hover{border-color:#D6DDE8!important;background:#EEF2F7!important}.fsj-body img,.fsj-ed img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:6px;border:1px solid #E3E8F0;cursor:zoom-in}.fsj-body img[data-w=s],.fsj-ed img[data-w=s]{max-width:40%}.fsj-body img[data-w=m],.fsj-ed img[data-w=m]{max-width:70%}.fsj-ed img{cursor:pointer}.fsj-body,.fsj-ed{overflow-wrap:anywhere;min-width:0}.fsj-form,.fsj-form form{max-width:100%;min-width:0;box-sizing:border-box}.fsj-zoom{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px}.fsj-zoom img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff}'; document.head.appendChild(st); }
   var bodyHtml = function (e) { return e.bodyHtml ? clean(e.bodyHtml) : fmtBody(e.body); };
   var fmtBody = function (s) { return esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>'); };
   var fmtDate = function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || ''); };
@@ -7865,10 +7865,10 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
           + '<b style="color:#243878">' + fmtDate(e.date) + '</b>'
           + '<span style="border-radius:6px;padding:1px 8px;font-weight:600;' + (e.type === 'rumor' || e.type === 'risk' ? 'background:#FFF4D6;color:#8A6100' : 'background:#E6F6F6;color:#1D6F72') + '">' + esc(typeName(e.type)) + '</span>'
           + (e.author ? '<span>' + esc(e.author) + '</span>' : '')
-          + (e.status === 'draft' ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
+          + (e.status === 'draft' || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
           + (e.summaryError && unlocked() ? '<span style="color:#a33a48">AI chưa tóm tắt được: ' + esc(e.summaryError) + '</span>' : '')
           + (e.community ? '<span title="Đã đăng lên Cộng đồng fisc.vn" style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
-          + '<span class="fsj-adm" style="margin-left:auto;display:none;gap:10px">' + (e.status === 'draft' && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (canRedo(e) ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span></div>'
+          + '<span class="fsj-adm" style="margin-left:auto;display:none;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (e.status === 'draft' && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (canRedo(e) ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span></div>'
           + '<div style="font-weight:650;font-size:16px;color:#243878;margin:6px 0 0 20px">' + esc(e.title || (e.body || '').split('\n')[0].slice(0, 90)) + '</div></summary>'
           + '<div style="font-size:14.5px;line-height:1.6;color:#334155;padding:0 14px 14px 34px;border-top:1px solid #EEF2F7;padding-top:10px" class="fsj-body">' + bodyHtml(e) + (e.reportUrl && /^https:\/\//.test(e.reportUrl) ? '<p style="margin:10px 0 0"><a href="' + esc(e.reportUrl) + '" target="_blank" rel="noopener" style="display:inline-block;border-radius:8px;padding:7px 14px;background:#1D2678;color:#fff;font-weight:600;text-decoration:none">Đọc báo cáo đầy đủ →</a></p>' : '') + '</div></details>';
       }).join('') : '<p style="color:#64748B;margin:8px 0">' + (all.length ? 'Không có ghi chú khớp bộ lọc.' : C.empty) + '</p>')
@@ -8035,10 +8035,15 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   }
 
   function keepLocal(x) { try { var loc = JSON.parse(localStorage.getItem(KEY) || '{}'); loc[x.id] = x; localStorage.setItem(KEY, JSON.stringify(loc)); } catch (e) {} }
+  // Bản lưu trên máy mang cờ unsent tới khi GitLab nhận: gửi hỏng hoặc đóng trang giữa chừng thì hiện
+  // "Chưa gửi được" + nút Gửi lại, không báo nhầm "Chờ AI tóm tắt" (lỗi KDH 15/12/2026).
+  var sending = {};
+  function refresh() { if (!sec.querySelector('.fsj-form form')) render(); }   // đang mở form thì không vẽ lại, tránh mất chữ
   function save(x, attempt) {
     var R = window.fsAnalystRepo, api = window.fsAnalystApi, toast = window.fsAnalystToast || function () {};
     if (!R || !api) return;
-    keepLocal(x); render();
+    attempt = attempt || 0; delete x.unsent; sending[x.id] = true;
+    keepLocal(Object.assign({}, x, { unsent: true })); if (attempt) refresh(); else render();
     var path = '/repos/' + R.repo + '/contents/' + encodeURIComponent(TK) + '/' + C.file;
     toast('Đang đăng ghi chú…');
     api('GET', path + '?ref=' + R.branch).then(function (cur) {
@@ -8048,6 +8053,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       doc.entries.sort(function (a, b) { return (b.date + b.ts).localeCompare(a.date + a.ts); });
       return api('PUT', path, { message: C.commit + ' ' + TK + ': ' + (x.deleted ? 'xóa ' : '') + (x.title || x.date), content: R.b64encode(JSON.stringify(doc, null, 1) + '\n'), branch: R.branch, sha: cur ? cur.sha : undefined });
     }).then(function () {
+      delete sending[x.id]; keepLocal(x); refresh();
       // Bản sao công khai: giữ tombstone để lệnh xóa vẫn áp lên bản đã nhúng.
       var lp = '/repos/' + LIVE_REPO + '/contents/' + LIVE_PATH;
       return api('GET', lp + '?ref=main').catch(function () { return null; }).then(function (cur) {
@@ -8058,8 +8064,11 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     }).then(function (ok) {
       toast(x.needsSummary && !x.deleted ? 'Đã gửi. AI đọc và tóm tắt, bản nháp hiện sau khoảng 10–20 phút để bạn duyệt.' : ok ? 'Đã đăng. Mọi người thấy sau khoảng 1–5 phút.' : 'Đã đăng vào dữ liệu nguồn; trang công khai cập nhật khi build chạy (key chưa có quyền ghi repo website).');
     }).catch(function (e) {
-      if (e.status === 409 && !attempt) return save(x, 1);
-      toast('Chưa đăng được (' + (e.status === 401 || e.status === 403 ? 'key analyst không hợp lệ' : 'lỗi mạng') + '). Ghi chú vẫn lưu trên trình duyệt này, thử đăng lại sau.', false);
+      var auth = e.status === 401 || e.status === 403;
+      // GitLab có lúc từ chối khi nhánh vừa nhận commit khác: thử lại tối đa 4 lần, giãn dần.
+      if (!auth && attempt < 4) { setTimeout(function () { save(x, attempt + 1); }, 1500 * (attempt + 1)); return; }
+      delete sending[x.id]; refresh();
+      toast('Chưa đăng được (' + (e.status === 401 || e.status === 403 ? 'key analyst không hợp lệ' : 'lỗi mạng') + '). Ghi chú vẫn lưu trên trình duyệt này, bấm Gửi lại ở ghi chú để thử tiếp.', false);
     });
   }
 
@@ -8069,10 +8078,11 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     if (zi) { var z = document.createElement('div'); z.className = 'fsj-zoom'; z.innerHTML = '<img alt="">'; z.firstChild.src = zi.src; var close = function () { z.remove(); document.removeEventListener('keydown', esc1); }; var esc1 = function (k) { if (k.key === 'Escape') close(); }; z.onclick = close; document.addEventListener('keydown', esc1); document.body.appendChild(z); return; }
     if (f) { filter = f.dataset.f; render(); return; }
     if (t.closest('.fsj-new')) { (window.fsAnalystUnlock ? window.fsAnalystUnlock() : Promise.resolve(false)).then(function (ok) { if (ok) { render(); form(); } }); return; }
-    var id = t.getAttribute && (t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-ok') || t.getAttribute('data-redo'));
+    var id = t.getAttribute && (t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-ok') || t.getAttribute('data-redo') || t.getAttribute('data-send'));
     if (!id) return;
     ev.preventDefault();
     var e = entries().filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    if (t.hasAttribute('data-send')) { save(Object.assign({}, e, { ts: new Date().toISOString() })); return; }
     if (t.hasAttribute('data-ok')) { var a = Object.assign({}, e, { ts: new Date().toISOString(), approvedAt: today() }); delete a.status; delete a.files; save(a); return; }
     if (t.hasAttribute('data-edit') || t.hasAttribute('data-redo')) { form(e, t.hasAttribute('data-redo')); sec.scrollIntoView({ behavior: 'smooth' }); }
     else if (window.confirm('Xóa ghi chú này cho mọi người?')) save(Object.assign({}, e, { deleted: true, ts: new Date().toISOString() }));
@@ -11880,7 +11890,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='hng',BUILD='33a3d3c99b3c',URL_JSON='../version.json';
+  const PAGE='hng',BUILD='e16ee3e6e924',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
