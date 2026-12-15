@@ -199,7 +199,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <title>FinSuccess | QNS</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-window.PVS_DATA = {
+window.PVS_DATA = {"agmAttendance":{"title": "ĐHĐCĐ thường niên — số cổ đông dự họp & tỷ lệ đi họp", "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "shareholders": [1473, 1192, 1124, 911, 827, 763, 754, 727], "pct": [77.5, 62.6, 78.1, 64.3, 68.4, 71.1, 73.5, 76.8], "note": "Cột: số cổ đông được đại diện tại đại hội (gồm ủy quyền), theo biên bản dạng \"X đại biểu đại diện cho Y cổ đông\" — lấy Y (vd 2026: 147 đại biểu đại diện 727 cổ đông). Đường: tỷ lệ cổ phần có quyền biểu quyết dự họp.", "src": "Biên bản/Nghị quyết ĐHĐCĐ thường niên QNS 2019–2026"}, "empPay":{"asOf": "2026-12-15", "title": "Số lượng nhân viên & lương bình quân / người / năm", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "headcount": [4355, 4124, 3970, 4099, 3483, 4133, 4086, 3982], "laborCost": [566.038, 570.405, 576.766, 551.418, 603.744, 637.773, 646.394, 695.514], "note": "Cột: số nhân viên tại 31/12 (thuyết minh BCTC hợp nhất kiểm toán). Đường: chi phí nhân công (chi phí sản xuất kinh doanh theo yếu tố) ÷ số nhân viên cuối năm.", "src": "BCTC hợp nhất kiểm toán QNS 2018–2025"}, 
   governance: {
     foreignRoom: {"shares":150127036,"percent":40.83,"limitPct":50,"foreignHeldPct":9.17,"date":"2026-09-30","src":"https://nmquan.vn/data/ma/QNS/room-ngoai"},
   "asOf": "BCTN 2025; cổ đông 27/01/2026",
@@ -12549,7 +12549,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='qns',BUILD='e897358bc3ee',URL_JSON='../version.json';
+  const PAGE='qns',BUILD='b4a50ade5cf1',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
