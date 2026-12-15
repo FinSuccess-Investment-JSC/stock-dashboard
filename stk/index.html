@@ -4676,7 +4676,7 @@ function srcFor(card){
 function shortSrc(t){
  t=String(t||'').replace(/^(\s*Nguồn\s*:\s*)+/i,'').replace(/\bNguồn\s*:\s*/gi,'');
  const out=[];const add=x=>{x=x.trim();if(x&&!out.includes(x))out.push(x);};
- const NAMES=[[/vndirect\s*finfo|api-finfo/i,'VNDirect finfo'],[/vndirect(?!\s*finfo)/i,'VNDirect'],[/vietstock/i,'Vietstock'],[/simplize/i,'Simplize'],[/cafef/i,'CafeF'],[/cảng vụ/i,'Cảng vụ Hàng hải Hải Phòng'],[/ctck/i,'Báo cáo CTCK'],[/analyst|finsuccess/i,'FinSuccess'],[/\bHOSE\b|\bHNX\b|CBTT/i,'CBTT HOSE/HNX'],[/\bBCTN\b|thường niên/i,'BCTN'],[/ĐHĐCĐ/i,'NQ ĐHĐCĐ'],[/bản tin|IR\b/i,'IR doanh nghiệp']];
+ const NAMES=[[/vndirect\s*finfo|api-finfo/i,'VNDirect finfo'],[/vndirect(?!\s*finfo)/i,'VNDirect'],[/vietstock/i,'Vietstock'],[/simplize/i,'Simplize'],[/cafef/i,'CafeF'],[/cảng vụ/i,'Cảng vụ Hàng hải Hải Phòng'],[/ctck/i,'Báo cáo CTCK'],[/analyst|finsuccess/i,'FinSuccess'],[/\bHOSE\b|\bHNX\b|CBTT/i,'CBTT HOSE/HNX'],[/\bBCTN\b|báo cáo thường niên/i,'BCTN'],[/ĐHĐCĐ/i,'Tài liệu ĐHĐCĐ'],[/bản tin|IR\b/i,'IR doanh nghiệp']];
  t.split(/[;\n]/).forEach(part=>{
   const bc=part.match(/BCTC(\s+(hợp nhất|riêng))?/i);
   let hit=false;const orig=part;
@@ -6110,7 +6110,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
 </script>
 <script>
 // Tab Tài chính · sub-tab Cổ tức & Kế hoạch: 2 chart dùng chung, bật theo dữ liệu của từng mã.
-//  - PVS_DATA.agmAttendance {labels, shareholders, pct, title?, note?, src}
+//  - PVS_DATA.agmAttendance {labels, shareholders, pct, title?, note?, src, skipMissing?}
 //      cột = số cổ đông/đại biểu dự ĐHĐCĐ thường niên, đường = % cổ phần có quyền biểu quyết dự họp.
 //  - PVS_DATA.empPay {labels, headcount, laborCost (tỷ VND), title?, note?, src}
 //      cột = số nhân viên cuối năm, đường = chi phí nhân viên ÷ số nhân viên (triệu đ/người/năm).
@@ -6124,7 +6124,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   const anchor=(document.getElementById('bsTodoBox')||{}).closest?.('.card')||null;
   const P=D.financialProfile=D.financialProfile||{};P.layout=P.layout||{};P.layout.subTabs=P.layout.subTabs||{};
   const vi=(v,d)=>v==null?'chưa có':v.toLocaleString('vi-VN',d==null?{}:{minimumFractionDigits:d,maximumFractionDigits:d});
-  const missing=(b,keys)=>b.labels.filter((l,i)=>keys.some(k=>b[k][i]==null));
+  // skipMissing: năm không có số vì lý do đã ghi trong note (vd lấy ý kiến bằng văn bản) — không liệt kê là "chờ bổ sung".
+  const missing=(b,keys)=>b.labels.filter((l,i)=>!(b.skipMissing||[]).includes(l)&&keys.some(k=>b[k][i]==null));
 
   function card(key,defTitle,note){
     const el=document.createElement('div');el.className='card';el.id=key+'Card';el.style.marginTop='16px';
@@ -11926,7 +11927,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='stk',BUILD='a52fad354e94',URL_JSON='../version.json';
+  const PAGE='stk',BUILD='eaf98e8c105c',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
