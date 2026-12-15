@@ -7770,7 +7770,9 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
 // 11/12/2026: 5 loại cố định Short note · Analyst meeting · Tin đồn · KQKD · Báo cáo ('other' cũ hiện là Short note);
 // mục status:'draft' (AI soạn) chỉ analyst thấy, nút Duyệt bỏ status để đăng cho khách.
 // 15/12/2026: form có ô tải file (PDF/Word/PowerPoint/Excel/ảnh) → inbox/_nhatky/<MÃ>-<id>/ của repo nguồn (riêng tư);
-// mục needsSummary + files, job GitLab journal-summary đọc file, viết tóm tắt, xóa file, analyst duyệt.
+// mục needsSummary + files, job GitLab journal-summary đọc file, viết tóm tắt, analyst duyệt (file giữ tới khi duyệt).
+// Ô "Hướng dẫn cho AI" lưu huong-dan.txt cùng thư mục (không để trong ghi chú vì ghi chú nhúng vào trang công khai);
+// nút "Tóm tắt lại" ở nháp mở form kèm hướng dẫn lần trước.
 // Từ 10/11/2026 cùng engine dựng thêm mục "Catalyst & điểm cần theo dõi" cuối tab Catalyst & Sự kiện
 // (<MÃ>/catalyst-notes.json → PVS_DATA.catalystNotes), cùng định dạng soạn thảo.
 (function () {
@@ -7782,6 +7784,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   var TYPES = C.types;
   var FILE_EXT = ['pdf', 'docx', 'pptx', 'xlsx', 'txt', 'png', 'jpg', 'jpeg', 'webp'], MAX_FILES = 5, MAX_FILE = 40 * 1024 * 1024;
   var FILE_HINT = 'PDF, Word, PowerPoint, Excel hoặc ảnh; tối đa 5 file, mỗi file 40 MB. Khách không thấy file; bản tóm tắt là nháp, bạn duyệt rồi mới đăng.';
+  var GUIDE_HINT = 'Trình tự, trọng tâm, độ dài bạn muốn. Để trống thì AI viết một đoạn 4–6 câu. Khách không thấy phần này.';
   var typeName = function (t) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === t) return TYPES[i][1]; return 'Short note'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   // Nội dung định dạng (bodyHtml) chỉ giữ thẻ/kiểu chữ an toàn; bản cũ chỉ có chữ thường (body).
@@ -7887,16 +7890,17 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
           + (e.status === 'draft' ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
           + (e.summaryError && unlocked() ? '<span style="color:#a33a48">AI chưa tóm tắt được: ' + esc(e.summaryError) + '</span>' : '')
           + (e.community ? '<span title="Đã đăng lên Cộng đồng fisc.vn" style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
-          + '<span class="fsj-adm" style="margin-left:auto;display:none;gap:10px">' + (e.status === 'draft' && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span></div>'
+          + '<span class="fsj-adm" style="margin-left:auto;display:none;gap:10px">' + (e.status === 'draft' && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (canRedo(e) ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span></div>'
           + '<div style="font-weight:650;font-size:16px;color:#243878;margin:6px 0 0 20px">' + esc(e.title || (e.body || '').split('\n')[0].slice(0, 90)) + '</div></summary>'
           + '<div style="font-size:14.5px;line-height:1.6;color:#334155;padding:0 14px 14px 34px;border-top:1px solid #EEF2F7;padding-top:10px" class="fsj-body">' + bodyHtml(e) + (e.reportUrl && /^https:\/\//.test(e.reportUrl) ? '<p style="margin:10px 0 0"><a href="' + esc(e.reportUrl) + '" target="_blank" rel="noopener" style="display:inline-block;border-radius:8px;padding:7px 14px;background:#1D2678;color:#fff;font-weight:600;text-decoration:none">Đọc báo cáo đầy đủ →</a></p>' : '') + '</div></details>';
       }).join('') : '<p style="color:#64748B;margin:8px 0">' + (all.length ? 'Không có ghi chú khớp bộ lọc.' : C.empty) + '</p>')
       + '<p style="font-size:12px;color:#64748B;margin:12px 0 0">' + C.foot + '</p></div>';
     if (unlocked()) sec.querySelectorAll('.fsj-adm').forEach(function (x) { x.style.display = 'inline-flex'; });
   }
+  function canRedo(e) { return !!C.reports && e.status === 'draft' && !e.needsSummary && !!((e.files && e.files.length) || e.reportUrl); }
   function unlocked() { try { return !!localStorage.getItem('fs_analyst_token'); } catch (e) { return false; } }
 
-  function form(e) {
+  function form(e, redo) {
     e = e || { id: '', date: today(), type: TYPES.some(function (t) { return t[0] === filter; }) ? filter : TYPES[0][0], title: '', body: '', author: (localStorage.getItem('fs_journal_author') || '') };
     var box = sec.querySelector('.fsj-form'), inp = 'width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #D6DDE8;border-radius:8px;font:inherit;font-size:14px';
     box.innerHTML = '<form style="background:#F8FAFC;border:1px solid #E1E6EE;border-radius:10px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px">'
@@ -7905,7 +7909,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       + '<label>Loại<select name="type" style="' + inp + '">' + TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === e.type ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>'
       + '<label>Người viết<input name="author" value="' + esc(e.author) + '" placeholder="Tên analyst" style="' + inp + '"></label></div>'
       + (C.reports ? '<label class="fsj-rpt">Link báo cáo (trang Business report, hoặc link OneDrive “Bất kỳ ai có liên kết – Xem” tới file PDF)<input name="reportUrl" type="url" value="' + esc(e.reportUrl || '') + '" placeholder="https://1drv.ms/… hoặc https://pages.fisc.vn/…" style="' + inp + '"></label>' : '')
-      + (C.reports ? '<label class="fsj-up">Tải file lên để AI đọc và tóm tắt<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn" style="display:block;color:#64748B;font-size:12.5px;margin-top:4px">' + FILE_HINT + '</span></label>' : '')
+      + (C.reports ? '<label class="fsj-up">Tải file lên để AI đọc và tóm tắt<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn" style="display:block;color:#64748B;font-size:12.5px;margin-top:4px">' + FILE_HINT + '</span></label>'
+        + '<label>Hướng dẫn cho AI (không bắt buộc)<textarea name="guide" rows="4" placeholder="vd. Đi theo flow: KQKD quý → nguyên nhân biên giảm → kế hoạch 2027 → rủi ro. Gạch đầu dòng, bỏ phần giới thiệu công ty." style="' + inp + ';resize:vertical"></textarea><span class="fsj-gn" style="display:block;color:#64748B;font-size:12.5px;margin-top:4px">' + GUIDE_HINT + '</span></label>' : '')
       + '<label>Tiêu đề<input name="title" value="' + esc(e.title) + '" placeholder="' + C.titlePh + '" style="' + inp + '"></label>'
       + '<div>Nội dung<div class="fsj-tb" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0;padding:6px;border:1px solid #D6DDE8;border-bottom:0;border-radius:8px 8px 0 0;background:#fff">'
       + [['undo','↶','Hoàn tác (Ctrl+Z)'],['redo','↷','Làm lại'],['|'],['bold','<b>B</b>','In đậm (Ctrl+B)'],['italic','<i>I</i>','In nghiêng (Ctrl+I)'],['underline','<u>U</u>','Gạch chân (Ctrl+U)'],['strikeThrough','<s>S</s>','Gạch ngang'],['upper','AA','IN HOA vùng chọn'],['lower','aa','chữ thường vùng chọn'],['|'],['img','🖼','Chèn ảnh (hoặc dán/kéo thả ảnh vào khung). Bấm ảnh để đổi cỡ nhỏ/vừa/lớn'],['|'],['h3','H1','Tiêu đề lớn'],['h4','H2','Tiêu đề nhỏ'],['p','¶','Đoạn thường'],['big','A+','Chữ to hơn'],['small','A−','Chữ nhỏ hơn'],['|'],['insertUnorderedList','•','Danh sách chấm'],['insertOrderedList','1.','Danh sách số'],['outdent','⇤','Giảm thụt lề'],['indent','⇥','Tăng thụt lề'],['blockquote','❝','Trích dẫn'],['|'],['justifyLeft','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="0" y1="4" x2="9" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="0" y1="11" x2="9" y2="11"/></svg>','Căn trái'],['justifyCenter','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="2" y1="4" x2="11" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="2" y1="11" x2="11" y2="11"/></svg>','Căn giữa'],['justifyRight','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="5" y1="4" x2="14" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="5" y1="11" x2="14" y2="11"/></svg>','Căn phải'],['|'],['link','🔗','Chèn link'],['removeFormat','⌫','Xóa định dạng']].map(function (b) {
@@ -7933,25 +7938,43 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       if (fs.some(function (x) { return !x.size; })) return 'Có file rỗng, chọn lại file.';
       return '';
     };
+    var guide = f.guide, gn = box.querySelector('.fsj-gn'), oldGuide = '', guideSha;
+    var gpath = e.id ? 'inbox/_nhatky/' + TK + '-' + e.id + '/huong-dan.txt' : '';
+    var hasSource = function () { return picked().length || (e.files && e.files.length) || (f.type.value === 'report' && f.reportUrl && /^https:\/\//.test(f.reportUrl.value.trim())); };
+    // Cần AI chạy: có file mới, đang tóm tắt lại, hoặc vừa ghi/sửa hướng dẫn.
+    var wantsAI = function () { return !!(picked().length || redo || (guide && guide.value.trim() && guide.value.trim() !== oldGuide)); };
     var upState = function () {
-      var n = picked().length, err = badFiles();
+      var n = wantsAI(), err = badFiles();
       upn.textContent = err || FILE_HINT; upn.style.color = err ? '#a33a48' : '#64748B';
       send.textContent = n ? 'Gửi AI tóm tắt' : 'Đăng cho mọi người';
     };
     if (up) up.addEventListener('change', upState);
+    if (guide) guide.addEventListener('input', function () { gn.textContent = GUIDE_HINT; gn.style.color = '#64748B'; upState(); });
+    var guideReady = Promise.resolve();
+    if (guide && gpath && (e.files || e.reportUrl) && window.fsAnalystApi) {
+      guideReady = window.fsAnalystApi('GET', '/repos/' + window.fsAnalystRepo.repo + '/contents/' + gpath + '?ref=' + window.fsAnalystRepo.branch).then(function (r) {
+        if (!r || !r.content) return;
+        guideSha = r.sha; oldGuide = window.fsAnalystRepo.b64decode(r.content).trim();
+        if (!guide.value) guide.value = oldGuide;
+        upState();
+      }).catch(function () {});
+    }
+    upState();
     f.onsubmit = function (ev) {
       ev.preventDefault();
       if (send.disabled) return;
       var files = picked(); if (files.length && badFiles()) { up.focus(); return; }
+      var ai = wantsAI(), gtxt = guide ? guide.value.trim() : '';
+      if (ai && !hasSource()) { gn.textContent = 'Cần có file hoặc link báo cáo để AI đọc. Chọn file ở trên, hoặc xóa phần hướng dẫn để đăng như ghi chú thường.'; gn.style.color = '#a33a48'; guide.focus(); return; }
       var x = { id: e.id || (C.idPrefix + Date.now().toString(36)), date: f.date.value, type: f.type.value, title: f.title.value.trim(), body: '', bodyHtml: clean(ed.innerHTML), author: f.author.value.trim(), ts: new Date().toISOString() };
       if (e.status) x.status = e.status; if (e.src) x.src = e.src; if (e.reportUrl) x.reportUrl = e.reportUrl; if (e.summary) x.summary = e.summary;
-      if (e.needsSummary) { x.needsSummary = true; if (e.files) x.files = e.files; }
-      if (f.reportUrl && x.type === 'report') { var ru = f.reportUrl.value.trim(); if (ru && /^https:\/\//.test(ru)) { if (ru !== e.reportUrl) { x.reportUrl = ru; delete x.summary; x.needsSummary = true; x.status = 'draft'; } } else delete x.reportUrl; }
+      if (e.needsSummary) x.needsSummary = true; if (e.files) x.files = e.files;
+      if (f.reportUrl && x.type === 'report') { var ru = f.reportUrl.value.trim(); if (ru && /^https:\/\//.test(ru)) { if (ru !== e.reportUrl) { x.reportUrl = ru; x.needsSummary = true; x.status = 'draft'; } } else delete x.reportUrl; }
       x.community = !!(f.community && f.community.checked);
       if (C.fb) x.facebook = !!(f.facebook && f.facebook.checked) && x.type !== 'rumor';
       x.body = ed.innerText.trim(); if (!x.body && !ed.querySelector('img') && !x.reportUrl && !files.length && !x.files) { ed.focus(); return; }
       try { localStorage.setItem('fs_journal_author', x.author); } catch (er) {}
-      if (!files.length) { save(x); return; }
+      if (!ai) { save(x); return; }
       // Tên file trong repo là số thứ tự: mục ghi chú được nhúng vào trang công khai nên không để lộ tên file gốc.
       var R = window.fsAnalystRepo, api = window.fsAnalystApi, toast = window.fsAnalystToast || function () {};
       if (!R || !api) return;
@@ -7965,12 +7988,17 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
           var fp = dir + run + '-' + (i + 1) + '.' + ext(file.name);
           return api('PUT', '/repos/' + R.repo + '/contents/' + fp, { message: C.commit + ' ' + TK + ': file chờ tóm tắt', content: b64, branch: R.branch }).then(function () { paths.push(fp); });
         });
-      }, Promise.resolve()).then(function () {
-        x.files = (x.files || []).concat(paths); x.needsSummary = true; x.status = 'draft'; delete x.summary; x.ts = new Date().toISOString();
+      }, guideReady).then(function () {
+        if (gtxt === oldGuide) return;
+        send.textContent = 'Đang gửi hướng dẫn…';
+        return api('PUT', '/repos/' + R.repo + '/contents/' + dir + 'huong-dan.txt', { message: C.commit + ' ' + TK + ': hướng dẫn AI tóm tắt', content: R.b64encode(gtxt + '\n'), branch: R.branch, sha: guideSha });
+      }).then(function () {
+        if (paths.length) x.files = (x.files || []).concat(paths);
+        x.needsSummary = true; x.status = 'draft'; x.ts = new Date().toISOString();
         save(x);
       }).catch(function (er) {
         send.disabled = false; upState();
-        toast('Chưa tải được file (' + (er && (er.status === 401 || er.status === 403) ? 'key analyst không hợp lệ' : er && er.status === 413 ? 'file quá lớn' : 'lỗi mạng') + '). Nội dung vẫn còn trong khung, bấm gửi lại.', false);
+        toast('Chưa gửi được cho AI (' + (er && (er.status === 401 || er.status === 403) ? 'key analyst không hợp lệ' : er && er.status === 413 ? 'file quá lớn' : 'lỗi mạng') + '). Nội dung vẫn còn trong khung, bấm gửi lại.', false);
       });
     };
     var ed = box.querySelector('.fsj-ed'), saved = null;
@@ -8025,7 +8053,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       keepSel();
     });
     tb.addEventListener('input', function (ev) { var k = ev.target.dataset.color; if (!k) return; restore(); if (!document.execCommand(k, false, ev.target.value) && k === 'hiliteColor') document.execCommand('backColor', false, ev.target.value); keepSel(); });
-    ed.focus();
+    if (redo && guide) guide.focus(); else ed.focus();
   }
 
   function keepLocal(x) { try { var loc = JSON.parse(localStorage.getItem(KEY) || '{}'); loc[x.id] = x; localStorage.setItem(KEY, JSON.stringify(loc)); } catch (e) {} }
@@ -8063,12 +8091,12 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     if (zi) { var z = document.createElement('div'); z.className = 'fsj-zoom'; z.innerHTML = '<img alt="">'; z.firstChild.src = zi.src; var close = function () { z.remove(); document.removeEventListener('keydown', esc1); }; var esc1 = function (k) { if (k.key === 'Escape') close(); }; z.onclick = close; document.addEventListener('keydown', esc1); document.body.appendChild(z); return; }
     if (f) { filter = f.dataset.f; render(); return; }
     if (t.closest('.fsj-new')) { (window.fsAnalystUnlock ? window.fsAnalystUnlock() : Promise.resolve(false)).then(function (ok) { if (ok) { render(); form(); } }); return; }
-    var id = t.getAttribute && (t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-ok'));
+    var id = t.getAttribute && (t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-ok') || t.getAttribute('data-redo'));
     if (!id) return;
     ev.preventDefault();
     var e = entries().filter(function (x) { return x.id === id; })[0]; if (!e) return;
-    if (t.hasAttribute('data-ok')) { var a = Object.assign({}, e, { ts: new Date().toISOString(), approvedAt: today() }); delete a.status; save(a); return; }
-    if (t.hasAttribute('data-edit')) { form(e); sec.scrollIntoView({ behavior: 'smooth' }); }
+    if (t.hasAttribute('data-ok')) { var a = Object.assign({}, e, { ts: new Date().toISOString(), approvedAt: today() }); delete a.status; delete a.files; save(a); return; }
+    if (t.hasAttribute('data-edit') || t.hasAttribute('data-redo')) { form(e, t.hasAttribute('data-redo')); sec.scrollIntoView({ behavior: 'smooth' }); }
     else if (window.confirm('Xóa ghi chú này cho mọi người?')) save(Object.assign({}, e, { deleted: true, ts: new Date().toISOString() }));
   });
   sec.addEventListener('toggle', function (ev) { var d = ev.target; if (d.classList && d.classList.contains('fsj-item') && !q) openIds[d.dataset.id] = d.open; }, true);
@@ -11874,7 +11902,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='msr',BUILD='4fa4f6b4c5eb',URL_JSON='../version.json';
+  const PAGE='msr',BUILD='e844a1870f71',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
