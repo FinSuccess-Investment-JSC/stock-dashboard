@@ -7875,10 +7875,10 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   // Phần đính kèm trong form: danh sách hiện có + file mới + link. onerr nhận câu báo lỗi.
   function editor(host, list) {
     var items = (list || []).filter(valid).map(function (a) { return Object.assign({}, a); });
-    host.innerHTML = '<div class="fsn-e"><b>Đính kèm cho mọi người đọc</b><div class="fsn-r"></div><div class="fsn-b"><button type="button" data-a="file">＋ File PDF, Word, HTML</button><button type="button" data-a="link">＋ Link</button></div>'
+    host.innerHTML = '<div class="fsn-e"><b>Đính kèm cho khách đọc <em>không bắt buộc</em></b><div class="fsn-r"></div><div class="fsn-b"><button type="button" data-a="file">＋ File PDF, Word, HTML</button><button type="button" data-a="link">＋ Link</button></div>'
       + '<span class="fsn-h"></span><input type="file" multiple hidden accept=".pdf,.docx,.html,.htm"></div>';
     var rows = host.querySelector('.fsn-r'), hint = host.querySelector('.fsn-h'), pick = host.querySelector('input[type=file]');
-    var HINT = 'Hiện ngay trong ghi chú, ai mở trang cũng đọc và tải được. Tối đa ' + MAXN + ' mục, mỗi file 20 MB. Không đính kèm báo cáo của CTCK khác.';
+    var HINT = 'Hiện trong ghi chú, khách đọc và tải được. Tối đa ' + MAXN + ' mục, mỗi file 20 MB. Không đính kèm báo cáo của CTCK khác.';
     var say = function (t) { hint.textContent = t || HINT; hint.style.color = t ? '#a33a48' : ''; };
     var draw = function () {
       rows.innerHTML = items.map(function (a, i) {
@@ -7961,8 +7961,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   var TK = D.meta.ticker, KEY = C.localKey + TK;
   var TYPES = C.types, FN = window.FSNoteFiles;
   var FILE_EXT = ['pdf', 'docx', 'pptx', 'xlsx', 'txt', 'png', 'jpg', 'jpeg', 'webp'], MAX_FILES = 5, MAX_FILE = 40 * 1024 * 1024;
-  var FILE_HINT = 'PDF, Word, PowerPoint, Excel hoặc ảnh; tối đa 5 file, mỗi file 40 MB. Bản tóm tắt là nháp, bạn duyệt rồi mới đăng.';
-  var GUIDE_HINT = 'Trình tự, trọng tâm, độ dài bạn muốn. Để trống thì AI viết một đoạn 4–6 câu. Khách không thấy phần này.';
+  var FILE_HINT = 'PDF, Word, PowerPoint, Excel hoặc ảnh; tối đa 5 file, mỗi file 40 MB. Khách không thấy file này.';
+  var GUIDE_HINT = 'Để trống thì AI viết một đoạn 4–6 câu.';
   var typeName = function (t) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === t) return TYPES[i][1]; return 'Short note'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   // Nội dung định dạng (bodyHtml) chỉ giữ thẻ/kiểu chữ an toàn; bản cũ chỉ có chữ thường (body).
@@ -8002,7 +8002,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     var a = r[0] || r[1] || 1, b = r[1] || r[0] || 1, w = Math.max(0.3, Math.min(0.7, a / (a + b)));
     sl[0].style.flex = w.toFixed(4) + ' 1 0px'; sl[1].style.flex = (1 - w).toFixed(4) + ' 1 0px';
   }
-  if (!document.getElementById('fsjCss')) { var st = document.createElement('style'); st.id = 'fsjCss'; st.textContent = '.fsj-body table,.fsj-ed table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:8px 0;font-size:13.5px;line-height:1.45}.fsj-body th,.fsj-ed th{text-align:left;font-size:12px;font-weight:600;color:#64748B}.fsj-body th,.fsj-body td,.fsj-ed th,.fsj-ed td{padding:7px 10px;border-bottom:1px solid #E3E8F0;vertical-align:top}.fsj-body h3,.fsj-ed h3{font-size:18px;color:#243878;margin:10px 0 4px}.fsj-body h4,.fsj-ed h4{font-size:15.5px;color:#243878;margin:8px 0 4px}.fsj-body p,.fsj-ed p{margin:0 0 6px}.fsj-body blockquote,.fsj-ed blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid #27AF95;background:#F8FAFC}.fsj-body ul,.fsj-body ol,.fsj-ed ul,.fsj-ed ol{margin:4px 0 6px;padding-left:22px}.fsj-item>summary::-webkit-details-marker{display:none}.fsj-item[open] .fsj-car{transform:rotate(90deg)}.fsj-item>summary:hover{background:#F8FAFC;border-radius:10px}.fsj-tb button:hover{border-color:#D6DDE8!important;background:#EEF2F7!important}.fsj-body img,.fsj-ed img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:6px;border:1px solid #E3E8F0;cursor:zoom-in}.fsj-body img[data-w=s],.fsj-ed img[data-w=s]{max-width:40%}.fsj-body img[data-w=m],.fsj-ed img[data-w=m]{max-width:70%}.fsj-ed img{cursor:pointer}.fsj-body,.fsj-ed{overflow-wrap:anywhere;min-width:0}.fsj-form,.fsj-form form{max-width:100%;min-width:0;box-sizing:border-box}.fsj-body [data-fr],.fsj-ed [data-fr]{display:flex;gap:10px;margin:12px 0;position:relative}.fsj-body [data-sl],.fsj-ed [data-sl]{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;position:relative}.fsj-body [data-sl] img,.fsj-ed [data-sl] img{width:100%;max-width:100%;height:auto;max-height:620px;object-fit:contain;margin:0;box-sizing:border-box}@media(max-width:600px){.fsj-body [data-fr]{flex-direction:column}.fsj-body [data-sl]{flex:none!important}}.fsj-ed [data-sl]{cursor:pointer;border-radius:8px;outline:0;user-select:none;-webkit-user-select:none}.fsj-ed [data-sl]:not([data-r]){min-height:170px;border:2px dashed #B9C4D6;background:#F8FAFC}.fsj-ed [data-sl]:not([data-r])::before{content:"Bấm chọn khung rồi Ctrl/⌘+V để dán ảnh\\A Nhấp đúp để chọn file · hoặc kéo thả ảnh vào";white-space:pre-line;text-align:center;font-size:13px;line-height:1.7;color:#64748B;padding:10px}.fsj-ed [data-sl].on{box-shadow:0 0 0 3px #59C5C8}.fsj-ed [data-sl].on:not([data-r]){border-color:#27AF95;background:#E6F6F6}.fsj-ed [data-sl].on:not([data-r])::before{content:"Đang chọn khung này: Ctrl/⌘+V để dán ảnh\\A Nhấp đúp để chọn file · hoặc kéo thả ảnh vào";color:#1D2678;font-weight:600}.fsj-ed [data-sl].busy{opacity:.5}.fsj-frb{position:absolute;top:8px;right:8px;z-index:2;display:none;gap:4px}.fsj-ed [data-fr]:hover .fsj-frb,.fsj-ed [data-fr]:focus-within .fsj-frb{display:flex}.fsj-frb button{height:26px;padding:0 9px;border:1px solid #D6DDE8;border-radius:6px;background:#fff;color:#243878;font:600 12px Inter,Arial,sans-serif;cursor:pointer}.fsj-frb button::before{content:attr(data-t)}.fsj-zoom{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px}.fsj-zoom img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff}'; document.head.appendChild(st); }
+  if (!document.getElementById('fsjCss')) { var st = document.createElement('style'); st.id = 'fsjCss'; st.textContent = '.fsj-body table,.fsj-ed table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:8px 0;font-size:13.5px;line-height:1.45}.fsj-body th,.fsj-ed th{text-align:left;font-size:12px;font-weight:600;color:#64748B}.fsj-body th,.fsj-body td,.fsj-ed th,.fsj-ed td{padding:7px 10px;border-bottom:1px solid #E3E8F0;vertical-align:top}.fsj-body h3,.fsj-ed h3{font-size:18px;color:#243878;margin:10px 0 4px}.fsj-body h4,.fsj-ed h4{font-size:15.5px;color:#243878;margin:8px 0 4px}.fsj-body p,.fsj-ed p{margin:0 0 6px}.fsj-body blockquote,.fsj-ed blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid #27AF95;background:#F8FAFC}.fsj-body ul,.fsj-body ol,.fsj-ed ul,.fsj-ed ol{margin:4px 0 6px;padding-left:22px}.fsj-item>summary::-webkit-details-marker{display:none}.fsj-item[open] .fsj-car{transform:rotate(90deg)}.fsj-item>summary:hover{background:#F8FAFC;border-radius:10px}.fsj-tb button:hover{border-color:#D6DDE8!important;background:#EEF2F7!important}.fsj-body img,.fsj-ed img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:6px;border:1px solid #E3E8F0;cursor:zoom-in}.fsj-body img[data-w=s],.fsj-ed img[data-w=s]{max-width:40%}.fsj-body img[data-w=m],.fsj-ed img[data-w=m]{max-width:70%}.fsj-ed img{cursor:pointer}.fsj-body,.fsj-ed{overflow-wrap:anywhere;min-width:0}.fsj-form,.fsj-form form{max-width:100%;min-width:0;box-sizing:border-box}.fsj-body [data-fr],.fsj-ed [data-fr]{display:flex;gap:10px;margin:12px 0;position:relative}.fsj-body [data-sl],.fsj-ed [data-sl]{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;position:relative}.fsj-body [data-sl] img,.fsj-ed [data-sl] img{width:100%;max-width:100%;height:auto;max-height:620px;object-fit:contain;margin:0;box-sizing:border-box}@media(max-width:600px){.fsj-body [data-fr]{flex-direction:column}.fsj-body [data-sl]{flex:none!important}}.fsj-ed [data-sl]{cursor:pointer;border-radius:8px;outline:0;user-select:none;-webkit-user-select:none}.fsj-ed [data-sl]:not([data-r]){min-height:170px;border:2px dashed #B9C4D6;background:#F8FAFC}.fsj-ed [data-sl]:not([data-r])::before{content:"Bấm chọn khung rồi Ctrl/⌘+V để dán ảnh\\A Nhấp đúp để chọn file · hoặc kéo thả ảnh vào";white-space:pre-line;text-align:center;font-size:13px;line-height:1.7;color:#64748B;padding:10px}.fsj-ed [data-sl].on{box-shadow:0 0 0 3px #59C5C8}.fsj-ed [data-sl].on:not([data-r]){border-color:#27AF95;background:#E6F6F6}.fsj-ed [data-sl].on:not([data-r])::before{content:"Đang chọn khung này: Ctrl/⌘+V để dán ảnh\\A Nhấp đúp để chọn file · hoặc kéo thả ảnh vào";color:#1D2678;font-weight:600}.fsj-ed [data-sl].busy{opacity:.5}.fsj-frb{position:absolute;top:8px;right:8px;z-index:2;display:none;gap:4px}.fsj-ed [data-fr]:hover .fsj-frb,.fsj-ed [data-fr]:focus-within .fsj-frb{display:flex}.fsj-frb button{height:26px;padding:0 9px;border:1px solid #D6DDE8;border-radius:6px;background:#fff;color:#243878;font:600 12px Inter,Arial,sans-serif;cursor:pointer}.fsj-frb button::before{content:attr(data-t)}.fsj-zoom{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px}.fsj-fm label,.fsj-lb{font-size:13.5px;font-weight:600;color:#243878}.fsj-fm label>input,.fsj-fm label>select,.fsj-fm label>textarea{margin-top:4px;font-weight:400!important;color:#334155}.fsj-fm label>input:not([type=file]):not([type=checkbox]),.fsj-fm label>select{height:40px}.fsj-fm em{font-style:normal;font-weight:400;color:#64748B;font-size:12.5px}.fsj-hint{display:block;margin-top:4px;color:#64748B;font-size:12.5px;font-weight:400}.fsj-ai{display:grid;gap:14px}.fsj-mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.fsj-mode button{text-align:left;padding:10px 14px;border:1px solid #D6DDE8;border-radius:10px;background:#fff;color:#243878;font:inherit;cursor:pointer}.fsj-mode b{display:block;font-size:14.5px;font-weight:600}.fsj-mode span{font-size:12.5px;color:#64748B}.fsj-mode button.on{border-color:#1D2678;box-shadow:inset 0 0 0 1px #1D2678;background:#EEF1FB}.fsj-up input::file-selector-button{margin-right:10px;padding:5px 12px;border:1px solid #D6DDE8;border-radius:6px;background:#F8FAFC;color:#243878;font:600 13px Inter,Arial,sans-serif;cursor:pointer}.fsj-zoom img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff}'; document.head.appendChild(st); }
   var bodyHtml = function (e) { return e.bodyHtml ? clean(e.bodyHtml) : fmtBody(e.body); };
   var fmtBody = function (s) { return esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>'); };
   var fmtDate = function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || ''); };
@@ -8093,32 +8093,34 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   function form(e, redo) {
     e = e || { id: '', date: today(), type: TYPES.some(function (t) { return t[0] === filter; }) ? filter : TYPES[0][0], title: '', body: '', author: (localStorage.getItem('fs_journal_author') || '') };
     var box = sec.querySelector('.fsj-form'), inp = 'width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #D6DDE8;border-radius:8px;font:inherit;font-size:14px';
-    box.innerHTML = '<form style="background:#F8FAFC;border:1px solid #E1E6EE;border-radius:10px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px">'
+    box.innerHTML = '<form class="fsj-fm" style="background:#F8FAFC;border:1px solid #E1E6EE;border-radius:10px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px">'
+      + (C.reports ? '<div class="fsj-mode" role="group" aria-label="Cách soạn ghi chú"><button type="button" data-m="self"><b>Tự viết</b><span>Bấm đăng là lên trang</span></button><button type="button" data-m="ai"><b>AI tóm tắt tài liệu</b><span>AI soạn nháp, bạn duyệt rồi mới đăng</span></button></div>' : '')
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
       + '<label>Ngày<input name="date" type="date" required value="' + esc(e.date) + '" style="' + inp + '"></label>'
       + '<label>Loại<select name="type" style="' + inp + '">' + TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === e.type ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>'
       + '<label>Người viết<input name="author" value="' + esc(e.author) + '" placeholder="Tên analyst" style="' + inp + '"></label></div>'
-      + (C.reports ? '<label class="fsj-rpt">Link báo cáo (trang Business report, hoặc link OneDrive “Bất kỳ ai có liên kết – Xem” tới file PDF)<input name="reportUrl" type="url" value="' + esc(e.reportUrl || '') + '" placeholder="https://1drv.ms/… hoặc https://pages.fisc.vn/…" style="' + inp + '"></label>' : '')
-      + (C.reports ? '<label class="fsj-up">File cho AI đọc và tóm tắt (khách không thấy file)<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn" style="display:block;color:#64748B;font-size:12.5px;margin-top:4px">' + FILE_HINT + '</span></label>'
-        + '<label>Hướng dẫn cho AI (không bắt buộc)<textarea name="guide" rows="4" placeholder="vd. Đi theo flow: KQKD quý → nguyên nhân biên giảm → kế hoạch 2027 → rủi ro. Gạch đầu dòng, bỏ phần giới thiệu công ty." style="' + inp + ';resize:vertical"></textarea><span class="fsj-gn" style="display:block;color:#64748B;font-size:12.5px;margin-top:4px">' + GUIDE_HINT + '</span></label>' : '')
-      + (C.reports ? '<div class="fsj-att"></div>' : '')
+      + (C.reports ? '<label class="fsj-rpt">Link báo cáo<input name="reportUrl" type="url" value="' + esc(e.reportUrl || '') + '" placeholder="https://1drv.ms/… hoặc https://pages.fisc.vn/…" style="' + inp + '"><span class="fsj-hint">Trang Business report, hoặc link OneDrive “Bất kỳ ai có liên kết – Xem” tới file PDF. AI đọc link mới và soạn nháp để bạn duyệt.</span></label>' : '')
+      + (C.reports ? '<div class="fsj-ai"><label class="fsj-up">Tài liệu cho AI đọc<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn fsj-hint">' + FILE_HINT + '</span></label>'
+        + '<label>Bạn muốn AI viết thế nào? <em>không bắt buộc</em><textarea name="guide" rows="3" placeholder="vd. KQKD quý → nguyên nhân biên giảm → kế hoạch 2027 → rủi ro. Gạch đầu dòng, bỏ phần giới thiệu công ty." style="' + inp + ';resize:vertical"></textarea><span class="fsj-gn fsj-hint">' + GUIDE_HINT + '</span></label></div>' : '')
       + '<label>Tiêu đề<input name="title" value="' + esc(e.title) + '" placeholder="' + C.titlePh + '" style="' + inp + '"></label>'
-      + '<div>Nội dung<div class="fsj-tb" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0;padding:6px;border:1px solid #D6DDE8;border-bottom:0;border-radius:8px 8px 0 0;background:#fff">'
+      + '<div><span class="fsj-lb">Nội dung</span><div class="fsj-tb" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 0;padding:6px;border:1px solid #D6DDE8;border-bottom:0;border-radius:8px 8px 0 0;background:#fff">'
       + [['undo','↶','Hoàn tác (Ctrl+Z)'],['redo','↷','Làm lại'],['|'],['bold','<b>B</b>','In đậm (Ctrl+B)'],['italic','<i>I</i>','In nghiêng (Ctrl+I)'],['underline','<u>U</u>','Gạch chân (Ctrl+U)'],['strikeThrough','<s>S</s>','Gạch ngang'],['upper','AA','IN HOA vùng chọn'],['lower','aa','chữ thường vùng chọn'],['|']].concat([['fr1','▭ Khung đơn','Chèn khung một ảnh dài hết bề ngang, rồi Ctrl/⌘+V để dán ảnh'],['fr2','▯▯ Khung đôi','Chèn khung hai ảnh cạnh nhau, rồi Ctrl/⌘+V lần lượt từng ảnh']]).concat([['|'],['h3','H1','Tiêu đề lớn'],['h4','H2','Tiêu đề nhỏ'],['p','¶','Đoạn thường'],['big','A+','Chữ to hơn'],['small','A−','Chữ nhỏ hơn'],['|'],['insertUnorderedList','•','Danh sách chấm'],['insertOrderedList','1.','Danh sách số'],['outdent','⇤','Giảm thụt lề'],['indent','⇥','Tăng thụt lề'],['blockquote','❝','Trích dẫn'],['|'],['justifyLeft','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="0" y1="4" x2="9" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="0" y1="11" x2="9" y2="11"/></svg>','Căn trái'],['justifyCenter','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="2" y1="4" x2="11" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="2" y1="11" x2="11" y2="11"/></svg>','Căn giữa'],['justifyRight','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="5" y1="4" x2="14" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="5" y1="11" x2="14" y2="11"/></svg>','Căn phải'],['|'],['link','🔗','Chèn link'],['removeFormat','⌫','Xóa định dạng']]).map(function (b) {
-          return b[0] === '|' ? '<span style="width:1px;height:20px;background:#E3E8F0;margin:0 3px"></span>' : '<button type="button" data-cmd="' + b[0] + '" title="' + b[2] + '" style="min-width:30px;height:30px;border:1px solid transparent;border-radius:6px;background:#F8FAFC;color:#243878;font:inherit;font-size:13px;cursor:pointer">' + b[1] + '</button>';
+          return b[0] === '|' ? '<span style="width:1px;height:20px;background:#E3E8F0;margin:0 3px"></span>' : '<button type="button" data-cmd="' + b[0] + '" title="' + b[2] + '" style="min-width:30px;height:30px;padding:0 7px;white-space:nowrap;border:1px solid transparent;border-radius:6px;background:#F8FAFC;color:#243878;font:inherit;font-size:13px;cursor:pointer">' + b[1] + '</button>';
         }).join('')
       + '<label title="Màu chữ" style="display:inline-flex;align-items:center;gap:2px;font-size:13px;color:#243878">A<input type="color" data-color="foreColor" value="#861C52" style="width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer"></label>'
       + '<label title="Tô nền chữ" style="display:inline-flex;align-items:center;gap:2px;font-size:13px;color:#243878">🖍<input type="color" data-color="hiliteColor" value="#FFD45D" style="width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer"></label>'
       + ['#1D2678','#2938A8','#27AF95','#861C52','#C0392B','#334155'].map(function (c) { return '<button type="button" data-swatch="' + c + '" title="Màu chữ ' + c + '" style="width:18px;height:18px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #D6DDE8;background:' + c + ';cursor:pointer;padding:0"></button>'; }).join('')
       + '</div><div class="fsj-ed" contenteditable="true" style="' + inp + ';border-radius:0 0 8px 8px;min-height:180px;max-height:520px;overflow-y:auto;overflow-x:hidden;background:#fff;line-height:1.6">' + bodyHtml(e) + '</div></div>'
+      + (C.reports ? '<div class="fsj-att"></div>' : '')
       + (C.autoCommunity ? '' : '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="community"' + (e.community ? ' checked' : '') + '> Đăng lên Cộng đồng fisc.vn <span style="color:#64748B;font-size:12.5px">(thành viên hạng Vàng trở lên; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</span></label>')
-      + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="fsj-cancel" style="border:0;border-radius:8px;padding:8px 14px;background:#e8ebf7;color:#1D2678;font-weight:600;cursor:pointer">Hủy</button>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end"><span class="fsj-next fsj-hint" style="flex:1 1 220px;margin:0"></span><button type="button" class="fsj-cancel" style="border:0;border-radius:8px;padding:8px 14px;background:#e8ebf7;color:#1D2678;font-weight:600;cursor:pointer">Hủy</button>'
       + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer">Đăng cho mọi người</button></div></form>';
     var f = box.querySelector('form');
     box.querySelector('.fsj-cancel').onclick = function () { box.innerHTML = ''; };
     var ah = box.querySelector('.fsj-att'), att = ah && FN ? FN.editor(ah, e.attach) : null;
     var up = f.querySelector('input[type=file][name=files]'), upn = box.querySelector('.fsj-upn'), send = f.querySelector('[type=submit]');
-    var picked = function () { return up ? [].slice.call(up.files) : []; };
+    var mode = redo ? 'ai' : 'self';   // 'self' = tự viết; 'ai' = AI đọc tài liệu rồi soạn nháp
+    var picked = function () { return up && mode === 'ai' ? [].slice.call(up.files) : []; };
     var ext = function (n) { return (/\.([a-z0-9]+)$/i.exec(n) || ['', ''])[1].toLowerCase(); };
     // Trả về câu báo lỗi, hoặc '' khi các file đều hợp lệ.
     var badFiles = function () {
@@ -8129,18 +8131,26 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       if (fs.some(function (x) { return !x.size; })) return 'Có file rỗng, chọn lại file.';
       return '';
     };
-    var guide = f.guide, gn = box.querySelector('.fsj-gn'), oldGuide = '', guideSha;
+    var guide = f.guide, oldGuide = '', guideSha;
     var gpath = e.id ? 'inbox/_nhatky/' + TK + '-' + e.id + '/huong-dan.txt' : '';
     var hasSource = function () { return picked().length || (e.files && e.files.length) || (f.type.value === 'report' && f.reportUrl && /^https:\/\//.test(f.reportUrl.value.trim())); };
-    // Cần AI chạy: có file mới, đang tóm tắt lại, hoặc vừa ghi/sửa hướng dẫn.
-    var wantsAI = function () { return !!(picked().length || redo || (guide && guide.value.trim() && guide.value.trim() !== oldGuide)); };
+    var wantsAI = function () { return !!up && mode === 'ai'; };
+    var newLink = function () { var u = f.type.value === 'report' && f.reportUrl ? f.reportUrl.value.trim() : ''; return /^https:\/\//.test(u) && u !== e.reportUrl; };
     var upState = function () {
-      var n = wantsAI(), err = badFiles();
-      upn.textContent = err || FILE_HINT; upn.style.color = err ? '#a33a48' : '#64748B';
-      send.textContent = n ? 'Gửi AI tóm tắt' : 'Đăng cho mọi người';
+      var ai = wantsAI(), err = badFiles(), draft = ai || newLink() || e.status === 'draft';
+      if (up) {
+        upn.textContent = err || FILE_HINT; upn.style.color = err ? '#a33a48' : '';
+        box.querySelector('.fsj-ai').style.display = ai ? '' : 'none';
+        box.querySelectorAll('.fsj-mode button').forEach(function (b) { var on = b.dataset.m === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      }
+      box.querySelector('.fsj-lb').innerHTML = ai ? 'Ghi chú thêm của bạn <em>không bắt buộc, nằm dưới phần AI viết</em>' : 'Nội dung';
+      send.textContent = ai || newLink() ? 'Gửi AI tóm tắt' : draft ? 'Lưu nháp' : 'Đăng cho mọi người';
+      box.querySelector('.fsj-next').textContent = ai || newLink() ? 'Bản nháp hiện sau khoảng 10–20 phút, chỉ analyst thấy cho tới khi bấm Duyệt.' : draft ? 'Vẫn là nháp, bấm Duyệt ở ghi chú để đăng.' : 'Khách thấy sau khoảng 5–10 phút.';
     };
+    box.querySelectorAll('.fsj-mode button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; upState(); }; });
+    f.type.addEventListener('change', upState); if (f.reportUrl) f.reportUrl.addEventListener('input', upState);
     if (up) up.addEventListener('change', upState);
-    if (guide) guide.addEventListener('input', function () { gn.textContent = GUIDE_HINT; gn.style.color = '#64748B'; upState(); });
+    if (guide) guide.addEventListener('input', function () { upState(); });
     var guideReady = Promise.resolve();
     if (guide && gpath && (e.files || e.reportUrl) && window.fsAnalystApi) {
       guideReady = window.fsAnalystApi('GET', '/repos/' + window.fsAnalystRepo.repo + '/contents/' + gpath + '?ref=' + window.fsAnalystRepo.branch).then(function (r) {
@@ -8157,7 +8167,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       var files = picked(); if (files.length && badFiles()) { up.focus(); return; }
       if (att && !att.ok()) { ah.scrollIntoView({ block: 'center' }); return; }
       var ai = wantsAI(), gtxt = guide ? guide.value.trim() : '';
-      if (ai && !hasSource()) { gn.textContent = 'Cần có file hoặc link báo cáo để AI đọc. Chọn file ở trên, hoặc xóa phần hướng dẫn để đăng như ghi chú thường.'; gn.style.color = '#a33a48'; guide.focus(); return; }
+      if (ai && !hasSource()) { upn.textContent = 'Chọn ít nhất một tài liệu để AI đọc, hoặc chuyển sang “Tự viết”.'; upn.style.color = '#a33a48'; up.focus(); return; }
       var x = { id: e.id || (C.idPrefix + Date.now().toString(36)), date: f.date.value, type: f.type.value, title: f.title.value.trim(), body: '', bodyHtml: clean(edHtml()), author: f.author.value.trim(), ts: new Date().toISOString() };
       if (e.status) x.status = e.status; if (e.src) x.src = e.src; if (e.reportUrl) x.reportUrl = e.reportUrl; if (e.summary) x.summary = e.summary;
       if (e.needsSummary) x.needsSummary = true; if (e.files) x.files = e.files;
@@ -8183,7 +8193,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
           return api('PUT', '/repos/' + R.repo + '/contents/' + fp, { message: C.commit + ' ' + TK + ': file chờ tóm tắt', content: b64, branch: R.branch }).then(function () { paths.push(fp); });
         });
       }, guideReady).then(function () {
-        if (gtxt === oldGuide) return;
+        if (!ai || gtxt === oldGuide) return;
         send.textContent = 'Đang gửi hướng dẫn…';
         return api('PUT', '/repos/' + R.repo + '/contents/' + dir + 'huong-dan.txt', { message: C.commit + ' ' + TK + ': hướng dẫn AI tóm tắt', content: R.b64encode(gtxt + '\n'), branch: R.branch, sha: guideSha });
       }).then(function () {
@@ -12217,7 +12227,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='lhg',BUILD='c80e7f45e4cf',URL_JSON='../version.json';
+  const PAGE='lhg',BUILD='db714dad68ac',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
