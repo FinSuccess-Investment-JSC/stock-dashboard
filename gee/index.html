@@ -9688,9 +9688,17 @@ window.fsCmpChart=function(id,o){
     ['Khoản phải thu dài hạn','ltRecv','#0E6E70'],['Tài sản cố định','fixed','#27AF95'],['Bất động sản đầu tư','invProp','#59C5C8'],
     ['Tài sản dở dang dài hạn','ltWip','#9ADCDD'],['Đầu tư tài chính dài hạn','ltInvest','#861C52'],['Tài sản sinh học dài hạn','ltBio','#C46A93'],['Tài sản dài hạn khác','ltOther','#FFD45D']];
   const assetUsed=ASSET_PARTS.filter(([,k])=>AR.concat(QR).some(r=>r&&r.stRecv!=null&&Math.abs(r[k]||0)>=0.5));
-  const assetRows=rows=>assetUsed.map(([l,k,c])=>[l,rows.map(r=>r&&r.stRecv!=null?(r[k]??0):null),{stack:'s',color:c}]);
-  add({id:'coreAssets',pane:'balance',skip:/cơ cấu tài sản|tài sản - quý|tổng tài sản theo/i,replace:/^\s*cơ cấu tài sản(?![^%]*%)/i,def:'q',title:'Cơ cấu tài sản (tỷ VND)',unit:'tỷ VND',kind:'custom',
-    note:'Số dư cuối kỳ theo khoản mục bảng cân đối hợp nhất, các cấu phần cộng đúng tổng tài sản. Hàng tồn kho là số ròng sau dự phòng. Tài sản sinh học tách riêng từ năm 2025 (Thông tư 99), trước đó nằm trong hàng tồn kho/tài sản cố định. Tài sản dở dang dài hạn gồm XDCB dở dang và chi phí SXKD dở dang dài hạn. Cấu phần không phát sinh ở mã này được bỏ khỏi chart.',
+  // POW, NT2, REE, CTD giữ nguyên như trước (người dùng chốt 17/12/2026): không thay chart riêng, coreAssets bản 9 cấu phần cũ.
+  const ASSET_KEEP=/^(POW|NT2|REE|CTD)$/.test(String(d.meta?.ticker||'').toUpperCase());
+  const assetRowsOld=rows=>{const g=k=>rows.map(r=>r?.[k]??null);return [
+    ['Tiền & tương đương',g('cash'),{stack:'s'}],['Đầu tư TC ngắn hạn',g('stInvest'),{stack:'s'}],['Phải thu khách hàng',g('ar'),{stack:'s'}],['Hàng tồn kho',g('inventory'),{stack:'s'}],
+    ['TS ngắn hạn khác',rows.map(r=>r&&ok(r.curAssets)?rest(r.curAssets,r.cash,r.stInvest,r.ar,r.inventory):null),{stack:'s'}],
+    ['Tài sản cố định',g('fixed'),{stack:'s'}],['XDCB dở dang',g('cip'),{stack:'s'}],['Đầu tư TC dài hạn',g('ltInvest'),{stack:'s'}],
+    ['TS dài hạn khác',rows.map(r=>r&&ok(r.totalAssets,r.curAssets)?rest(r.totalAssets,r.curAssets,r.fixed,r.cip,r.ltInvest):null),{stack:'s'}]];};
+  const assetRowsNew=rows=>assetUsed.map(([l,k,c])=>[l,rows.map(r=>r&&r.stRecv!=null?(r[k]??0):null),{stack:'s',color:c}]);
+  const assetRows=ASSET_KEEP?assetRowsOld:assetRowsNew;
+  add({id:'coreAssets',pane:'balance',skip:/cơ cấu tài sản|tài sản - quý|tổng tài sản theo/i,replace:ASSET_KEEP?null:/^\s*cơ cấu tài sản(?![^%]*%)/i,def:ASSET_KEEP?'y':'q',title:'Cơ cấu tài sản (tỷ VND)',unit:'tỷ VND',kind:'custom',
+    note:ASSET_KEEP?'Số dư cuối kỳ, cột chồng cộng thành tổng tài sản. "Khác" là phần còn lại của tài sản ngắn hạn/dài hạn sau các khoản đã tách (gồm trả trước, phải thu khác, BĐS đầu tư, lợi thế thương mại…).':'Số dư cuối kỳ theo khoản mục bảng cân đối hợp nhất, các cấu phần cộng đúng tổng tài sản. Hàng tồn kho là số ròng sau dự phòng. Tài sản sinh học tách riêng từ năm 2025 (Thông tư 99), trước đó nằm trong hàng tồn kho/tài sản cố định. Tài sản dở dang dài hạn gồm XDCB dở dang và chi phí SXKD dở dang dài hạn. Cấu phần không phát sinh ở mã này được bỏ khỏi chart.',
     y:assetRows(AR),q:assetRows(QR)});
   // Bóc tách hàng tồn kho (người dùng yêu cầu 17/12/2026, kiểu Wi): thuyết minh hàng tồn kho theo loại (giá gốc),
   // dự phòng giảm giá vẽ âm. Dữ liệu <MÃ>/sources/inventory-breakdown.json → PVS_DATA.invMix (mã ngành điện, xây dựng
@@ -12257,7 +12265,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='gee',BUILD='4abcc8d27a63',URL_JSON='../version.json';
+  const PAGE='gee',BUILD='3a808cb39f1d',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
