@@ -3906,9 +3906,9 @@ function run(){
   const host=document.createElement('div');host.className='grid g2';host.dataset.hsgNew='1';host.dataset.hsgHost='1';host.style.marginBottom='16px';
   const h2=document.getElementById('segTitle');h2?h2.after(host):sec.prepend(host);
   const sum=(a,b)=>a.map((v,i)=>v==null||b[i]==null?null:Math.round((v+b[i])*10)/10);
-  const ds=(d,e)=>[{label:'Nội địa',data:d,backgroundColor:BLUE,stack:'s',order:2},{label:'Xuất khẩu',data:e,backgroundColor:GREEN,stack:'s',order:2},{type:'line',label:'Tổng',data:sum(d,e),borderColor:NAVY,backgroundColor:NAVY,pointRadius:2,borderWidth:2,order:1}];
+  const ds=(d,e)=>[{label:'Nội địa',data:d,backgroundColor:BLUE,stack:'s',order:2},{label:'Xuất khẩu',data:e,backgroundColor:GREEN,stack:'s',order:2}];
   const cfg=(labels,datasets)=>({type:'bar',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y,1)+' nghìn tấn'}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,title:{display:true,text:'nghìn tấn'},ticks:{callback:v=>fmt(v,0)}}}}});
-  card(host,'Sản lượng bán hàng (nghìn tấn)','hsgSalesQ','Cột chồng: sản lượng bán nội địa và xuất khẩu; đường: tổng. Chọn Quý hoặc Năm. '+SV.note);
+  card(host,'Sản lượng bán hàng (nghìn tấn)','hsgSalesQ','Cột chồng: sản lượng bán nội địa và xuất khẩu (tổng hiện khi bật Số liệu hoặc rê chuột). Chọn Quý hoặc Năm. '+SV.note);
   mkTS('hsgSalesQ',{def:'q',ytd:true,unitLabel:'nghìn tấn',q:{labels:SV.q.labels,datasets:ds(SV.q.dom,SV.q.exp)},y:{labels:SV.y.labels,datasets:ds(SV.y.dom,SV.y.exp)},cfg});
   const years=[...new Set(SV.q.labels.map(l=>'20'+l.slice(-2)))],lastY=years[years.length-1],greys=['#E2E6EE','#CBD1DC','#B3BAC8','#9AA3B5','#838C9F'];
   const yoy=(arr)=>years.map((y,j)=>({label:y,data:[1,2,3,4].map(n=>{const i=SV.q.labels.indexOf('Q'+n+'/'+y.slice(-2));return i<0?null:arr[i];}),backgroundColor:y===lastY?NAVY:greys[Math.max(0,greys.length-(years.length-1)+j)],borderRadius:2,maxBarThickness:18}));
@@ -12282,7 +12282,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='hsg',BUILD='c94c0194d03c',URL_JSON='../version.json';
+  const PAGE='hsg',BUILD='c3f509bcaadc',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
