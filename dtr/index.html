@@ -193,7 +193,7 @@ Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"foreignRoom":{"sha
 
 Object.assign(window.PVS_DATA.meta=window.PVS_DATA.meta||{},{"roe":3.96,"roePeriod":"TTM Q4/2025","roa":2.43,"roaPeriod":"TTM Q4/2025","wiDataAsOf":null,"evEbitda":null,"evEbitdaPeriod":"Chờ đối chiếu","sharesOutstanding":80.0,"sharesOutstandingNote":"CP lưu hành 14/12/2026","bookValueDate":"BCTC hợp nhất Q4/2025","auditPeriod":"BCTC hợp nhất kiểm toán 2025"});
 
-window.PVS_DATA.coreFs={"annual":{"2024":{"rev":391.8,"cogs":282.8,"gp":109.1,"sell":15.2,"admin":55.4,"finInc":0,"finExp":21.9,"interest":22,"jv":-0.2,"ebit":16.4,"other":-5.7,"pbt":10.7,"tax":7.9,"npat":2.8,"nciProfit":0,"parent":2.8,"cash":8.9,"stInvest":0,"ar":56.5,"inventory":26.7,"payable":34.7,"advances":47.8,"cip":62.3,"shortDebt":25.8,"longDebt":173.9,"liabilities":396.7,"equity":812.5,"nci":6.3,"totalAssets":1209.3,"cfo":-1.6,"capex":-25.2,"cfi":-13.4,"cff":12,"da":24.2,"dividendPaid":0,"curAssets":398.4,"fixed":2.9,"ltInvest":20.3,"prepaySupplier":25.4,"charter":800,"retained":6.3},"2025":{"rev":558.8,"cogs":389.9,"gp":168.9,"sell":31,"admin":56.5,"finInc":0,"finExp":22.5,"interest":22.5,"jv":0.8,"ebit":59.7,"other":-8,"pbt":51.7,"tax":18.4,"npat":33.3,"nciProfit":-0.2,"parent":33.5,"cash":250.9,"stInvest":0,"ar":138.5,"inventory":27.5,"payable":32.8,"advances":66.6,"cip":0,"shortDebt":46.4,"longDebt":196.8,"liabilities":532.1,"equity":845.8,"nci":6,"totalAssets":1378,"cfo":198.7,"capex":-0.3,"cfi":-0.3,"cff":43.6,"da":25.6,"dividendPaid":0,"curAssets":592,"fixed":2.2,"ltInvest":21.2,"prepaySupplier":27.9,"charter":800,"retained":39.8}},"quarterly":{},"source":"BCTC hợp nhất kiểm toán DTR"};
+window.PVS_DATA.coreFs={"annual":{"2024":{"rev":391.8,"cogs":282.8,"gp":109.1,"sell":15.2,"admin":55.4,"finInc":0,"finExp":21.9,"interest":22,"jv":-0.2,"ebit":16.4,"other":-5.7,"pbt":10.7,"tax":7.9,"npat":2.8,"nciProfit":0,"parent":2.8,"cash":8.9,"stInvest":0,"ar":56.5,"inventory":26.7,"payable":34.7,"advances":47.8,"cip":62.3,"shortDebt":25.8,"longDebt":173.9,"liabilities":396.7,"equity":812.5,"nci":6.3,"totalAssets":1209.3,"cfo":-1.6,"capex":-25.2,"cfi":-13.4,"cff":12,"da":24.2,"dividendPaid":0,"curAssets":398.4,"fixed":2.9,"ltInvest":20.3,"prepaySupplier":25.4,"charter":800,"retained":6.3},"2025":{"rev":558.8,"cogs":389.9,"gp":168.9,"sell":31,"admin":56.5,"finInc":0,"finExp":22.5,"interest":22.5,"jv":0.8,"ebit":59.7,"other":-8,"pbt":51.7,"tax":18.4,"npat":33.3,"nciProfit":-0.2,"parent":33.5,"cash":250.9,"stInvest":0,"ar":138.5,"inventory":27.5,"payable":32.8,"advances":66.6,"cip":0,"shortDebt":46.4,"longDebt":196.8,"liabilities":532.1,"equity":845.8,"nci":6,"totalAssets":1378,"cfo":198.7,"capex":-0.3,"cfi":-0.3,"cff":43.6,"da":25.6,"dividendPaid":0,"curAssets":592,"fixed":2.2,"ltInvest":21.2,"prepaySupplier":27.9,"charter":800,"retained":39.8,"stRecv":311.093,"stOther":2.484,"stBio":0.0,"ltRecv":354.819,"invProp":294.998,"ltWip":0.0,"ltBio":0.0,"ltOther":112.837,"ltAssets":786.001}},"quarterly":{},"source":"BCTC hợp nhất kiểm toán DTR"};
 
 // Nối quý BCTC mới vào bảng tóm tắt `financials` (và `financialsFull`) từ snapshot VNDirect
 // `<MÃ>/sources/fs-core-vndirect.json` (nhúng thành PVS_DATA.coreFs ở build.py). Chạy ngay sau dữ liệu,
@@ -9691,14 +9691,37 @@ window.fsCmpChart=function(id,o){
     y:levRows(AR),q:levRows(QR)});
   // 5b. Cơ cấu tài sản & nguồn vốn
   const rest=(t,...ks)=>t==null?null:Math.round((t-ks.reduce((a,k)=>a+(k||0),0))*1000)/1000;
-  const assetRows=rows=>{const g=k=>rows.map(r=>r?.[k]??null);return [
-    ['Tiền & tương đương',g('cash'),{stack:'s'}],['Đầu tư TC ngắn hạn',g('stInvest'),{stack:'s'}],['Phải thu khách hàng',g('ar'),{stack:'s'}],['Hàng tồn kho',g('inventory'),{stack:'s'}],
-    ['TS ngắn hạn khác',rows.map(r=>r&&ok(r.curAssets)?rest(r.curAssets,r.cash,r.stInvest,r.ar,r.inventory):null),{stack:'s'}],
-    ['Tài sản cố định',g('fixed'),{stack:'s'}],['XDCB dở dang',g('cip'),{stack:'s'}],['Đầu tư TC dài hạn',g('ltInvest'),{stack:'s'}],
-    ['TS dài hạn khác',rows.map(r=>r&&ok(r.totalAssets,r.curAssets)?rest(r.totalAssets,r.curAssets,r.fixed,r.cip,r.ltInvest):null),{stack:'s'}]];};
-  add({id:'coreAssets',pane:'balance',skip:/cơ cấu tài sản|tài sản - quý|tổng tài sản theo/i,title:'Cơ cấu tài sản (tỷ VND)',unit:'tỷ VND',kind:'custom',
-    note:'Số dư cuối kỳ, cột chồng cộng thành tổng tài sản. "Khác" là phần còn lại của tài sản ngắn hạn/dài hạn sau các khoản đã tách (gồm trả trước, phải thu khác, BĐS đầu tư, lợi thế thương mại…).',
+  // Cơ cấu tài sản theo khoản mục bảng cân đối, kiểu Wi (người dùng chốt 17/12/2026): 13 cấu phần cộng đúng tổng
+  // tài sản; mã VNDirect: 11100 tiền, 11200 ĐTTC NH, 11300 phải thu NH, 11400 HTK ròng, 11442 TS sinh học NH,
+  // 11500 TSNH khác, 12100 phải thu DH, 12200 TSCĐ, 12400 BĐS đầu tư, 12440 TS dở dang DH, 12500 ĐTTC DH,
+  // 11446 TS sinh học DH, 12600 (+12300) TSDH khác. Kỳ chưa có khoản mục mới (stRecv) để trống cả kỳ; cấu phần
+  // bằng 0 ở mọi kỳ của mã thì bỏ khỏi chart.
+  const ASSET_PARTS=[['Tiền và tương đương tiền','cash','#1D2678'],['Đầu tư tài chính ngắn hạn','stInvest','#2938A8'],['Khoản phải thu ngắn hạn','stRecv','#4354B7'],
+    ['Hàng tồn kho ròng','inventory','#6171C5'],['Tài sản sinh học ngắn hạn','stBio','#8997D6'],['Tài sản ngắn hạn khác','stOther','#B3BDE8'],
+    ['Khoản phải thu dài hạn','ltRecv','#0E6E70'],['Tài sản cố định','fixed','#27AF95'],['Bất động sản đầu tư','invProp','#59C5C8'],
+    ['Tài sản dở dang dài hạn','ltWip','#9ADCDD'],['Đầu tư tài chính dài hạn','ltInvest','#861C52'],['Tài sản sinh học dài hạn','ltBio','#C46A93'],['Tài sản dài hạn khác','ltOther','#FFD45D']];
+  const assetUsed=ASSET_PARTS.filter(([,k])=>AR.concat(QR).some(r=>r&&r.stRecv!=null&&Math.abs(r[k]||0)>=0.5));
+  const assetRows=rows=>assetUsed.map(([l,k,c])=>[l,rows.map(r=>r&&r.stRecv!=null?(r[k]??0):null),{stack:'s',color:c}]);
+  add({id:'coreAssets',pane:'balance',skip:/cơ cấu tài sản|tài sản - quý|tổng tài sản theo/i,replace:/^\s*cơ cấu tài sản(?![^%]*%)/i,def:'q',title:'Cơ cấu tài sản (tỷ VND)',unit:'tỷ VND',kind:'custom',
+    note:'Số dư cuối kỳ theo khoản mục bảng cân đối hợp nhất, các cấu phần cộng đúng tổng tài sản. Hàng tồn kho là số ròng sau dự phòng. Tài sản sinh học tách riêng từ năm 2025 (Thông tư 99), trước đó nằm trong hàng tồn kho/tài sản cố định. Tài sản dở dang dài hạn gồm XDCB dở dang và chi phí SXKD dở dang dài hạn. Cấu phần không phát sinh ở mã này được bỏ khỏi chart.',
     y:assetRows(AR),q:assetRows(QR)});
+  // Bóc tách hàng tồn kho (người dùng yêu cầu 17/12/2026, kiểu Wi): thuyết minh hàng tồn kho theo loại (giá gốc),
+  // dự phòng giảm giá vẽ âm. Dữ liệu <MÃ>/sources/inventory-breakdown.json → PVS_DATA.invMix (mã ngành điện, xây dựng
+  // không có file nên không dựng). Kỳ thuyết minh không công bố để trống; loại không phát sinh ở mã thì bỏ.
+  const IV=d.invMix;
+  if(IV&&(IV.annual||IV.quarterly)){
+    const IP=[['Hàng mua đang đi đường','transit','#1D2678'],['Nguyên liệu, vật liệu','material','#2938A8'],['Công cụ, dụng cụ','tools','#4354B7'],
+      ['Chi phí SXKD dở dang','wip','#6171C5'],['Thành phẩm','finished','#27AF95'],['Hàng hóa','goods','#59C5C8'],['Hàng gửi đi bán','consign','#9ADCDD'],
+      ['Hàng hóa bất động sản','reProp','#861C52'],['Hàng tồn kho khác','other','#FFD45D'],['Dự phòng giảm giá','provision','#C0392B']];
+    const iA=YEARS.map(y=>IV.annual?.[y]||null),iQ=QL.map(l=>IV.quarterly?.[l]||null);
+    const used=IP.filter(([,k])=>iA.concat(iQ).some(r=>r&&Math.abs(r[k]||0)>=0.5));
+    const has=r=>r&&IP.slice(0,9).some(([,k])=>r[k]!=null);
+    const rows=R=>used.map(([l,k,c])=>[l,R.map(r=>has(r)?(k==='provision'?-Math.abs(r[k]||0):(r[k]??0)):null),{stack:'s',color:c}]);
+    add({id:'coreInvMix',pane:'balance',skip:/bóc tách hàng tồn kho|tồn kho theo loại|cơ cấu tồn kho/i,def:'q',title:'Bóc tách hàng tồn kho (tỷ VND)',unit:'tỷ VND',kind:'custom',
+      srcLine:'Nguồn: Thuyết minh BCTC hợp nhất'+(IV.source?' ('+IV.source+')':''),
+      note:'Số dư cuối kỳ theo thuyết minh hàng tồn kho (giá gốc), cột chồng theo loại; dự phòng giảm giá vẽ âm nên tổng cột = hàng tồn kho ròng khi doanh nghiệp thuyết minh đủ. Kỳ doanh nghiệp không thuyết minh chi tiết để trống; loại không phát sinh ở mã này được bỏ khỏi chart.',
+      y:rows(iA),q:rows(iQ)});
+  }
   const fundRows=rows=>{const g=k=>rows.map(r=>r?.[k]??null);return [
     ['Vay ngắn hạn',g('shortDebt'),{stack:'s'}],['Vay dài hạn',g('longDebt'),{stack:'s'}],['Phải trả người bán',g('payable'),{stack:'s'}],['Người mua trả trước',g('advances'),{stack:'s'}],
     ['Nợ phải trả khác',rows.map(r=>r&&ok(r.liabilities)?rest(r.liabilities,r.shortDebt,r.longDebt,r.payable,r.advances):null),{stack:'s'}],
@@ -9830,7 +9853,27 @@ window.fsCmpChart=function(id,o){
     try{window.fsPeerCompare&&window.fsPeerCompare();}catch(e){console.error('peer-compare',e);}
     const bs=document.getElementById('bs');if(!bs||typeof mkTS!=='function')return;
     const have=[...bs.querySelectorAll('.card h3, .card h2, .card .sub')].map(h=>h.textContent).join(' || ');
-    const todo=specs.filter(s=>!s.skip.test(have)&&s.y.some(([,v])=>v.filter(x=>x!=null).length>=3));
+    // Chart chung thay chart riêng cùng câu hỏi (spec.replace; người dùng chốt 17/12/2026: mọi chart cơ cấu tài sản
+    // theo một định dạng). Chart riêng của mã (POW, NT2, REE, CTD, PHP…) có thể dựng sau lượt này, nên dò lại khi #bs
+    // đổi: đặt card chung ngay trước chart riêng đầu tiên, ẩn các chart riêng khớp tiêu đề.
+    const done=new Set();
+    const swap=()=>{for(const s of specs){
+      if(!s.replace||!s.y.some(([,v])=>v.filter(x=>x!=null).length>=3))continue;
+      const tg=[...bs.querySelectorAll('.card')].filter(c=>!c.dataset.fsReplaced&&c.querySelector('canvas')&&!c.querySelector('#'+s.id)&&[...c.querySelectorAll('h3,h2,.sub')].some(h=>h.closest('.card')===c&&s.replace.test(h.textContent)));
+      if(!tg.length)continue;
+      const P0=d.financialProfile=d.financialProfile||{};P0.layout=P0.layout||{};P0.layout.subTabs=P0.layout.subTabs||{};P0.layout.subTabs[s.id]=s.pane;
+      let cv=document.getElementById(s.id),c=cv&&cv.closest('.card');
+      if(c&&!(window.Chart&&Chart.getChart(cv))){c.remove();c=null;}
+      if(!c){const h=document.createElement('div');tg[0].parentElement.insertBefore(h,tg[0]);c=make(s,h);h.replaceWith(c);}  // mkTS cần canvas đã nằm trong trang
+      if(tg[0].previousElementSibling!==c)tg[0].parentElement.insertBefore(c,tg[0]);
+      tg.forEach(t=>{t.style.setProperty('display','none','important');t.dataset.fsReplaced=s.id;});
+      done.add(s.id);
+      if(typeof applyChartTips==='function')applyChartTips();
+    }};
+    swap();
+    let tmr=0;const mo=new MutationObserver(()=>{clearTimeout(tmr);tmr=setTimeout(swap,150);});
+    mo.observe(bs,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),20000);
+    const todo=specs.filter(s=>!done.has(s.id)&&!s.skip.test(have)&&s.y.some(([,v])=>v.filter(x=>x!=null).length>=3));
     if(!todo.length)return;
     const P=d.financialProfile=d.financialProfile||{};P.layout=P.layout||{};P.layout.subTabs=P.layout.subTabs||{};
     const row=document.createElement('div');row.className='grid g2';row.id='coreFinanceRow';row.style.minWidth='0';
@@ -9855,7 +9898,7 @@ window.fsCmpChart=function(id,o){
       const card=document.createElement('div');card.className='card';card.dataset.source=s.srcLine||SRC;
       card.innerHTML='<h3 class="sub">'+esc(s.title)+'</h3><div class="chart tall"><canvas id="'+s.id+'"></canvas></div><div class="note">'+esc(s.note)+' '+(s.srcLine||SRC)+'</div>';
       row.appendChild(card);
-      const spec={def:'y',noShare:true,y:{labels:s.labels||YEARS,datasets:datasets(s,s.y)},cfg:cfg(s)};
+      const spec={def:s.def||'y',noShare:true,y:{labels:s.labels||YEARS,datasets:datasets(s,s.y)},cfg:cfg(s)};
       if(s.q.length&&s.q.some(([,v])=>v.filter(x=>x!=null).length>=4))spec.q={labels:QL.map(qShort),datasets:datasets(s,s.q)};
       if(['bars','barline','stack','custom'].includes(s.kind)&&s.unit==='tỷ VND'){spec.unitLabel='tỷ VND';}
       if(s.ytd&&spec.q)spec.ytd=true;
@@ -12227,7 +12270,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='dtr',BUILD='7fcfed6c7a34',URL_JSON='../version.json';
+  const PAGE='dtr',BUILD='16c0357e3d18',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
