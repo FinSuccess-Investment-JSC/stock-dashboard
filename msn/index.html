@@ -3987,9 +3987,9 @@ function marginSpec(labels,num,den){
 }
 function hideOld(sec){
   [...sec.querySelectorAll('canvas')].forEach(cv=>{const c=cv.closest('.card,.viz-block');if(c&&!c.dataset.msnSegq)c.style.display='none';});
-  [...sec.children].forEach(el=>{if(el.dataset.msnSegq||el.matches('.fs-perall,h2.sec,.fs-next'))return;
-    const vis=[...el.querySelectorAll(':scope > *')].some(c=>c.style.display!=='none');
-    if(el.matches('.grid')&&!vis)el.style.display='none';});
+  // Người dùng chốt 17/12/2026: tab chỉ giữ 5 chart theo quý; ẩn mọi khối cũ (chart, ô số, bảng, dòng tiền theo công ty, vận hành).
+  [...sec.children].forEach(el=>{if(el.dataset.msnSegq||el.matches('.fs-perall,h2.sec,.fs-next,.subnav'))return;el.style.display='none';});
+  if(!document.getElementById('msnSegqCss')){const st=document.createElement('style');st.id='msnSegqCss';st.textContent='#seg > :not([data-msn-segq]):not(.fs-perall):not(h2.sec):not(.fs-next):not(.subnav){display:none!important}';document.head.appendChild(st);}
 }
 function run(){
   const sec=document.getElementById('seg');if(!sec||sec.querySelector('[data-msn-segq-host]'))return;
@@ -12371,7 +12371,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='msn',BUILD='b0819094788e',URL_JSON='../version.json';
+  const PAGE='msn',BUILD='d0c8e979271d',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
