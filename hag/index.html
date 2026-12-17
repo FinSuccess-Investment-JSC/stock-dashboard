@@ -9915,6 +9915,7 @@ window.fsCmpChart=function(id,o){
 // gate đẳng thức, LCTT quý đã chuẩn hóa) → PVS_DATA.coreFs khi build. Chỉ dựng chart mà trang CHƯA có chart cùng câu hỏi
 // (dò theo tiêu đề card), nên không lặp và không thay khối riêng của mã. finance-subtabs.js gọi
 // window.fsCoreFinance() ngay trước khi chia sub-tab, lúc mọi module khác đã dựng xong.
+// rev 17/12/2026b: cơ cấu tài sản kiểu Wi + khung bóc tách tồn kho.
 (function(){
   const d=window.PVS_DATA||{}, fs=d.coreFs;
   if(!fs||!fs.annual||!fs.quarterly)return;
@@ -12586,7 +12587,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='hag',BUILD='397b5d5ad2f2',URL_JSON='../version.json';
+  const PAGE='hag',BUILD='80e026af5a5b',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
