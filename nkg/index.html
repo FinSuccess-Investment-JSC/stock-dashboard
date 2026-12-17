@@ -3827,6 +3827,7 @@ function renderSeg(){
     const sum=(a,b)=>a.map((v,i)=>v==null||b[i]==null?null:Math.round((v+b[i])*10)/10);
     card(host,'Sản lượng bán hàng (nghìn tấn)','nkgSalesQ','Cột chồng: sản lượng bán nội địa và xuất khẩu (tổng hiện khi bật Số liệu hoặc rê chuột). Chọn Quý hoặc Năm. '+SV.note,SV.src);
     const ds=(d,e)=>[bar('Nội địa',d,C.blue,'y','s'),bar('Xuất khẩu',e,C.green,'y','s')];
+    host.lastElementChild.style.gridColumn='1/-1';
     mkTS('nkgSalesQ',{def:'q',ytd:true,unitLabel:'nghìn tấn',q:{labels:SV.q.labels,datasets:ds(SV.q.dom,SV.q.exp)},y:{labels:SV.y.labels,datasets:ds(SV.y.dom,SV.y.exp)},cfg:(labels,datasets)=>({type:'bar',data:{labels,datasets},options:opts('nghìn tấn',null,' nghìn tấn','',true)})});
     // Kiểu chart tháng VHC: trục Q1–Q4, mỗi năm một cột, năm mới nhất đậm.
     const years=[...new Set(SV.q.labels.map(l=>'20'+l.slice(-2)))],lastY=years[years.length-1],greys=['#E2E6EE','#CBD1DC','#B3BAC8','#9AA3B5','#838C9F'];
@@ -12246,7 +12247,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='nkg',BUILD='3e408cbc5de5',URL_JSON='../version.json';
+  const PAGE='nkg',BUILD='b26962560200',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
