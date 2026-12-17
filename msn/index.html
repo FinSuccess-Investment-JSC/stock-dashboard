@@ -4019,6 +4019,20 @@ function run(){
   mkTS('msnSqRev',stackSpec(Q,R,[{k:'TOT',c:'#0F172A'}]));
   card(host,'LN gộp theo mảng (tỷ VND)','msnSqGp','Cột chồng: LN gộp từng mảng; Khác / loại trừ = Hợp nhất − 5 mảng. Đường: LN gộp hợp nhất. Năm = tổng 4 quý.');
   mkTS('msnSqGp',stackSpec(Q,G,[{k:'TOT',c:'#0F172A'}]));
+  // Theo dõi YoY từng mảng (người dùng chốt 17/12/2026, mẫu chart tháng VHC): trục ngang Q1–Q4, mỗi năm một cột; năm hiện tại đậm, năm cũ xám.
+  {const years=[...new Set(Q.map(l=>'20'+l.slice(-2)))],lastY=years[years.length-1];
+   const greys=['#E2E6EE','#CBD1DC','#B3BAC8','#9AA3B5','#838C9F'];
+   const yoySets=(arr)=>years.map((y,j)=>({label:y,data:[1,2,3,4].map(qn=>{const i=Q.indexOf('Q'+qn+'/'+y.slice(-2));return i<0?null:arr[i];}),
+     backgroundColor:y===lastY?'#1D2678':greys[Math.max(0,greys.length-(years.length-1)+j)]||'#B3BAC8',borderRadius:2,maxBarThickness:16}));
+   K5.forEach((k,i)=>{
+     const id='msnYoy'+k,e=document.createElement('div');e.className='card';e.dataset.source=S.src;e.dataset.msnSegq='1';
+     e.innerHTML=`<h3 class="sub">${NM[k]}: <span data-m>doanh thu</span> theo quý so cùng kỳ (tỷ VND)</h3><div class="fs-yoy-tg" style="display:flex;gap:6px;margin:4px 0 6px"><button type="button" data-k="rev" aria-pressed="true">Doanh thu</button><button type="button" data-k="gp" aria-pressed="false">LN gộp</button></div><div class="chart tall"><canvas id="${id}"></canvas></div><p class="note">Trục ngang là quý, mỗi năm một cột để so cùng kỳ; năm ${lastY} màu đậm. Nút Doanh thu / LN gộp đổi chỉ tiêu. Nguồn: ${S.src}.</p>`;
+     host.appendChild(e);
+     const paint=()=>e.querySelectorAll('[data-k]').forEach(x=>{const on=x.getAttribute('aria-pressed')==='true';x.style.cssText='font:600 12.5px Inter,sans-serif;padding:4px 12px;border-radius:8px;cursor:pointer;border:1px solid '+(on?'#1D2678':'#D6DDE8')+';background:'+(on?'#1D2678':'#fff')+';color:'+(on?'#fff':'#334155');});paint();
+     const ch=mk(id,{type:'bar',data:{labels:['Q1','Q2','Q3','Q4'],datasets:yoySets(R[k])},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y,0)+' tỷ VND',afterBody:it=>{const j=it.findIndex(x=>x.dataset.label===lastY),p=it.findIndex(x=>x.dataset.label===String(+lastY-1));if(j<0||p<0)return '';const a=it[j].parsed.y,b=it[p].parsed.y;return a==null||!b?'':'YoY '+lastY+': '+(a/b*100-100>0?'+':'')+fmt(a/b*100-100,1)+'%';}}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>fmt(v,0)}}}}});
+     e.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.k;e.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));e.querySelector('[data-m]').textContent=m==='rev'?'doanh thu':'LN gộp';paint();
+       const c=Chart.getChart(document.getElementById(id))||ch;if(!c)return;c.data.datasets=yoySets((m==='rev'?R:G)[k]);c.update();}));
+   });}
   card(host,'Biên LN gộp theo mảng (%)','msnSqGm','Biên gộp = LN gộp ÷ doanh thu của từng mảng. Năm tính lại từ tổng 4 quý.');
   mkTS('msnSqGm',marginSpec(Q,G,R));
   card(host,'LNST trước CĐTS theo mảng (tỷ VND)','msnSqNp','Cột chồng: LNST trước lợi ích CĐ thiểu số từng mảng; Khác / loại trừ = Hợp nhất − 5 mảng (đã gồm lợi nhuận LDLK, chi phí holdco và loại trừ). Đường đen: LNST hợp nhất; đường đỏ nét đứt: lợi nhuận LDLK để tham chiếu (không cộng thêm vào cột).');
@@ -12402,7 +12416,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='msn',BUILD='74cc0fafb76a',URL_JSON='../version.json';
+  const PAGE='msn',BUILD='14dd0cbeea11',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
