@@ -9705,15 +9705,15 @@ window.fsCmpChart=function(id,o){
   // không có file nên không dựng). Kỳ thuyết minh không công bố để trống; loại không phát sinh ở mã thì bỏ.
   const IV=d.invMix;
   if(IV&&(IV.annual||IV.quarterly)){
-    const IP=[['Hàng mua đang đi đường','transit','#1D2678'],['Nguyên liệu, vật liệu','material','#2938A8'],['Công cụ, dụng cụ','tools','#4354B7'],
-      ['Chi phí SXKD dở dang','wip','#6171C5'],['Thành phẩm','finished','#27AF95'],['Hàng hóa','goods','#59C5C8'],['Hàng gửi đi bán','consign','#9ADCDD'],
-      ['Hàng hóa bất động sản','reProp','#861C52'],['Hàng tồn kho khác','other','#FFD45D'],['Dự phòng giảm giá','provision','#C0392B']];
+    const IP=[['Hàng mua đang đi đường','transit','#5865FF'],['Nguyên liệu, vật liệu','material','#D6052E'],['Công cụ, dụng cụ','tools','#FFEA00'],
+      ['Chi phí SXKD dở dang','wip','#8A7F7A'],['Thành phẩm','finished','#27AF95'],['Hàng hóa','goods','#8EC9F5'],['Hàng gửi đi bán','consign','#3A1478'],
+      ['Hàng hóa bất động sản','reProp','#6B1427'],['Hàng tồn kho khác','other','#4F5B45'],['Dự phòng giảm giá','provision','#F28C28']];
     const iA=YEARS.map(y=>IV.annual?.[y]||null),iQ=QL.map(l=>IV.quarterly?.[l]||null);
     const used=IP.filter(([,k])=>iA.concat(iQ).some(r=>r&&Math.abs(r[k]||0)>=0.5));
     const has=r=>r&&IP.slice(0,9).some(([,k])=>r[k]!=null);
     const rows=R=>used.map(([l,k,c])=>[l,R.map(r=>has(r)?(k==='provision'?-Math.abs(r[k]||0):(r[k]??0)):null),{stack:'s',color:c}]);
-    add({id:'coreInvMix',pane:'balance',skip:/bóc tách hàng tồn kho|tồn kho theo loại|cơ cấu tồn kho/i,def:'q',title:'Bóc tách hàng tồn kho (tỷ VND)',unit:'tỷ VND',kind:'custom',
-      srcLine:'Nguồn: Thuyết minh BCTC hợp nhất'+(IV.source?' ('+IV.source+')':''),
+    add({id:'coreInvMix',pane:'balance',skip:/bóc tách hàng tồn kho|tồn kho theo loại|cơ cấu tồn kho/i,def:'q',defN:8,title:'Bóc tách hàng tồn kho (tỷ VND)',unit:'tỷ VND',kind:'custom',
+      srcLine:'Nguồn: Thuyết minh BCTC (hàng tồn kho theo loại); dự phòng: BCTC hợp nhất (VNDirect finfo)',
       note:'Số dư cuối kỳ theo thuyết minh hàng tồn kho (giá gốc), cột chồng theo loại; dự phòng giảm giá vẽ âm nên tổng cột = hàng tồn kho ròng khi doanh nghiệp thuyết minh đủ. Kỳ doanh nghiệp không thuyết minh chi tiết để trống; loại không phát sinh ở mã này được bỏ khỏi chart.',
       y:rows(iA),q:rows(iQ)});
   }
@@ -12267,7 +12267,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='geg',BUILD='350749d3b1bb',URL_JSON='../version.json';
+  const PAGE='geg',BUILD='85a8622cbc3f',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
