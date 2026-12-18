@@ -8068,7 +8068,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
       + '<label>Ngày<input name="date" type="date" required value="' + esc(e.date) + '" style="' + inp + '"></label>'
       + '<label>Loại<select name="type" style="' + inp + '">' + TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === e.type ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>'
-      + '<label>Người viết<input name="author" value="' + esc(e.author) + '" placeholder="Tên analyst" style="' + inp + '"></label></div>'
+      + '<label>Người viết<select name="author" required style="' + inp + '"><option value="">— Chọn người viết —</option>' + (function (L) { if (e.author && L.indexOf(e.author) < 0) L = L.concat([e.author]); return L.map(function (n) { return '<option' + (n === e.author ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); })(["Thanh Nhàn", "Thảo Nguyên", "Đức Nguyên", "Lê Đức Anh", "Trạng Nguyễn", "Trung Nguyễn", "Huy Vũ", "Khoa Nguyễn", "Minh Đức", "Dự Lê", "FinSuccess"]) + '</select></label></div>'
       + (C.reports ? '<label class="fsj-rpt">Link báo cáo<input name="reportUrl" type="url" value="' + esc(e.reportUrl || '') + '" placeholder="https://1drv.ms/… hoặc https://pages.fisc.vn/…" style="' + inp + '"><span class="fsj-hint">Trang Business report, hoặc link OneDrive “Bất kỳ ai có liên kết – Xem” tới file PDF. AI đọc link mới và soạn nháp để bạn duyệt.</span></label>' : '')
       + (C.reports ? '<div class="fsj-ai"><label class="fsj-up">Tài liệu cho AI đọc<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn fsj-hint">' + FILE_HINT + '</span></label>'
         + '<label>Bạn muốn AI viết thế nào? <em>không bắt buộc</em><textarea name="guide" rows="3" placeholder="vd. KQKD quý → nguyên nhân biên giảm → kế hoạch 2027 → rủi ro. Gạch đầu dòng, bỏ phần giới thiệu công ty." style="' + inp + ';resize:vertical"></textarea><span class="fsj-gn fsj-hint">' + GUIDE_HINT + '</span></label></div>' : '')
@@ -12263,7 +12263,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='elc',BUILD='e59f27f36027',URL_JSON='../version.json';
+  const PAGE='elc',BUILD='713d41f2b6f1',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
