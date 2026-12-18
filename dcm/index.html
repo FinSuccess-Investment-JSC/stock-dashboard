@@ -8345,7 +8345,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
           + (e.author ? '<span>' + esc(e.author) + '</span>' : '')
           + (e.status === 'draft' || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
           + (e.summaryError && unlocked() ? '<span style="color:#a33a48">AI chưa tóm tắt được: ' + esc(e.summaryError) + '</span>' : '')
-          + (e.community && !C.autoCommunity ? '<span title="Đã đăng lên Cộng đồng fisc.vn" style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
+          + (e.community ? '<span title="Đăng lên Cộng đồng fisc.vn" style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
+          + (e.premier ? '<span title="Đăng lên Premier fisc.vn" style="border-radius:6px;padding:1px 8px;background:#FFF4D6;color:#7A5A00;font-weight:600">Premier</span>' : '')
           + '<span class="fsj-adm" style="margin-left:auto;display:none;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (e.status === 'draft' && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (canRedo(e) ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span></div>'
           + '<div style="font-weight:650;font-size:16px;color:#243878;margin:6px 0 0 20px">' + esc(e.title || (e.body || '').split('\n')[0].slice(0, 90) || (e.attach && e.attach[0] && e.attach[0].n) || '') + '</div></summary>'
           + '<div style="font-size:14.5px;line-height:1.6;color:#334155;padding:0 14px 14px 34px;border-top:1px solid #EEF2F7;padding-top:10px" class="fsj-body">' + bodyHtml(e) + (e.reportUrl && /^https:\/\//.test(e.reportUrl) ? '<p style="margin:10px 0 0"><a href="' + esc(e.reportUrl) + '" target="_blank" rel="noopener" style="display:inline-block;border-radius:8px;padding:7px 14px;background:#1D2678;color:#fff;font-weight:600;text-decoration:none">Đọc báo cáo đầy đủ →</a></p>' : '') + '</div>' + (FN ? FN.html(e.attach) : '') + '</details>';
@@ -8379,7 +8380,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       + ['#1D2678','#2938A8','#27AF95','#861C52','#C0392B','#334155'].map(function (c) { return '<button type="button" data-swatch="' + c + '" title="Màu chữ ' + c + '" style="width:18px;height:18px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #D6DDE8;background:' + c + ';cursor:pointer;padding:0"></button>'; }).join('')
       + '</div><div class="fsj-ed" contenteditable="true" style="' + inp + ';border-radius:0 0 8px 8px;min-height:180px;max-height:520px;overflow-y:auto;overflow-x:hidden;background:#fff;line-height:1.6">' + bodyHtml(e) + '</div></div>'
       + (C.reports ? '<div class="fsj-att"></div>' : '')
-      + (C.autoCommunity ? '' : '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="community"' + (e.community ? ' checked' : '') + '> Đăng lên Cộng đồng fisc.vn <span style="color:#64748B;font-size:12.5px">(thành viên hạng Vàng trở lên; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</span></label>')
+      + '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="community"' + (e.community ? ' checked' : '') + '> Đăng lên Cộng đồng fisc.vn <span style="color:#64748B;font-size:12.5px">(mặc định không đăng; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</span></label>'
+      + '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="premier"' + (e.premier ? ' checked' : '') + '> Đăng lên Premier fisc.vn <span style="color:#64748B;font-size:12.5px">(mặc định không đăng; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</span></label>'
       + '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end"><span class="fsj-next fsj-hint" style="flex:1 1 220px;margin:0"></span><button type="button" class="fsj-cancel" style="border:0;border-radius:8px;padding:8px 14px;background:#e8ebf7;color:#1D2678;font-weight:600;cursor:pointer">Hủy</button>'
       + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer">Đăng cho mọi người</button></div></form>';
     var f = box.querySelector('form');
@@ -8440,7 +8442,11 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       if (e.needsSummary) x.needsSummary = true; if (e.files) x.files = e.files;
       if (f.reportUrl && x.type === 'report') { var ru = f.reportUrl.value.trim(); if (ru && /^https:\/\//.test(ru)) { if (ru !== e.reportUrl) { x.reportUrl = ru; x.needsSummary = true; x.status = 'draft'; } } else delete x.reportUrl; }
       // Nhật ký tự lên Cộng đồng sau khi đăng (community_sync.py); chỉ Catalyst còn ô tick.
-      if (C.autoCommunity) { if (e.community) x.community = true; } else x.community = !!(f.community && f.community.checked);
+      // Cộng đồng / Premier chỉ đăng khi analyst tick (người dùng chốt 18/12/2026); mặc định không tick.
+      x.community = !!(f.community && f.community.checked);
+      x.premier = !!(f.premier && f.premier.checked);
+      if (!x.community) delete x.community;
+      if (!x.premier) delete x.premier;
       x.body = ed.innerText.trim(); if (!x.body && !ed.querySelector('img') && !x.reportUrl && !files.length && !x.files && !(att && att.count())) { ed.focus(); return; }
       try { localStorage.setItem('fs_journal_author', x.author); } catch (er) {}
       // Tên file trong repo là số thứ tự: mục ghi chú được nhúng vào trang công khai nên không để lộ tên file gốc.
@@ -8706,7 +8712,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { mount(0); }, 0); });
   else mount(0);
   }
-  make({ id: 'fsAnalystJournal', cls: 'subpane', mount: 'journal', dataKey: 'journal', file: 'journal.json', localKey: 'fs_journal_local:', idPrefix: 'j', autoCommunity: true,
+  make({ id: 'fsAnalystJournal', cls: 'subpane', mount: 'journal', dataKey: 'journal', file: 'journal.json', localKey: 'fs_journal_local:', idPrefix: 'j',
     types: [['note', 'Short note'], ['meeting', 'Analyst meeting'], ['rumor', 'Tin đồn — chưa xác minh'], ['kqkd', 'KQKD'], ['report', 'Báo cáo']], legacy: { other: 'note' }, reports: true,
     search: 'Tìm trong nhật ký…', newLabel: '＋ Viết ghi chú', empty: 'Chưa có ghi chú nào. Analyst bấm “＋ Viết ghi chú” để thêm.',
     foot: 'Ghi chú của chuyên viên FinSuccess, không phải khuyến nghị đầu tư. Tin đồn chưa được xác minh.', titlePh: 'vd. Short note AM ' + fmtD(), commit: 'Nhật ký chuyên viên' });
@@ -12555,7 +12561,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='dcm',BUILD='26062542b8ba',URL_JSON='../version.json';
+  const PAGE='dcm',BUILD='c2ff14b2c2fa',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
