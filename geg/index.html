@@ -8075,7 +8075,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     if (FN) FN.mount(sec);
     if (unlocked()) sec.querySelectorAll('.fsj-adm').forEach(function (x) { x.style.display = 'inline-flex'; });
   }
-  function canRedo(e) { return !!C.reports && e.status === 'draft' && !e.needsSummary && !!((e.files && e.files.length) || e.reportUrl); }
+  function canRedo(e) { return !!C.reports && e.status === 'draft' && !e.needsSummary && !!((e.files && e.files.length) || (e.links && e.links.length) || e.reportUrl); }
   function unlocked() { try { return !!localStorage.getItem('fs_analyst_token'); } catch (e) { return false; } }
 
   function form(e, redo) {
@@ -8089,6 +8089,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       + '<label>Người viết<select name="author" required style="' + inp + '"><option value="">— Chọn người viết —</option>' + (function (L) { if (e.author && L.indexOf(e.author) < 0) L = L.concat([e.author]); return L.map(function (n) { return '<option' + (n === e.author ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); })(["Thanh Nhàn", "Thảo Nguyên", "Đức Nguyên", "Lê Đức Anh", "Trạng Nguyễn", "Trung Nguyễn", "Huy Vũ", "Khoa Nguyễn", "Minh Đức", "Dự Lê", "FinSuccess"]) + '</select></label></div>'
       + (C.reports ? '<label class="fsj-rpt">Link báo cáo<input name="reportUrl" type="url" value="' + esc(e.reportUrl || '') + '" placeholder="https://1drv.ms/… hoặc https://pages.fisc.vn/…" style="' + inp + '"><span class="fsj-hint">Trang Business report, hoặc link OneDrive “Bất kỳ ai có liên kết – Xem” tới file PDF. AI đọc link mới và soạn nháp để bạn duyệt.</span></label>' : '')
       + (C.reports ? '<div class="fsj-ai"><label class="fsj-up">Tài liệu cho AI đọc<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn fsj-hint">' + FILE_HINT + '</span></label>'
+        + '<label>Link cho AI đọc <em>không bắt buộc</em><textarea name="links" rows="2" placeholder="https://vietnambiz.vn/… — mỗi dòng một link (bài báo, CBTT, trang web, OneDrive “Bất kỳ ai có liên kết – Xem”)" style="' + inp + ';resize:vertical">' + esc((e.links || []).join('\n')) + '</textarea><span class="fsj-hint">AI đọc trang/file ở link rồi tóm tắt cùng tài liệu tải lên (nếu có).</span></label>'
         + '<label>Bạn muốn AI viết thế nào? <em>không bắt buộc</em><textarea name="guide" rows="3" placeholder="vd. KQKD quý → nguyên nhân biên giảm → kế hoạch 2027 → rủi ro. Gạch đầu dòng, bỏ phần giới thiệu công ty." style="' + inp + ';resize:vertical"></textarea><span class="fsj-gn fsj-hint">' + GUIDE_HINT + '</span></label></div>' : '')
       + '<label>Tiêu đề<input name="title" value="' + esc(e.title) + '" placeholder="' + C.titlePh + '" style="' + inp + '"></label>'
       + '<div><span class="fsj-lb">Nội dung</span><div class="fsj-tb" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 0;padding:6px;border:1px solid #D6DDE8;border-bottom:0;border-radius:8px 8px 0 0;background:#fff">'
@@ -8122,7 +8123,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     };
     var guide = f.guide, oldGuide = '', guideSha;
     var gpath = e.id ? 'inbox/_nhatky/' + TK + '-' + e.id + '/huong-dan.txt' : '';
-    var hasSource = function () { return picked().length || (e.files && e.files.length) || (f.type.value === 'report' && f.reportUrl && /^https:\/\//.test(f.reportUrl.value.trim())); };
+    var links = function () { return f.links && mode === 'ai' ? f.links.value.split(/\s+/).filter(function (u) { return /^https?:\/\/\S+\.\S+/.test(u); }).slice(0, 10) : []; };
+    var hasSource = function () { return picked().length || links().length || (e.files && e.files.length) || (f.type.value === 'report' && f.reportUrl && /^https:\/\//.test(f.reportUrl.value.trim())); };
     var wantsAI = function () { return !!up && mode === 'ai'; };
     var newLink = function () { var u = f.type.value === 'report' && f.reportUrl ? f.reportUrl.value.trim() : ''; return /^https:\/\//.test(u) && u !== e.reportUrl; };
     var upState = function () {
@@ -8141,7 +8143,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     if (up) up.addEventListener('change', upState);
     if (guide) guide.addEventListener('input', function () { upState(); });
     var guideReady = Promise.resolve();
-    if (guide && gpath && (e.files || e.reportUrl) && window.fsAnalystApi) {
+    if (guide && gpath && (e.files || e.links || e.reportUrl) && window.fsAnalystApi) {
       guideReady = window.fsAnalystApi('GET', '/repos/' + window.fsAnalystRepo.repo + '/contents/' + gpath + '?ref=' + window.fsAnalystRepo.branch).then(function (r) {
         if (!r || !r.content) return;
         guideSha = r.sha; oldGuide = window.fsAnalystRepo.b64decode(r.content).trim();
@@ -8156,10 +8158,11 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       var files = picked(); if (files.length && badFiles()) { up.focus(); return; }
       if (att && !att.ok()) { ah.scrollIntoView({ block: 'center' }); return; }
       var ai = wantsAI(), gtxt = guide ? guide.value.trim() : '';
-      if (ai && !hasSource()) { upn.textContent = 'Chọn ít nhất một tài liệu để AI đọc, hoặc chuyển sang “Tự viết”.'; upn.style.color = '#a33a48'; up.focus(); return; }
+      if (ai && !hasSource()) { upn.textContent = 'Chọn ít nhất một tài liệu hoặc dán link để AI đọc, hoặc chuyển sang “Tự viết”.'; upn.style.color = '#a33a48'; up.focus(); return; }
       var x = { id: e.id || (C.idPrefix + Date.now().toString(36)), date: f.date.value, type: f.type.value, title: f.title.value.trim(), body: '', bodyHtml: clean(edHtml()), author: f.author.value.trim(), ts: new Date().toISOString() };
       if (e.status) x.status = e.status; if (e.src) x.src = e.src; if (e.reportUrl) x.reportUrl = e.reportUrl; if (e.summary) x.summary = e.summary;
-      if (e.needsSummary) x.needsSummary = true; if (e.files) x.files = e.files;
+      if (e.needsSummary) x.needsSummary = true; if (e.files) x.files = e.files; if (e.links) x.links = e.links;
+      if (ai) { var lk = links(); if (lk.length) x.links = lk; else delete x.links; }
       if (f.reportUrl && x.type === 'report') { var ru = f.reportUrl.value.trim(); if (ru && /^https:\/\//.test(ru)) { if (ru !== e.reportUrl) { x.reportUrl = ru; x.needsSummary = true; x.status = 'draft'; } } else delete x.reportUrl; }
       // Nhật ký tự lên Cộng đồng sau khi đăng (community_sync.py); chỉ Catalyst còn ô tick.
       // Cộng đồng / Premier chỉ đăng khi analyst tick (người dùng chốt 18/12/2026); mặc định không tick.
@@ -8167,7 +8170,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       x.premier = !!(f.premier && f.premier.checked);
       if (!x.community) delete x.community;
       if (!x.premier) delete x.premier;
-      x.body = ed.innerText.trim(); if (!x.body && !ed.querySelector('img') && !x.reportUrl && !files.length && !x.files && !(att && att.count())) { ed.focus(); return; }
+      x.body = ed.innerText.trim(); if (!x.body && !ed.querySelector('img') && !x.reportUrl && !files.length && !x.links && !x.files && !(att && att.count())) { ed.focus(); return; }
       try { localStorage.setItem('fs_journal_author', x.author); } catch (er) {}
       // Tên file trong repo là số thứ tự: mục ghi chú được nhúng vào trang công khai nên không để lộ tên file gốc.
       var R = window.fsAnalystRepo, api = window.fsAnalystApi, toast = window.fsAnalystToast || function () {};
@@ -12281,7 +12284,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='geg',BUILD='582872ad8e6e',URL_JSON='../version.json';
+  const PAGE='geg',BUILD='26db00745452',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
