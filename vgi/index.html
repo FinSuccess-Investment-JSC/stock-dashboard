@@ -7989,7 +7989,26 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
   // sau ~1–5 phút mà không cần build. Giữ cả bản ghi đã xóa (deleted) để xóa cũng có hiệu lực.
   var LIVE_REPO = 'FinSuccess-Investment-JSC/stock-dashboard', LIVE_PATH = 'live-notes/' + TK + '/' + C.file, live = [];
   try { fetch('https://raw.githubusercontent.com/' + LIVE_REPO + '/main/' + LIVE_PATH + '?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (d && d.entries) { live = d.entries; if (sec.isConnected) render(); } }).catch(function () {}); } catch (e) {}
+    .then(function (d) { if (d && d.entries) { var m = {}; d.entries.concat(live).forEach(function (e) { var p = m[e.id]; if (!p || (e.ts || '') >= (p.ts || '')) m[e.id] = e; }); live = Object.keys(m).map(function (k) { return m[k]; }); if (sec.isConnected) render(); } }).catch(function () {}); } catch (e) {}
+  // Analyst đã mở khóa: đọc thẳng <MÃ>/journal.json ở repo nguồn (người dùng chốt 21/12/2026), nên bản nháp
+  // AI tóm tắt hiện ngay khi routine ghi xong, không chờ build/publish (~10–20 phút). Còn mục chờ tóm tắt thì
+  // hỏi lại mỗi 45 giây; khách không có key nên vẫn đọc bản đã build.
+  var srcTimer = 0;
+  function pullSrc() {
+    clearTimeout(srcTimer);
+    var R = window.fsAnalystRepo, api = window.fsAnalystApi;
+    if (!R || !api || !unlocked()) return;
+    api('GET', '/repos/' + R.repo + '/contents/' + encodeURIComponent(TK) + '/' + C.file + '?ref=' + R.branch).then(function (cur) {
+      var d = cur ? JSON.parse(R.b64decode(cur.content)) : null, map = {};
+      if (!d || !d.entries) return;
+      live.forEach(function (e) { map[e.id] = e; });
+      d.entries.forEach(function (e) { var p = map[e.id]; if (!p || (e.ts || '') >= (p.ts || '')) map[e.id] = e; });
+      live = Object.keys(map).map(function (k) { return map[k]; });
+      if (sec.isConnected) refresh();
+      if (d.entries.some(function (e) { return e.needsSummary; })) srcTimer = setTimeout(pullSrc, 45000);
+    }).catch(function () { srcTimer = setTimeout(pullSrc, 90000); });
+  }
+  setTimeout(pullSrc, 1500);
   // Bản đã publish + bản công khai + bản vừa ghi trên máy này, bản ghi mới hơn thắng.
   function entries() {
     var map = {};
@@ -8125,7 +8144,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
       }
       box.querySelector('.fsj-lb').innerHTML = ai ? 'Ghi chú thêm của bạn <em>không bắt buộc, nằm dưới phần AI viết</em>' : 'Nội dung';
       send.textContent = ai || newLink() ? 'Gửi AI tóm tắt' : draft ? 'Lưu nháp' : 'Đăng cho mọi người';
-      box.querySelector('.fsj-next').textContent = ai || newLink() ? 'Bản nháp hiện sau khoảng 10–20 phút, chỉ analyst thấy cho tới khi bấm Duyệt.' : draft ? 'Vẫn là nháp, bấm Duyệt ở ghi chú để đăng.' : 'Khách thấy sau khoảng 5–10 phút.';
+      box.querySelector('.fsj-next').textContent = ai || newLink() ? 'Bản nháp tự hiện sau khoảng 3–5 phút, chỉ analyst thấy cho tới khi bấm Duyệt.' : draft ? 'Vẫn là nháp, bấm Duyệt ở ghi chú để đăng.' : 'Khách thấy sau khoảng 5–10 phút.';
     };
     box.querySelectorAll('.fsj-mode button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; upState(); }; });
     f.type.addEventListener('change', upState); if (f.reportUrl) f.reportUrl.addEventListener('input', upState);
@@ -8384,7 +8403,8 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
         return api('PUT', lp, { message: C.commit + ' ' + TK + ' (live): ' + (x.title || x.date), content: R.b64encode(JSON.stringify(doc, null, 1) + '\n'), branch: 'main', sha: cur ? cur.sha : undefined });
       }).then(function () { return true; }, function () { return false; });
     }).then(function (ok) {
-      toast(x.needsSummary && !x.deleted ? 'Đã gửi. AI đọc và tóm tắt, bản nháp hiện sau khoảng 10–20 phút để bạn duyệt.' : ok ? 'Đã đăng. Mọi người thấy sau khoảng 1–5 phút.' : 'Đã đăng vào dữ liệu nguồn; trang công khai cập nhật khi build chạy (key chưa có quyền ghi repo website).');
+      if (x.needsSummary && !x.deleted) srcTimer = setTimeout(pullSrc, 45000);
+      toast(x.needsSummary && !x.deleted ? 'Đã gửi. AI đọc và tóm tắt, bản nháp tự hiện ở đây sau khoảng 3–5 phút (cứ để trang mở) để bạn duyệt.' : ok ? 'Đã đăng. Mọi người thấy sau khoảng 1–5 phút.' : 'Đã đăng vào dữ liệu nguồn; trang công khai cập nhật khi build chạy (key chưa có quyền ghi repo website).');
     }).catch(function (e) {
       var auth = e.status === 401 || e.status === 403;
       // GitLab có lúc từ chối khi nhánh vừa nhận commit khác: thử lại tối đa 4 lần, giãn dần.
@@ -12273,7 +12293,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='vgi',BUILD='96f1d0539de6',URL_JSON='../version.json';
+  const PAGE='vgi',BUILD='875be66a52fb',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
