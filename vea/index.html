@@ -3410,6 +3410,8 @@ function valuationHorizonIndices(labels,asOf,horizon){
 // tiền ròng quý; thiếu thì giữ điểm quý.
 function valuationToDaily(hv){
   const px=D.valuation&&D.valuation.dailyPx;
+  if(hv&&!hv.frequency&&!(px&&px.d&&px.d.length>=200)&&Array.isArray(hv.labels)){const n=hv.labels.length-1,m=D.meta||{};
+    if(hv.labels[n]==='Hiện tại'){if(m.peTTM>0&&hv.pe)hv.pe[n]=m.peTTM;if(m.pb>0&&hv.pb)hv.pb[n]=m.pb;}}
   if(!hv||hv.frequency||!px||!px.d||px.d.length<200)return hv;
   const qkey=l=>{const m=/^Q([1-4])\/(\d{2}|\d{4})$/.exec(l);return m?'Q'+m[1]+'/'+(m[2].length===2?'20'+m[2]:m[2]):null;};
   const iso=x=>x.toISOString().slice(0,10);
@@ -3453,6 +3455,25 @@ function valuationToDaily(hv){
     if(useCore){while(c+1<coreEv.length&&coreEv[c+1].from<=d)c++;const C=c>=0?coreEv[c]:null;
       const ev=C&&C.ebitda?(px.p[j]*sh-C.n)/C.ebitda:null;out.evEbitda.push(ev!=null&&ev>0?+ev.toFixed(2):null);}
     else out.evEbitda.push(A.ebitda?+((px.p[j]*sh-A.n)/A.ebitda).toFixed(2):null);
+  }
+  // Đoạn tính theo quý BCTC mới nhất dùng đúng mẫu số P/E, P/B đầu trang (bộ số ngành ÷ CP đang lưu hành), để điểm cuối khớp đầu trang.
+  // history.keepAnchor: mã đang phát hành quyền mua (giá đã trừ quyền, CP mới chưa lưu hành) thì giữ mẫu số quý.
+  const nL=px.d.length-1,mt=D.meta||{};
+  if(!hv.keepAnchor&&nL>=0&&out.labels.length){
+    const lastA=anchors[anchors.length-1];let from=lastA.from,lab=lastA.k;
+    if(cq){const ks=Object.keys(cq).filter(k=>/^Q[1-4]\/\d{4}$/.test(k)).sort((x,y)=>(x.slice(3)+x[1]).localeCompare(y.slice(3)+y[1])),k=ks[ks.length-1];
+      if(k&&k.slice(3)+k[1]>lab.slice(3)+lab[1]){lab=k;from=iso(new Date(Date.UTC(+k.slice(3),+k[1]*3,0)+30*864e5));}}
+    // giá đầu trang có thể mới hơn chuỗi phiên: quy về giá phiên cuối
+    const hp=+mt.price,base=hp>0?(hp>1000&&px.p[nL]<1000?hp/1000:hp):px.p[nL];
+    [['pe',mt.peTTM>0&&!(hv.peCap&&mt.peTTM>hv.peCap)?mt.peTTM:null],['pb',mt.pb]].forEach(([key,v])=>{if(!(v>0)||!Array.isArray(hv[key]))return;
+      out.labels.forEach((d,i)=>{if(d>=from){out[key][i]=+(v*px.p[i+px.d.length-out.labels.length]/base).toFixed(2);if(key==='pe')out.basis[i]=lab;}});});
+    // Giá đầu trang mới hơn chuỗi phiên: thêm phiên đó, dùng đúng số đầu trang.
+    if(hp>0&&/^\d{4}-\d{2}-\d{2}$/.test(mt.priceDate||'')&&mt.priceDate>px.d[nL]&&(mt.peTTM>0||mt.pb>0)){
+      const evL=out.evEbitda[out.evEbitda.length-1];
+      out.labels.push(mt.priceDate);out.basis.push(lab);
+      out.pe.push(mt.peTTM>0&&!(hv.peCap&&mt.peTTM>hv.peCap)?mt.peTTM:null);out.pb.push(mt.pb>0?mt.pb:null);
+      out.evEbitda.push(evL!=null&&mt.evEbitda>0?mt.evEbitda:null);
+    }
   }
   // Mã thiếu tiền ròng quý: EV/EBITDA giữ điểm cuối quý (đặt đúng phiên cuối quý).
   if(!evDaily&&hv.evEbitda){out.evSparse=true;out.evEbitda=out.labels.map(()=>null);
@@ -12639,7 +12660,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='vea',BUILD='236df43a2584',URL_JSON='../version.json';
+  const PAGE='vea',BUILD='35b251f6a90f',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
