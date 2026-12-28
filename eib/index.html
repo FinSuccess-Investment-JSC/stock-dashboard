@@ -85,6 +85,7 @@
 })();
 
 </script>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('fs-embed')}catch(e){document.documentElement.classList.add('fs-embed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EIB · Eximbank · FinSuccess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +125,16 @@ body{display:flex;flex-direction:column;background:#F9FAFD;color:#334155;font-fa
 .btop .links a{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;color:#1D2678}
 .btop .links .wl{background:#59C5C8}.btop .links .nw{background:#FFD45D}
 iframe{flex:1;width:100%;border:0;background:#F9FAFD}
-@media(max-width:760px){.btop{flex-wrap:wrap;gap:10px;padding:10px 14px}.btop .logo{height:34px}.btop .stock-search{order:3;flex-basis:100%;max-width:none}.btop .links{margin-left:auto}.btop .links a{padding:8px 12px;font-size:13px}}
+/* Trong terminal.fisc.vn: thanh tìm mã gọn, thẳng cột với nội dung, cùng cỡ với trang MWG, HPG… (brand.css, html.fs-embed) */
+html.fs-embed .btop{gap:12px;padding:0 max(24px,calc((100% - 1392px)/2)) 6px;background:transparent;border-bottom-color:rgba(41,56,168,.08)}
+html.fs-embed .btop .home{display:none}
+html.fs-embed .btop .stock-search{margin:0}
+html.fs-embed .btop .stock-search .search-box{border-radius:11px;box-shadow:none}
+html.fs-embed .btop .stock-search input{height:30px;font-size:13px}
+html.fs-embed .btop .stock-search button[type=submit]{width:24px;height:24px;margin:3px;border-radius:8px}
+html.fs-embed .btop .links{gap:8px;margin-left:auto}
+html.fs-embed .btop .links a{padding:4px 14px;border-radius:11px;font-size:12px;line-height:15px;color:#0F1550}
+@media(max-width:760px){.btop{flex-wrap:wrap;gap:10px;padding:10px 14px}.btop .logo{height:34px}.btop .stock-search{order:3;flex-basis:100%;max-width:none}.btop .links{margin-left:auto}.btop .links a{padding:8px 12px;font-size:13px}html.fs-embed .btop{padding:0 14px 6px;gap:6px}html.fs-embed .btop .links{margin:0;flex:1}html.fs-embed .btop .links a{flex:1;text-align:center}}
 </style>
 </head>
 <body>
@@ -136,7 +146,7 @@ iframe{flex:1;width:100%;border:0;background:#F9FAFD}
 <button type="submit" aria-label="Xem dashboard" title="Xem dashboard (Enter)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
 <div class="options" id="stockOptions" role="listbox" aria-label="Mã cổ phiếu phù hợp"></div>
 <div class="message" id="stockMessage" role="status"></div></form></section>
-<nav class="links"><a class="wl" href="../watchlist/">Watchlist</a><a class="nw" href="../news/">Company news</a></nav></header>
+<nav class="links"><a class="wl" href="../watchlist/">▦ Watchlist</a><a class="nw" href="../news/">◉ Company news</a></nav></header>
 <script>
 (function(){
   const form=document.getElementById('stockSearch');
@@ -205,7 +215,7 @@ iframe{flex:1;width:100%;border:0;background:#F9FAFD}
 <iframe id="bankFrame" title="Dashboard EIB"></iframe>
 <script>
 // Chế độ chỉ xem (view-only.js) chuyển tiếp sang dashboard ngân hàng; bên đó chưa xử lý thì bỏ qua tham số.
-(function(){var u='https://bank-dashboard-kappa-seven.vercel.app/eib.html?embed=1';if(window.FS_VIEW_ONLY)u+='&fisc_mode=view';document.getElementById('bankFrame').src=u;})();
+(function(){var u='https://bank-dashboard-kappa-seven.vercel.app/eib.html?embed=1';if(window.FS_VIEW_ONLY)u+='&fisc_mode=view';if(location.hash==='#ajournal')u+='#ajournal';document.getElementById('bankFrame').src=u;})();
 </script>
 </body>
 </html>
