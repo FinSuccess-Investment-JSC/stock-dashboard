@@ -84,17 +84,17 @@
 })();
 
 </script><script>/* Chống nhảy bố cục (05/11/2026): các module dùng chung chèn khối trễ 1–3 s sau khi trang hiện (dải ô số, nút chart, sub-tab).
-   Giữ vùng nội dung ẩn (vẫn chiếm chỗ) tới khi DOM yên 450 ms, tối đa 3,2 s lúc tải và 1,2 s khi đổi tab; không đổi chức năng nào. */
+   Giữ vùng nội dung ẩn (vẫn chiếm chỗ) tới khi DOM yên 150 ms, tối đa 1,2 s lúc tải và 0,3 s khi đổi tab (30/12/2026 rút ngắn vì người xem thấy trang trống lâu); không đổi chức năng nào. */
 (function(){var d=document.documentElement;if(/[?&]nosettle=1/.test(location.search))return;
 var st=document.createElement('style');st.textContent='html.fs-settling .wrap{visibility:hidden}html.fs-settling body:after{content:"";position:fixed;left:50%;top:45%;width:28px;height:28px;margin-left:-14px;border:3px solid #D9DEF4;border-top-color:#2938A8;border-radius:50%;animation:fsSpin .8s linear infinite}@keyframes fsSpin{to{transform:rotate(360deg)}}@media print{html.fs-settling .wrap{visibility:visible}}';
 d.appendChild(st);
 function settle(max,min){d.classList.add('fs-settling');var t0=Date.now(),last=Date.now(),mo=null,done=false;
  function end(){if(done)return;done=true;if(mo)mo.disconnect();d.classList.remove('fs-settling');}
- function tick(){if(done)return;var n=Date.now();if((n-t0>=min&&n-last>=450)||n-t0>=max)return end();setTimeout(tick,100);}
+ function tick(){if(done)return;var n=Date.now();if((n-t0>=min&&n-last>=150)||n-t0>=max)return end();setTimeout(tick,100);}
  function watch(){mo=new MutationObserver(function(r){for(var i=0;i<r.length;i++){var x=r[i].target;if(!(x.closest&&x.closest('canvas,.chartjs-tooltip,[class*=tooltip],.mkt-tape')))return void(last=Date.now());}});mo.observe(document.body,{childList:true,subtree:true});tick();}
  if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);}
-window.fsSettle=settle;settle(3200,900);
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tabs button,.tabbar button,nav.tabs a,[data-tab]');if(b&&!d.classList.contains('fs-settling'))settle(1200,150);},true);
+window.fsSettle=settle;settle(1200,300);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tabs button,.tabbar button,nav.tabs a,[data-tab]');if(b&&!d.classList.contains('fs-settling'))settle(300,60);},true);
 })();</script>
 <script>
 /* Nhận dữ liệu trình duyệt mang từ địa chỉ cũ của website (ghi chú, giả định "Set làm mặc định",
@@ -7756,8 +7756,7 @@ window.FS_INCOME_HISTORY_10Y={"MWG":{"2016":{"labels":["Q1/2016","Q2/2016","Q3/2
     });
   }
 
-  /* 5 · Parallax nhẹ cho nền lưới chấm */
-  let py=0; addEventListener('scroll',()=>{ if(py) return; py=requestAnimationFrame(()=>{py=0; root.style.setProperty('--mo-par',(scrollY*.25).toFixed(1)+'px');}); },{passive:true});
+  /* 5 · Nền lưới chấm đứng yên (30/12/2026): đổi biến CSS ở <html> theo từng khung hình cuộn làm trình duyệt tính lại kiểu của cả trang, cuộn bị giật */
 
   /* 6 · Điểm nhấn: bản tin hiện theo lớp; %D nháy một lần */
   function hero(){
@@ -10719,13 +10718,13 @@ html[data-theme=dark] body .fs-perall button.on{background:#2938A8;color:#fff}
 :is(.fin-subnav,#fsNav,section>.subnav)::after{content:'';position:absolute;inset:0;border-radius:inherit;background:inherit;z-index:-1;pointer-events:none}
 .fs-perall::after{content:'';position:absolute;inset:0;border-radius:inherit;background:inherit;z-index:-1}}`;
   document.head.appendChild(st);
-  let raf=0;
+  let raf=0;const cu={},dat=(H,k,v)=>{if(cu[k]!==v){cu[k]=v;H.style.setProperty(k,v);}};   // chỉ ghi khi giá trị đổi: ghi biến ở <html> mỗi lần cuộn bắt cả trang tính lại kiểu
   function upd(){raf=0;const H=document.documentElement,nav=document.querySelector('nav.tabs');
     let top=0;if(nav){const r=nav.getBoundingClientRect();if(r.bottom<innerHeight/2&&r.height)top=Math.max(0,r.bottom);}
     const cr=document.querySelector('.fs-crumb');if(cr&&top&&cr.offsetParent&&cr.textContent.trim()){const b=cr.getBoundingClientRect();if(b.height&&b.bottom<innerHeight/2)top=Math.max(top,b.bottom);}
-    H.style.setProperty('--fs-stick-top',top+'px');H.style.setProperty('--fs-page-bg',getComputedStyle(document.body).backgroundColor);
+    dat(H,'--fs-stick-top',top+'px');dat(H,'--fs-page-bg',getComputedStyle(document.body).backgroundColor);
     const sub=[...document.querySelectorAll('.fin-subnav,#fsNav,section>.subnav')].find(e=>e.offsetParent);
-    H.style.setProperty('--fs-sub-h',(sub?sub.offsetHeight:0)+'px');}
+    dat(H,'--fs-sub-h',(sub?sub.offsetHeight:0)+'px');}
   const q=()=>{if(!raf)raf=requestAnimationFrame(upd);};
   addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('click',()=>setTimeout(q,50));setTimeout(upd,500);
   setTimeout(()=>{const cr=document.querySelector('.fs-crumb');if(cr)new MutationObserver(q).observe(cr,{childList:true,subtree:true,characterData:true});},1500);
@@ -12533,7 +12532,7 @@ body.fs-arr-on .fs-arr-size{display:block;position:absolute;right:2px;bottom:2px
 /* Báo bản cập nhật mới: GitHub Pages cho phép cache trang tới 10 phút. Trang so mã phiên bản của mình với
    version.json (đọc không qua cache); khác thì hiện thanh "Có bản cập nhật mới", bấm để tải lại bỏ qua cache. */
 (function(){
-  const PAGE='cii',BUILD='f9597aa1b6cc',URL_JSON='../version.json';
+  const PAGE='cii',BUILD='c5db3706940a',URL_JSON='../version.json';
   async function check(){
     try{
       const r=await fetch(URL_JSON+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
